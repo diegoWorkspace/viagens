@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maratona de Berlim 2027 + 2ª Metade (4 Finalistas) — Resumo da Viagem</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --aurora: #0f766e;
+      --aurora-soft: #f0fdfa;
+      --aurora-border: #99f6e4;
+      --euro: #7c3aed;
+      --euro-soft: #f5f3ff;
+      --euro-border: #ddd6fe;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 28px 20px 22px;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.96rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .updated-tag {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: nowrap;
+    }
+
+    /* Sticky Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+    .tabs {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Main layout */
+    main {
+      padding: 24px 20px 64px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .small { font-size: 0.83rem; color: var(--light); font-weight: 500; }
+    .eur { font-size: 0.84em; color: var(--light); font-weight: 500; white-space: nowrap; }
+    .brl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #1e293b;
+    }
+
+    /* Callout banner */
+    .callout {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .callout.info {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+    .callout.success {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+    .callout-title {
+      font-weight: 750;
+      font-size: 1rem;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .callout p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .b-done { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .b-now { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .b-info { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .b-aurora { background: var(--aurora-soft); color: var(--aurora); border: 1px solid var(--aurora-border); }
+    .b-euro { background: var(--euro-soft); color: var(--euro); border: 1px solid var(--euro-border); }
+    .b-wait { background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-soft);
+    }
+    .step.done {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+    .step.current {
+      background: #fff;
+      border: 2px solid var(--primary);
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.12);
+    }
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .step-title {
+      font-weight: 750;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Checklist lists */
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    ul.clean li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+    .icon-dot {
+      flex: 0 0 auto;
+      margin-top: 2px;
+      font-size: 0.95rem;
+    }
+
+    /* Flight Strategy Side-by-Side Comparison */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .strategy-card {
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .strategy-card.azul {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+    .strategy-card.tap {
+      border-color: var(--aurora-border);
+      background: linear-gradient(180deg, #f4fdfb 0%, #ffffff 42%);
+    }
+    .strategy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .strategy-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .parcel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .parcel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .parcel-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .parcel-label strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .parcel-val {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .parcel-val .brl {
+      font-size: 0.98rem;
+      display: block;
+    }
+    .parcel-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #fff;
+    }
+    .parcel-total .t-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.85);
+    }
+    .parcel-total .t-val {
+      text-align: right;
+    }
+    .parcel-total .t-brl {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    .parcel-total .t-eur {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .insight-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .insight-box strong { color: #92400e; }
+
+    /* Cost Strip inside Options A/B/C/D */
+    .cost-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .cost-box {
+      border-radius: 11px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+    }
+    .cost-box.secondary {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+    }
+    .cost-box.savings {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+    .cost-box-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .cost-box.savings .cost-box-label { color: var(--success); }
+    .cost-box.secondary .cost-box-label { color: var(--light); }
+    .cost-box-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .cost-box.secondary .cost-box-val {
+      font-size: 1.04rem;
+      color: var(--muted);
+    }
+    .cost-box-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Decision Cards */
+    .decision-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .decision-card.prio-med { border-left-color: var(--warn); }
+    .decision-card.prio-low { border-left-color: var(--primary); }
+    .decision-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .decision-why {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .choice-grid.cols-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .choice-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .choice-opt:hover { border-color: var(--primary); background: #fafcff; }
+    .choice-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .choice-opt strong { font-size: 0.92rem; color: var(--text); }
+    .choice-opt span { font-size: 0.82rem; color: var(--muted); }
+    .choice-price {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(29, 78, 216, 0.08);
+      padding: 4px 8px;
+      border-radius: 7px;
+      margin-top: 2px;
+    }
+    .choice-price.save {
+      color: var(--success);
+      background: rgba(21, 128, 61, 0.1);
+    }
+    .note-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+    .note-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 650;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.99); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    /* Option Switcher (A / B / C / D) */
+    .opt-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .opt-btn:hover { border-color: var(--primary-border); }
+    .opt-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.1);
+    }
+    .opt-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+    .opt-tag.tag-save { color: var(--success); }
+    .opt-name {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+    .opt-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .opt-cost-pill {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .opt-cost-pill .main-add {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .opt-cost-pill .sec-hotel {
+      color: var(--light);
+      font-size: 0.76rem;
+    }
+
+    .opt-detail { display: none; }
+    .opt-detail.active { display: block; animation: fadeIn 0.18s ease-out; }
+
+    /* Pros/Cons mini row */
+    .pc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pc-box {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--text);
+    }
+    .pc-box.con {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .day-row {
+      display: grid;
+      grid-template-columns: 132px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .day-row.fixed {
+      border-color: var(--danger-border);
+      background: #fff8f8;
+    }
+    .day-row.arctic {
+      border-color: var(--aurora-border);
+      background: var(--aurora-soft);
+    }
+    .day-row.euro {
+      border-color: var(--euro-border);
+      background: var(--euro-soft);
+    }
+    .day-date {
+      font-weight: 750;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .day-date small {
+      display: block;
+      font-weight: 500;
+      color: var(--light);
+      font-size: 0.78rem;
+    }
+    @media (max-width: 680px) {
+      .day-row { grid-template-columns: 1fr; gap: 6px; }
+      .parcel-row, .parcel-total { flex-direction: column; align-items: flex-start; }
+      .parcel-val, .parcel-total .t-val { text-align: left; }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td { background: var(--success-soft); }
+    tr.highlight-blue td { background: var(--primary-soft); }
+    tr.total-row td {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 750;
+    }
+    tr.total-row td .small { color: rgba(255,255,255,0.75); }
+    .num { font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap; }
+
+    /* KPI cards */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.kpi-success {
+      border-color: var(--success-border);
+      background: linear-gradient(180deg, #f3fef6 0%, #ffffff 48%);
+    }
+    .kpi-label { font-size: 0.77rem; color: var(--light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 5px 0 3px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    .mini-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #fff;
+      font-size: 0.84rem;
+    }
+    .mini-box strong.head {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .mini-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .mini-line:last-child {
+      border-bottom: none;
+      padding-top: 6px;
+      margin-top: 2px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>🏃‍♂️✨ Maratona de Berlim 2027 + 2ª Metade (4 Finalistas)</h1>
+          <p class="hero-sub">Painel de acompanhamento e decisões para conversar a dois — Diego &amp; Esposa</p>
+        </div>
+        <div class="updated-tag">Atualizado em 09/12/2026 · Câmbio ref.: 1 EUR ≈ R$ 6,22</div>
+      </div>
+      <div class="hero-meta">
+        <span class="pill">🛫 Origem: CNF (Confins)</span>
+        <span class="pill">👥 Casal (ambos correm!)</span>
+        <span class="pill">🏁 Prova: 26/09/2027 (Dom)</span>
+        <span class="pill">📅 Janela: ~22/09 a ~06/10/2027 (~14 dias)</span>
+        <span class="pill">🎯 Fase Atual: Passagens &amp; Finalistas A / B / C / D</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY TABS -->
+  <nav class="tabs-bar" aria-label="Seções do planejamento">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="status">📍 Onde Estamos</button>
+      <button class="tab-btn" data-tab="decisoes">🧭 Decisões Pendentes <span class="tab-count" id="pending-badge">4</span></button>
+      <button class="tab-btn" data-tab="roteiros">🗺️ Roteiro &amp; Opções (A / B / C / D)</button>
+      <button class="tab-btn" data-tab="logistica">✈️ Voos, Trens &amp; Hotéis</button>
+      <button class="tab-btn" data-tab="custos">💰 Custos Estimados</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== ABA 1: ONDE ESTAMOS ==================== -->
+    <section id="tab-status" class="tab-panel active stack">
+
+      <div class="callout">
+        <div>
+          <p class="callout-title">🚦 Gargalo Atual: Escolher entre as 4 Finalistas (A/B/C/D) + Estratégia de Passagem Aérea</p>
+          <p>
+            A Casa do Papai Noel (Rovaniemi) saiu da prioridade e agora comparamos <strong>4 finalistas</strong>: 3 rotas com <strong>Aurora Boreal</strong>
+            (<strong>A: Islândia</strong> · <strong>B: Tromsø + Fiordes</strong> · <strong>C: Estocolmo + Abisko + Trem Narvik</strong>) + 1 alternativa
+            <strong>100% de trem na Europa Central</strong> (<strong>D: Praga + Viena + Budapeste</strong>, ~R$ 8k–13k mais barata).
+            O hotel de Berlim já está garantido por <strong>R$ 5.701,40</strong> <em>(€ 907,52 — economia de R$ 357!)</em>.
+          </p>
+        </div>
+        <button class="btn" onclick="switchTab('decisoes')">Ver decisões para discutir →</button>
+      </div>
+
+      <!-- STEPPER -->
+      <div class="card">
+        <h2>📊 Em que ponto do planejamento estamos</h2>
+        <div class="stepper">
+          <div class="step done">
+            <div class="step-num"><span>Fase 1</span><span class="badge b-done">Feito</span></div>
+            <div class="step-title">Base &amp; Âncoras</div>
+            <div class="step-desc">Origem CNF, prova confirmada (26/09/2027), 2 semanas e hotel Berlim pré-reservado (R$ 5.701,40).</div>
+          </div>
+          <div class="step current">
+            <div class="step-num"><span>Fase 2</span><span class="badge b-now">Agora</span></div>
+            <div class="step-title">Passagens &amp; Opção A/B/C/D</div>
+            <div class="step-desc">Escolher a 2ª metade (3 rotas de Aurora vs. Europa Central de trem) e estratégia Azul LIS vs. TAP BER.</div>
+          </div>
+          <div class="step">
+            <div class="step-num"><span>Fase 3</span><span class="badge b-warn">Estimado</span></div>
+            <div class="step-title">Roteiro &amp; Dias Exatos</div>
+            <div class="step-desc">Travar ±1 dia em cada cidade assim que as datas exatas das passagens forem emitidas.</div>
+          </div>
+          <div class="step">
+            <div class="step-num"><span>Fase 4</span><span class="badge b-wait">Travado</span></div>
+            <div class="step-title">Hotéis (2ª Metade) &amp; Trens</div>
+            <div class="step-desc">Reservar Booking (banheiro privativo) na 2ª metade e trens SJ / DB-ČD-ÖBB (abrem mar–jun/2027).</div>
+          </div>
+          <div class="step">
+            <div class="step-num"><span>Fase 5</span><span class="badge b-wait">Futuro</span></div>
+            <div class="step-title">Reservas &amp; Checklist</div>
+            <div class="step-desc">Inscrição oficial, jantar carb-loading, Reichstag, lagoas termais/carro/tours e seguro esportivo.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs RÁPIDOS -->
+      <div class="grid-3">
+        <div class="kpi">
+          <div class="kpi-label">Estratégia 1 · Chegar por Lisboa (Azul)</div>
+          <div class="kpi-value">R$ 17.750 – 17.896 <span class="eur">(€ 2.854–2.877)</span></div>
+          <div class="kpi-sub">
+            <strong>R$ 12.664</strong> <em>(€ 2.036)</em> Brasil↔Europa (<code>CNF↔LIS</code> c/ malas) + <strong>R$ 5.086–5.232</strong> <em>(€ 818–841)</em> <code>LIS↔BER</code>.
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Estratégia 2 · Bilhete Único Berlim (TAP)</div>
+          <div class="kpi-value">R$ 17.800 – 18.400 <span class="eur">(€ 2.862–2.958)</span></div>
+          <div class="kpi-sub">
+            <code>CNF→LIS→BER</code> já com 2 malas + assentos e <strong>R$ 0</strong> de trecho extra até Berlim · conexão protegida.
+          </div>
+        </div>
+        <div class="kpi kpi-success">
+          <div class="kpi-label">Hotel Berlim Pré-reservado (Valor Exato)</div>
+          <div class="kpi-value">R$ 5.701,40 <span class="eur">(€ 907,52)</span></div>
+          <div class="kpi-sub">
+            4 noites (23–27/09) · <strong>Economia de R$ 357</strong> vs. tarifa atual (R$ 6.058) · Cancel. grátis até 09/09/2027.
+          </div>
+        </div>
+      </div>
+
+      <!-- O QUE JÁ ESTÁ DEFINIDO vs O QUE FALTA -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>✅ O que já está definido</h2>
+          <ul class="clean">
+            <li><span class="icon-dot">🏁</span><div><strong>Data da Maratona de Berlim:</strong> Domingo, <strong>26/09/2027</strong> (ambos correm!). Retirada de kit na Expo em 24 ou 25/09.</div></li>
+            <li><span class="icon-dot">🛫</span><div><strong>Aeroporto de saída:</strong> Confins (<code>CNF</code>), priorizando <strong>Azul e parceiras</strong> (sempre comparando custo total real com malas e assentos).</div></li>
+            <li><span class="icon-dot">📅</span><div><strong>Duração da viagem:</strong> ~2 semanas (~22/09 a ~06/10/2027) — exceção aprovada para unir Maratona + grande roteiro na 2ª metade.</div></li>
+            <li><span class="icon-dot">🏨</span><div><strong>Hotel Berlim pré-reservado (valor exato):</strong> <em>Leonardo Smart Hotel Berlin Alexanderplatz</em> (23–27/09, 4 noites, banheiro privativo) por <strong>R$ 5.701,40</strong> <em>(€ 907,52)</em> — sendo <strong>R$ 5.303,40</strong> <em>(€ 844,20)</em> diárias + <strong>R$ 398,00</strong> <em>(€ 63,32)</em> taxas. <strong>Cancelamento grátis até 09/09/2027</strong> e <strong>economia de R$ 357</strong> <em>(€ 66,48)</em> sobre a tarifa atual!</div></li>
+            <li><span class="icon-dot">🎯</span><div><strong>Shortlist refinado:</strong> Casa do Papai Noel (Rovaniemi) descartada como prioridade; foco total nas <strong>4 finalistas (A, B, C e D)</strong>.</div></li>
+            <li><span class="icon-dot">🤖</span><div><strong>Monitoramento automático de voos ativo:</strong> rodando 4x por semana às 22h com alerta para tarifas abaixo de <strong>R$ 14.000</strong> (2 adultos).</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>⏳ O que falta definir (por ordem de impacto)</h2>
+          <ul class="clean">
+            <li><span class="icon-dot">🔴</span><div><strong>1. Escolher a 2ª metade (Opção A, B, C ou D):</strong> decide entre <strong>Aurora Boreal</strong> (Islândia / Tromsø / Abisko+Narvik) vs. <strong>Europa Central 100% trem</strong> (Praga+Viena+Budapeste) — acréscimo de transporte varia de <strong>+R$ 500</strong> a <strong>+R$ 9.900</strong>!</div></li>
+            <li><span class="icon-dot">🔴</span><div><strong>2. Estratégia de passagens aéreas:</strong> <strong>Azul via Lisboa</strong> (<strong>R$ 17.750–17.896</strong> até Berlim — excelente p/ Opções C e D voltando de <code>ARN/BUD → LIS</code> ou pontos Azul) vs. <strong>TAP bilhete único até Berlim</strong> (<strong>R$ 17.800–18.400</strong> — ótimo p/ Opções A e B com voos <code>KEF/TOS↔BER</code>).</div></li>
+            <li><span class="icon-dot">🟡</span><div><strong>3. Validar datas exatas de férias no Google Calendar:</strong> confirmar flexibilidade de ±1 a ±2 dias ao redor de 22/09 a 06/10/2027.</div></li>
+            <li><span class="icon-dot">🟡</span><div><strong>4. Hotel Berlim — manter ou fazer upgrade?</strong> Com o valor exato de <strong>R$ 5.701,40</strong> <em>(€ 907,52)</em>, o upgrade para o <em>ABION Villa Suites</em> (<strong>~R$ 6.649</strong> / <em>€ 1.069</em>) custa <strong>+R$ 948</strong> <em>(+€ 161)</em>.</div></li>
+            <li><span class="icon-dot">🟢</span><div><strong>5. Hotéis da 2ª metade e trens:</strong> destravam após decisões 1 e 2 (estimativa preliminar de hospedagem: <strong>R$ 4.500–10.500</strong>; trens abrem entre mar–jun/2027).</div></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== ABA 2: DECISÕES PENDENTES ==================== -->
+    <section id="tab-decisoes" class="tab-panel stack">
+
+      <div class="callout info">
+        <div>
+          <p class="callout-title">💬 Modo Conversa a Dois</p>
+          <p>Marquem abaixo o que vocês preferem e anotem observações — tudo fica salvo no navegador. Depois clique em <strong>"Copiar escolhas para o chat"</strong> e cole na conversa com o assistente para atualizar o planejamento automaticamente.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="copyDecisions()">📋 Copiar escolhas para o chat</button>
+          <button class="btn btn-outline" onclick="clearDecisions()">Limpar marcações</button>
+        </div>
+      </div>
+
+      <!-- DECISÃO 1 -->
+      <article class="decision-card" data-decision="destino-aurora">
+        <div class="decision-head">
+          <div>
+            <span class="badge b-now">🔴 Bloqueador #1</span>
+            <h3 style="margin-top:6px;">Qual das 4 opções finalistas vamos escolher para a 2ª metade?</h3>
+          </div>
+          <span class="small">Impacta: estratégia de voo (LIS vs. BER), orçamento total e estilo da viagem</span>
+        </div>
+        <div class="decision-why">
+          <strong>Por que decidir cedo:</strong> define se o foco é <strong>Aurora Boreal</strong> (A, B ou C) ou <strong>Europa Central 100% trem com economia de ~R$ 8k–13k</strong> (D), e determina qual estratégia de passagem intercontinental compensa mais. <em>(Casa do Papai Noel/Rovaniemi foi retirada do shortlist principal.)</em>
+        </div>
+        <div class="choice-grid cols-2">
+          <div class="choice-opt" data-value="Opção A — Islândia (Aurora + Lagoas Termais + Carro) | +R$ 7.500–9.900 transporte | Total ~R$ 53,6k–66,5k">
+            <strong>🇮🇸 Opção A: Islândia (Aurora + Lagoas Termais + Carro)</strong>
+            <span>Aurora à noite + natureza épica (cachoeiras, geleiras, praias negras) + águas termais pós-maratona de dia.</span>
+            <div class="choice-price">Passagens + Carro: +R$ 7.500 – R$ 9.900 (€ 1.205–1.590)</div>
+            <span class="small">Hotel 2ª metade (est. prelim.): R$ 7.500 – R$ 10.500 (€ 1.205–1.690) · Total: R$ 53,6k–66,5k</span>
+          </div>
+          <div class="choice-opt" data-value="Opção B — Tromsø + Fiordes de Senja/Lofoten (Aurora + Noruega) | +R$ 7.150–8.600 transporte | Total ~R$ 52,5k–63,5k">
+            <strong>🇳🇴 Opção B: Tromsø + Fiordes Senja/Lofoten (Aurora)</strong>
+            <span>Cidade ártica vibrante e caminhável + fiordes dramáticos de carro (sem taxa internacional).</span>
+            <div class="choice-price">Passagens + Carro: +R$ 7.150 – R$ 8.600 (€ 1.150–1.385)</div>
+            <span class="small">Hotel 2ª metade (est. prelim.): R$ 7.200 – R$ 9.800 (€ 1.160–1.575) · Total: R$ 52,5k–63,5k</span>
+          </div>
+          <div class="choice-opt" data-value="Opção C — Estocolmo + Abisko + Trem Panorâmico Narvik (Aurora + 100% Trem) | +R$ 5.700–7.800 transporte | Total ~R$ 49,0k–60,1k">
+            <strong>🇸🇪🇳🇴 Opção C: Estocolmo + Abisko + Trem Narvik (Aurora + Trem)</strong>
+            <span>Melhor céu limpo da Europa (<em>Blue Hole</em>) + Estocolmo + trem noturno SJ + trem panorâmico até os fiordes. Mais econômica com Aurora!</span>
+            <div class="choice-price">Passagens + Trens: +R$ 5.700 – R$ 7.800 (€ 915–1.255)</div>
+            <span class="small">Hotel 2ª metade (est. prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320) · Total: R$ 49,0k–60,1k</span>
+          </div>
+          <div class="choice-opt" data-value="Opção D — Praga + Viena + Budapeste de Trem (Zero Voos Internos + Termais) | +R$ 500–2.500 transporte | Total ~R$ 40,5k–50,5k">
+            <strong>🇨🇿🇦🇹🇭🇺 Opção D: Praga + Viena + Budapeste (100% Trem + Termais)</strong>
+            <span>Zero voos internos, 2 dias por capital histórica, banhos termais em Budapeste e economia de ~R$ 8k–13k! Sem Aurora.</span>
+            <div class="choice-price save">Passagens + Trens: +R$ 500 – R$ 2.500 (€ 80–400)</div>
+            <span class="small">Hotel 2ª metade (est. prelim.): R$ 4.500 – R$ 6.500 (€ 725–1.045) · Total: R$ 40,5k–50,5k</span>
+          </div>
+        </div>
+        <input class="note-input" type="text" placeholder="Anotação do casal sobre as 4 opções (ex.: quanto pesa ver Aurora nesta viagem vs. economia/conforto)..." />
+      </article>
+
+      <!-- DECISÃO 2 -->
+      <article class="decision-card" data-decision="estrategia-voo">
+        <div class="decision-head">
+          <div>
+            <span class="badge b-now">🔴 Bloqueador #2</span>
+            <h3 style="margin-top:6px;">Chegar por Lisboa (Azul) vs. Bilhete Único até Berlim (TAP)?</h3>
+          </div>
+          <span class="small">Base: 2 adultos c/ 2 malas + assentos · Cotação 09/12/2026</span>
+        </div>
+        <div class="decision-why">
+          <strong>Comparação na mesma régua (chegada e saída de Berlim):</strong> os dois praticamente <strong>empatam (~R$ 17,8k vs. ~R$ 18,1k)</strong>. A escolha certa se conecta direto com a opção A/B/C/D:
+          <div class="mini-compare">
+            <div class="mini-box">
+              <strong class="head">🟦 Estratégia 1 — Lisboa via Azul (2 bilhetes)</strong>
+              <div class="mini-line"><span>1. Brasil ↔ Europa (<code>CNF↔LIS</code> c/ malas Azul)</span><span class="brl">R$ 12.664 <span class="eur">(€ 2.036)</span></span></div>
+              <div class="mini-line"><span>2. Trecho até/de Berlim (<code>LIS↔BER</code> I/V c/ malas)</span><span class="brl">+R$ 5.086–5.232 <span class="eur">(€ 818–841)</span></span></div>
+              <div class="mini-line"><span>TOTAL chegada/saída Berlim</span><span class="brl">R$ 17.750–17.896 <span class="eur">(€ 2.854–2.877)</span></span></div>
+            </div>
+            <div class="mini-box">
+              <strong class="head">🟩 Estratégia 2 — Bilhete Único TAP até Berlim</strong>
+              <div class="mini-line"><span>1. Brasil ↔ Berlim (<code>CNF→LIS→BER</code> c/ malas+ass.)</span><span class="brl">R$ 17.800–18.400 <span class="eur">(€ 2.862–2.958)</span></span></div>
+              <div class="mini-line"><span>2. Trecho adicional até/de Berlim</span><span class="brl">R$ 0 <span class="eur">(já incluso)</span></span></div>
+              <div class="mini-line"><span>TOTAL chegada/saída Berlim</span><span class="brl">R$ 17.800–18.400 <span class="eur">(€ 2.862–2.958)</span></span></div>
+            </div>
+          </div>
+          <strong>Insight combinado com A/B/C/D:</strong> <strong>Azul via Lisboa</strong> brilha na <strong>Opção C</strong> (<code>ARN→LIS</code> direto ~R$ 2.800) e na <strong>Opção D</strong> (<code>BUD→LIS</code> direto R$ 2.060 — mais barato que <code>BER→LIS</code>!), ou com pontos Azul. Já <strong>TAP bilhete único <code>CNF↔BER</code></strong> casa super bem com <strong>Opção A</strong> (<code>BER↔KEF</code> ~R$ 4.810 I/V) e <strong>Opção B</strong> (<code>BER↔TOS</code> ~R$ 4.773 I/V), além de ter voo direto <code>CNF↔LIS</code> e conexão protegida!
+        </div>
+        <div class="choice-grid">
+          <div class="choice-opt" data-value="Estratégia 1 — Azul CNF↔LIS (R$ 12.664 ou pontos) + trechos europeus separados">
+            <strong>Chegar por Lisboa — Azul (2 bilhetes)</strong>
+            <span>R$ 12.664 Brasil↔Europa (malas/assentos grátis). Ideal p/ Opções C/D (<code>ARN/BUD → LIS</code>) ou pontos Azul.</span>
+          </div>
+          <div class="choice-opt" data-value="Estratégia 2 — Bilhete único TAP até Berlim (CNF→LIS→BER) com conexão protegida">
+            <strong>Bilhete Único TAP até Berlim (1 bilhete)</strong>
+            <span>R$ 17.800–18.400 já em Berlim. Casa muito bem com Opções A/B (<code>BER↔KEF/TOS</code>) + voo direto <code>CNF↔LIS</code> (9h20).</span>
+          </div>
+          <div class="choice-opt" data-value="Seguir monitorando (jan–mai/2027) e checar pontos Azul após fechar A/B/C/D">
+            <strong>Monitorar mais + checar pontos Azul</strong>
+            <span>Ainda faltam 9,5 meses! Manter o robô buscando queda da TAP abaixo de R$ 14–15k c/ malas enquanto definimos A/B/C/D.</span>
+          </div>
+        </div>
+        <input class="note-input" type="text" placeholder="Anotação sobre voos, saldo de pontos Azul ou conforto de conexão..." />
+      </article>
+
+      <!-- DECISÃO 3 -->
+      <article class="decision-card prio-med" data-decision="ferias-datas">
+        <div class="decision-head">
+          <div>
+            <span class="badge b-warn">🟡 Importante #3</span>
+            <h3 style="margin-top:6px;">Qual a flexibilidade real de datas de férias (ida e volta)?</h3>
+          </div>
+          <span class="small">Impacta: economia de R$ 1.000 a R$ 3.000 nas passagens</span>
+        </div>
+        <div class="decision-why">
+          <strong>Por que importa:</strong> para aproveitar tarifas mais baixas em dias específicos da semana, precisamos saber qual é o limite mais cedo de embarque (ex.: 20 ou 21/09?) e mais tarde de retorno (ex.: 06, 07 ou 08/10?) no trabalho de vocês dois.
+        </div>
+        <div class="choice-grid">
+          <div class="choice-opt" data-value="Flexível em ±2 dias ao redor de 22/09 a 06/10 (14 a 15 dias)">
+            <strong>Flexível ±2 dias (20–23/09 até 05–08/10)</strong>
+            <span>Dá folga máxima para escolher os dias mais baratos de voo e encaixar 1 dia extra se a tarifa compensar.</span>
+          </div>
+          <div class="choice-opt" data-value="Rígido em 14 dias exatos (22/09 a 06/10)">
+            <strong>Janela fixa: 22/09 a 06/10/2027</strong>
+            <span>Mais previsível para férias, porém com menos margem para fugir de dias de tarifa cheia.</span>
+          </div>
+          <div class="choice-opt" data-value="Podemos encurtar para 12–13 dias se ficar muito melhor de voo/custo">
+            <strong>Aceitamos 12–13 dias se otimizar custo</strong>
+            <span>Fica mais próximo do perfil habitual do casal (~10 dias) sem sacrificar a Maratona + 2ª metade bem aproveitada.</span>
+          </div>
+        </div>
+        <input class="note-input" type="text" placeholder="Anotação sobre férias/Google Calendar de vocês dois..." />
+      </article>
+
+      <!-- DECISÃO 4 -->
+      <article class="decision-card prio-low" data-decision="hotel-berlim">
+        <div class="decision-head">
+          <div>
+            <span class="badge b-info">🟢 Pode decidir com calma #4</span>
+            <h3 style="margin-top:6px;">Hotel em Berlim: manter pré-reserva (R$ 5.701,40) ou fazer upgrade?</h3>
+          </div>
+          <span class="small">Cancelamento grátis até 09/09/2027 · Economia de R$ 357 já garantida</span>
+        </div>
+        <div class="decision-why">
+          <strong>Valor exato garantido:</strong> vocês já travaram o <em>Leonardo Smart Alexanderplatz</em> (23–27/09, 4 noites) por <strong>R$ 5.701,40</strong> <em>(€ 907,52 = R$ 5.303,40 diárias + R$ 398,00 taxas)</em> — <strong>R$ 357 mais barato</strong> que o preço atual no Booking (R$ 6.058 / € 974) e sem pagar nada agora. Com esse desconto garantido, o upgrade para o <em>ABION Villa Suites</em> (<strong>~R$ 6.649</strong> / <em>€ 1.069</em>) custa <strong>+R$ 948</strong> <em>(+€ 161)</em>.
+        </div>
+        <div class="choice-grid">
+          <div class="choice-opt" data-value="Manter Leonardo Smart Alexanderplatz (R$ 5.701,40 / € 907,52 — economia de R$ 357, pague depois)">
+            <strong>Manter Leonardo Smart (R$ 5.701,40 / € 907,52)</strong>
+            <span>Loc. 9,3, U5 direto até a largada (~15 min), já economizou R$ 357 e não precisa pagar nada agora.</span>
+          </div>
+          <div class="choice-opt" data-value="Trocar para ABION Villa Suites (~R$ 6.649 / € 1.069 — +R$ 948 / +€ 161, quarto 45 m², nota 9,0)">
+            <strong>Upgrade p/ ABION Villa Suites (~R$ 6.649 / € 1.069)</strong>
+            <span><strong>+R$ 948</strong> (+€ 161), suíte de 45 m², nota 9,0 / loc. 9,5, porém exige pré-pagamento (reembolsável até 20/09/2027).</span>
+          </div>
+          <div class="choice-opt" data-value="Decidir só depois de fechar o voo e confirmar se serão 4 ou 5 noites em Berlim">
+            <strong>Esperar fechar os voos primeiro</strong>
+            <span>Não mexe agora; ajusta tudo de uma vez quando soubermos se saímos de Berlim na segunda (27) ou terça (28).</span>
+          </div>
+        </div>
+        <input class="note-input" type="text" placeholder="Anotação sobre hotel em Berlim ou número de noites lá..." />
+      </article>
+
+    </section>
+
+    <!-- ==================== ABA 3: ROTEIRO & OPÇÕES A / B / C / D ==================== -->
+    <section id="tab-roteiros" class="tab-panel stack">
+
+      <div class="callout info">
+        <div>
+          <p class="callout-title">🧩 4 Opções Finalistas para a 2ª Metade (~27–28/09 a 05–06/10/2027)</p>
+          <p>Todas mantêm o <strong>bloco fixo da Maratona de Berlim (23 a 27/09)</strong>. Em cada opção destacamos o <strong>acréscimo real de passagens/trens/carro</strong> (prioridade) e a <em>estimativa preliminar de hospedagem</em> (secundária). Dias marcados como <strong>Flexível ±1 dia</strong> ajustam conforme o preço da passagem.</p>
+        </div>
+      </div>
+
+      <!-- TABELA COMPARATIVA RÁPIDA 4 COLUNAS -->
+      <div class="card">
+        <h2>⚖️ Comparativo Rápido — A vs. B vs. C vs. D</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>🇮🇸 Opção A · Islândia</th>
+                <th>🇳🇴 Opção B · Tromsø + Fiordes</th>
+                <th>🇸🇪🇳🇴 Opção C · Abisko + Narvik</th>
+                <th>🇨🇿🇦🇹🇭🇺 Opção D · Europa Central</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Destaque principal</strong></td>
+                <td>Aurora + natureza épica + <strong>lagoas termais</strong></td>
+                <td>Cidade ártica vibrante + <strong>fiordes de Senja/Lofoten</strong></td>
+                <td><strong>Melhor céu limpo</strong> (<em>Blue Hole</em>) + Estocolmo + trem panorâmico</td>
+                <td><strong>Zero voos internos</strong> + 3 capitais + <strong>banhos termais</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Chance de Aurora</strong></td>
+                <td><span class="badge b-aurora">Alta</span> (clima costeiro variável)</td>
+                <td><span class="badge b-aurora">Alta</span> (carro ajuda a buscar céu limpo)</td>
+                <td><span class="badge b-done">Muito Alta</span> (microclima seco)</td>
+                <td><span class="badge b-wait">Não tem</span> (fora do Ártico)</td>
+              </tr>
+              <tr>
+                <td><strong>Pós-maratona / Relax</strong></td>
+                <td><strong>Lagoas termais naturais</strong> (Sky/Blue/Secret Lagoon)</td>
+                <td>Paisagens de carro + cafés em Tromsø</td>
+                <td>Descansa dormindo no trem noturno SJ</td>
+                <td><strong>Banhos termais em Budapeste</strong> + clima ameno (15–20 °C)</td>
+              </tr>
+              <tr>
+                <td><strong>Deslocamento interno</strong></td>
+                <td>Voo <code>BER↔KEF</code> + <strong>Carro 4x4/SUV</strong></td>
+                <td>Voo <code>BER↔TOS</code> + <strong>Carro</strong> (sem taxa cross-border)</td>
+                <td>Voo curto + <strong>100% Trem</strong> (Noturno SJ + <em>Ofotbanen</em>)</td>
+                <td><strong>100% Trem direto</strong> saindo de Berlim (DB/ČD/ÖBB)</td>
+              </tr>
+              <tr class="highlight-blue">
+                <td><strong>Acréscimo Passagens / Trens / Carro (2x)</strong></td>
+                <td class="num">+R$ 7.500 – R$ 9.900<br><span class="eur">(€ 1.205 – € 1.590)</span></td>
+                <td class="num">+R$ 7.150 – R$ 8.600<br><span class="eur">(€ 1.150 – € 1.385)</span></td>
+                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
+                <td class="num" style="color:var(--success);">+R$ 500 – R$ 2.500<br><span class="eur">(€ 80 – € 400)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Est. Preliminar Hospedagem (5–7n)</strong><br><span class="small">Secundária · Booking privativo</span></td>
+                <td class="num" style="color:var(--muted);">R$ 7.500 – R$ 10.500<br><span class="eur">(€ 1.205 – € 1.690)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 7.200 – R$ 9.800<br><span class="eur">(€ 1.160 – € 1.575)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 4.500 – R$ 6.500<br><span class="eur">(€ 725 – € 1.045)</span></td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Total Viagem Completo (Casal)</strong></td>
+                <td class="num">R$ 53.600 – R$ 66.500<br><span class="eur">(€ 8.620 – € 10.690)</span></td>
+                <td class="num">R$ 52.500 – R$ 63.500<br><span class="eur">(€ 8.440 – € 10.210)</span></td>
+                <td class="num">R$ 49.000 – R$ 60.100<br><span class="eur">(€ 7.880 – € 9.665)</span></td>
+                <td class="num" style="color:var(--success);">R$ 40.500 – R$ 50.500<br><span class="eur">(€ 6.510 – € 8.120)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SELETOR INTERATIVO A / B / C / D -->
+      <div class="opt-switcher" role="tablist">
+        <button class="opt-btn active" data-opt="A">
+          <div class="opt-tag">Opção A · Aurora + Lagoas Termais</div>
+          <div class="opt-name">🇮🇸 Islândia de Carro</div>
+          <div class="opt-meta">Berlim (4–5n) → Costa Sul + Snæfellsnes (6–7n)</div>
+          <div class="opt-cost-pill">
+            <span class="main-add">✈️🚗 +R$ 7.500 – R$ 9.900 <span class="eur">(€ 1.205–1.590)</span></span>
+            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 7.500 – R$ 10.500 (€ 1.205–1.690)</span>
+          </div>
+        </button>
+
+        <button class="opt-btn" data-opt="B">
+          <div class="opt-tag">Opção B · Aurora + Fiordes</div>
+          <div class="opt-name">🇳🇴 Tromsø + Senja / Lofoten</div>
+          <div class="opt-meta">Berlim (4–5n) → Tromsø (2–3n) → Fiordes (3–4n)</div>
+          <div class="opt-cost-pill">
+            <span class="main-add">✈️🚗 +R$ 7.150 – R$ 8.600 <span class="eur">(€ 1.150–1.385)</span></span>
+            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 7.200 – R$ 9.800 (€ 1.160–1.575)</span>
+          </div>
+        </button>
+
+        <button class="opt-btn" data-opt="C">
+          <div class="opt-tag">Opção C · Melhor Aurora + 100% Trem</div>
+          <div class="opt-name">🇸🇪🇳🇴 Estocolmo + Abisko + Narvik</div>
+          <div class="opt-meta">Berlim (4–5n) → Estocolmo (2d) → Trem SJ → Abisko/Narvik (3–4n)</div>
+          <div class="opt-cost-pill">
+            <span class="main-add">✈️🚂 +R$ 5.700 – R$ 7.800 <span class="eur">(€ 915–1.255)</span></span>
+            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320)</span>
+          </div>
+        </button>
+
+        <button class="opt-btn" data-opt="D">
+          <div class="opt-tag tag-save">Opção D · Zero Voos + Economia ~R$ 8k–13k</div>
+          <div class="opt-name">🇨🇿🇦🇹🇭🇺 Praga + Viena + Budapeste</div>
+          <div class="opt-meta">Berlim (4–5n) → Trem Praga (2n) → Viena (2n) → Budapeste (2–3n)</div>
+          <div class="opt-cost-pill">
+            <span class="main-add" style="color:var(--success);">🚂✈️ +R$ 500 – R$ 2.500 <span class="eur">(€ 80–400)</span></span>
+            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 4.500 – R$ 6.500 (€ 725–1.045)</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- DETALHE OPÇÃO A: ISLÂNDIA -->
+      <div id="opt-A" class="opt-detail active card">
+        <h2>🇮🇸 Opção A — Berlim + Islândia (Aurora + Lagoas Termais + Carro)</h2>
+        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
+          Combina <strong>Aurora Boreal à noite</strong> com <strong>natureza épica de dia</strong> (cachoeiras, geleiras, praias de areia negra, gêiseres) e <strong>águas termais naturais</strong> (Sky Lagoon, Blue Lagoon, Secret Lagoon) perfeitas para soltar a musculatura pós-42 km!
+        </p>
+
+        <div class="cost-strip">
+          <div class="cost-box">
+            <div class="cost-box-label"><span>✈️🚗 Acréscimo Passagens + Carro (Casal)</span><span class="badge b-info">Foco da decisão</span></div>
+            <div class="cost-box-val">+R$ 7.500 – R$ 9.900 <span class="eur">(€ 1.205 – € 1.590)</span></div>
+            <div class="cost-box-sub">
+              <code>BER → KEF</code> <strong>R$ 2.445</strong> (€ 393) + <code>KEF → BER</code> <strong>R$ 2.365</strong> (€ 380) <em>[ou <code>KEF → LIS</code> direto R$ 4.377–5.221 no Hub Azul]</em> + carro 4x4/SUV 6–7 dias c/ seguro cascalho + combustível <strong>~R$ 3.200–4.800</strong> (€ 515–770).
+            </div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🏨 Hospedagem Islândia (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
+            <div class="cost-box-val">R$ 7.500 – R$ 10.500 <span class="eur">(€ 1.205 – € 1.690)</span></div>
+            <div class="cost-box-sub">
+              Média ~R$ 1.150–1.550/noite em início de outubro (Booking com banheiro privativo). Reservar cedo na região de Vík/Costa Sul. <strong>Total viagem estimado: R$ 53.600 – R$ 66.500 (€ 8.620–10.690).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Melhor combinação dia (paisagens + lagoas termais pós-maratona) e noite (aurora); início de out tem estradas livres antes do inverno pesado; autonomia total de carro.</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Maior orçamento total das 4 opções (transporte + hospedagem + alimentação); clima costeiro mais ventoso/variável exige flexibilidade para caçar céu aberto.</div>
+        </div>
+
+        <div class="timeline">
+          <div class="day-row">
+            <div class="day-date">22/09 (Qua)<small>Flexível ±1 dia</small></div>
+            <div><strong>Embarque CNF → Europa</strong> · TAP bilhete único <code>CNF→LIS→BER</code> casa muito bem com <code>BER↔KEF</code>.</div>
+            <span class="badge b-warn">Depende do voo</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">23–25/09<small>Berlim · Noites 1–3</small></div>
+            <div><strong>Bloco Pré-Maratona em Berlim</strong> · Check-in Leonardo Smart Alexanderplatz (<strong>R$ 5.701,40</strong>), Expo Tempelhof na sexta 24/09, descanso e jantar <em>carb-loading</em> sábado 25/09.</div>
+            <span class="badge b-done">Hotel pré-reservado</span>
+          </div>
+          <div class="day-row fixed">
+            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
+            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo os 42 km + comemoração perto do hotel!</div>
+            <span class="badge b-now">DATA FIXA</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
+            <div><strong>Recuperação + Berlim clássica</strong> · Turismo leve (Muro, Reichstag, Ilha dos Museus) ou deslocamento antecipado conforme voo p/ <code>KEF</code>.</div>
+            <span class="badge b-warn">Flexível ±1 dia</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">28–29/09<small>Islândia · Noites 1–2</small></div>
+            <div><strong>♨️ Voo <code>BER → KEF</code> + Retirada do Carro + Sky/Blue Lagoon</strong> · Banho termal imediato para recuperar as pernas + Reykjavík + Círculo Dourado (Thingvellir, Geysir, Gullfoss, Secret Lagoon) e 1ª caça à Aurora!</div>
+            <span class="badge b-aurora">Termais + Aurora</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">30/09–02/10<small>Costa Sul · 3 noites</small></div>
+            <div><strong>✨ Costa Sul épica (Vík → Jökulsárlón)</strong> · Cachoeiras Seljalandsfoss e Skógafoss, praia de areia negra Reynisfjara, lagoa glacial de Jökulsárlón e Diamond Beach — 3 noites em céu escuro p/ Aurora!</div>
+            <span class="badge b-aurora">Zona Aurora</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">03–04/10<small>Snæfellsnes · 1–2n</small></div>
+            <div><strong>🚗 Península de Snæfellsnes ("Islândia em miniatura")</strong> · Montanha Kirkjufell, falésias costeiras, focas e última noite de caça à Aurora antes de devolver o carro em Keflavík.</div>
+            <span class="badge b-aurora">Zona Aurora</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
+            <div><strong>Volta ao Brasil</strong> · Voo <code>KEF → BER</code> (R$ 2.365) + <code>BER → CNF</code> (ou direto <code>KEF → LIS → CNF</code> se Hub Azul).</div>
+            <span class="badge b-warn">Depende do voo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALHE OPÇÃO B: TROMSØ + FIORDES -->
+      <div id="opt-B" class="opt-detail card">
+        <h2>🇳🇴 Opção B — Berlim + Tromsø + Fiordes de Senja ou Lofoten (Noruega)</h2>
+        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
+          Combina <strong>Tromsø</strong> (a capital ártica mais vibrante e caminhável da Europa) com <strong>fiordes dramáticos de carro</strong> em Senja ou Ilhas Lofoten — montanhas mergulhando no mar e Aurora refletindo na água, tudo dentro da Noruega (zero taxa internacional de carro!).
+        </p>
+
+        <div class="cost-strip">
+          <div class="cost-box">
+            <div class="cost-box-label"><span>✈️🚗 Acréscimo Passagens + Carro (Casal)</span><span class="badge b-info">Foco da decisão</span></div>
+            <div class="cost-box-val">+R$ 7.150 – R$ 8.600 <span class="eur">(€ 1.150 – € 1.385)</span></div>
+            <div class="cost-box-sub">
+              <code>BER → OSL → TOS</code> <strong>R$ 2.456</strong> (€ 395, 4h45 total) + <code>TOS → CPH → BER</code> <strong>R$ 2.317</strong> (€ 373, 5h50) <em>[ou <code>TOS → LIS</code> R$ 5.177 no Hub Azul]</em> + carro alugado 4–5 dias retirando/devolvendo em Tromsø + combustível/ferry <strong>~R$ 2.400–3.500</strong> (€ 385–565).
+            </div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🏨 Hospedagem Noruega (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
+            <div class="cost-box-val">R$ 7.200 – R$ 9.800 <span class="eur">(€ 1.160 – € 1.575)</span></div>
+            <div class="cost-box-sub">
+              2–3 noites no centro caminhável de Tromsø + 3–4 noites em Senja ou Lofoten com estacionamento (Booking banheiro privativo). <strong>Total viagem estimado: R$ 52.500 – R$ 63.500 (€ 8.440–10.210).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Visual diurno absurdo (fiordes + montanhas); Tromsø tem ótima oferta de hotéis no Booking e fácil acesso de carro a regiões secas (Skibotn) para fugir de nuvens costeiras.</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Noruega tem custo elevado de hospedagem e alimentação; costa de Tromsø pode ser nublada (carro ou tour móvel resolve bem).</div>
+        </div>
+
+        <div class="timeline">
+          <div class="day-row">
+            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
+            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
+            <span class="badge b-done">Hotel pré-reservado</span>
+          </div>
+          <div class="day-row fixed">
+            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
+            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Dia da prova + comemoração.</div>
+            <span class="badge b-now">DATA FIXA</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
+            <div><strong>Recuperação + Berlim clássica</strong> · Dia leve para curtir a cidade antes de subir para o Ártico norueguês.</div>
+            <span class="badge b-warn">Flexível ±1 dia</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">28–29/09<small>Tromsø · 2–3 noites</small></div>
+            <div><strong>✈️ Voo <code>BER → OSL → TOS</code> (4h45) + Tromsø</strong> · Centro histórico caminhável, Catedral do Ártico, teleférico Fjellheisen (vista panorâmica dos fiordes) e 1º tour/caça à Aurora (região seca de Skibotn).</div>
+            <span class="badge b-aurora">Capital Ártica</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">30/09–03/10<small>Senja / Lofoten · 3–4n</small></div>
+            <div><strong>🚗✨ Road Trip pelos Fiordes (Ilha de Senja ou Lofoten)</strong> · Mirantes épicos (Segla, Bergsbotn, Ersfjordstranda), estradas cênicas costeiras e 3–4 noites caçando Aurora refletida nos fiordes com liberdade total!</div>
+            <span class="badge b-aurora">Fiordes + Aurora</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">04/10 (Seg)<small>Retorno a Tromsø</small></div>
+            <div><strong>Volta tranquila para Tromsø + devolução do carro</strong> · Última noite ártica (ou conexão opcional de 1 dia em Copenhague/Oslo).</div>
+            <span class="badge b-warn">Flexível ±1 dia</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
+            <div><strong>Volta ao Brasil</strong> · Voo <code>TOS → CPH → BER</code> (5h50, R$ 2.317) + retorno <code>BER → CNF</code> (ou <code>TOS → LIS</code> se Hub Azul).</div>
+            <span class="badge b-warn">Depende do voo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALHE OPÇÃO C: ESTOCOLMO + ABISKO + TREM NARVIK -->
+      <div id="opt-C" class="opt-detail card">
+        <h2>🇸🇪🇳🇴 Opção C — Estocolmo + Abisko + Trem Panorâmico até Narvik (Aurora + 100% Trem)</h2>
+        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
+          A <strong>mais econômica entre as opções com Aurora Boreal</strong> e 100% alinhada ao perfil ferroviário do casal: 2 dias em <strong>Estocolmo</strong> + <strong>trem noturno SJ</strong> até <strong>Abisko</strong> (melhor microclima de céu limpo da Europa) + <strong>trem panorâmico <em>Ofotbanen</em></strong> (1h40) até os fiordes noruegueses de <strong>Narvik</strong>!
+        </p>
+
+        <div class="cost-strip">
+          <div class="cost-box">
+            <div class="cost-box-label"><span>✈️🚂 Acréscimo Passagens + Trens (Casal)</span><span class="badge b-done">Melhor custo c/ Aurora</span></div>
+            <div class="cost-box-val">+R$ 5.700 – R$ 7.800 <span class="eur">(€ 915 – € 1.255)</span></div>
+            <div class="cost-box-sub">
+              <code>BER → ARN</code> <strong>R$ 1.224–1.392</strong> (€ 197–224) · Trem noturno SJ 1ª classe c/ banheiro privativo <strong>~R$ 2.000–2.800</strong> (€ 320–450, economiza 1 diária) · Trem panorâmico <code>Abisko ↔ Narvik</code> <strong>~R$ 225–350</strong> I/V (€ 36–56) · Transfer Kiruna <strong>~R$ 250</strong> · <code>KRN → ARN</code> <strong>R$ 1.653–2.119</strong> (€ 266–341) · Ajuste retorno via <code>ARN</code> (<strong>+R$ 265</strong> Hub Azul ou <strong>+R$ 1.200</strong> Open-Jaw TAP).
+            </div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🏨 Hospedagem Norte (5–6 noites em hotel)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
+            <div class="cost-box-val">R$ 6.000 – R$ 8.200 <span class="eur">(€ 965 – € 1.320)</span></div>
+            <div class="cost-box-sub">
+              2 noites Estocolmo + 3–4 noites Abisko/Narvik (descontando 1 noite dormindo no trem SJ). <em>Pouca oferta c/ banheiro privativo em Abisko — reservar cedo!</em> <strong>Total viagem estimado: R$ 49.000 – R$ 60.100 (€ 7.880–9.665).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Maior chance climática de céu limpo da Europa (<em>Blue Hole</em>); 100% trem (zero aluguel/seguro de carro); une capital vibrante (Estocolmo) + Ártico (Abisko) + fiorde norueguês (Narvik).</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Pouca oferta de quartos com banheiro privativo em Abisko (precisa reservar assim que definir); trem noturno SJ abre só 3–4 meses antes (mai–jun/2027).</div>
+        </div>
+
+        <div class="timeline">
+          <div class="day-row">
+            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
+            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
+            <span class="badge b-done">Hotel pré-reservado</span>
+          </div>
+          <div class="day-row fixed">
+            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
+            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo + comemoração pós-prova!</div>
+            <span class="badge b-now">DATA FIXA</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
+            <div><strong>Recuperação + Berlim clássica</strong> · Muro, Reichstag, Ilha dos Museus (ou voo noturno p/ Estocolmo).</div>
+            <span class="badge b-warn">Flexível ±1 dia</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">28–29/09<small>Estocolmo · 2 noites</small></div>
+            <div><strong>✈️ Voo direto <code>BER → ARN</code> (1h35) + Estocolmo</strong> · Gamla Stan caminhável, Museu Vasa, metrô artístico e cafés suecos.</div>
+            <span class="badge b-wait">Hotel a definir</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">30/09 (Qui)<small>Trem Noturno SJ</small></div>
+            <div><strong>🚂 Embarque no Trem Noturno SJ (1ª classe c/ banheiro privativo)</strong> · Estocolmo → Abisko (~17h, dorme no trem e economiza 1 noite de hotel!).</div>
+            <span class="badge b-aurora">Abre mai–jun/27</span>
+          </div>
+          <div class="day-row arctic">
+            <div class="day-date">01–04/10<small>Abisko + Narvik · 3–4n</small></div>
+            <div><strong>✨ Abisko (<em>Blue Hole</em>) + Trem Panorâmico <em>Ofotbanen</em> até Narvik!</strong> · Aurora Sky Station, lago Torneträsk e viagem de 1h40 numa das ferrovias mais bonitas do mundo descendo até os fiordes noruegueses (bate-volta ou 1 noite em Narvik).</div>
+            <span class="badge b-aurora">Aurora + Fiorde</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
+            <div><strong>Volta ao Brasil</strong> · Transfer Kiruna + voo <code>KRN → ARN</code> + retorno direto <code>ARN → LIS → CNF</code> (excelente p/ Hub Azul!).</div>
+            <span class="badge b-warn">Depende do voo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALHE OPÇÃO D: EUROPA CENTRAL DE TREM -->
+      <div id="opt-D" class="opt-detail card">
+        <h2>🇨🇿🇦🇹🇭🇺 Opção D — Clássico da Europa Central de TREM: Praga + Viena + Budapeste</h2>
+        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
+          Alternativa fora do Ártico que maximiza a preferência por <strong>trem direto</strong>, ritmo dinâmico de <strong>2 dias por capital histórica</strong>, clima ameno de outono (~15–20 °C) e <strong>banhos termais em Budapeste</strong> — economizando <strong>~R$ 8.000 a R$ 13.000</strong> frente às rotas árticas!
+        </p>
+
+        <div class="cost-strip">
+          <div class="cost-box savings">
+            <div class="cost-box-label"><span>🚂✈️ Acréscimo Passagens + Trens (Casal)</span><span class="badge b-done">Economia ~R$ 8k–13k!</span></div>
+            <div class="cost-box-val">+R$ 500 – R$ 2.500 <span class="eur">(€ 80 – € 400)</span></div>
+            <div class="cost-box-sub">
+              3 trens diretos comprados na abertura (DB/ČD/ÖBB): <strong>R$ 560–1.060</strong> (€ 90–170 total casal!) + volta <code>BUD → LIS</code> direto <strong>R$ 2.060</strong> (R$ 490 mais barato que <code>BER → LIS</code>!) ou <code>BUD → BER</code> direto <strong>R$ 1.120–1.409</strong>.
+            </div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🏨 Hospedagem Capitais (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
+            <div class="cost-box-val">R$ 4.500 – R$ 6.500 <span class="eur">(€ 725 – € 1.045)</span></div>
+            <div class="cost-box-sub">
+              ~2 noites em Praga + ~2 noites em Viena + 2–3 noites em Budapeste (Booking com banheiro privativo perto de metrô/centro). <strong>Total viagem estimado: R$ 40.500 – R$ 50.500 (€ 6.510–8.120).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Economia de ~R$ 8.000 a R$ 13.000 no orçamento total; zero aeroportos internos; clima super agradável; gastronomia/arquitetura top + banhos termais em Budapeste.</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Não inclui Aurora Boreal (deixaria o sonho da Aurora para uma viagem dedicada no futuro).</div>
+        </div>
+
+        <div class="timeline">
+          <div class="day-row">
+            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
+            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
+            <span class="badge b-done">Hotel pré-reservado</span>
+          </div>
+          <div class="day-row fixed">
+            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
+            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo + comemoração!</div>
+            <span class="badge b-now">DATA FIXA</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
+            <div><strong>Recuperação + Berlim clássica</strong> · Dia tranquilo de recuperação antes de embarcar no trem em Berlin Hbf.</div>
+            <span class="badge b-warn">Flexível ±1 dia</span>
+          </div>
+          <div class="day-row euro">
+            <div class="day-date">28–29/09<small>Praga · 2 noites</small></div>
+            <div><strong>🚂 Trem direto <code>Berlim → Praga</code> (4h15 pelo Vale do Elba!)</strong> · Ponte Carlos, Castelo de Praga, Cidade Velha e Relógio Astronômico — tudo a pé ou metrô.</div>
+            <span class="badge b-euro">Trem DB / ČD</span>
+          </div>
+          <div class="day-row euro">
+            <div class="day-date">30/09–01/10<small>Viena · 2 noites</small></div>
+            <div><strong>🚂 Trem direto <code>Praga → Viena</code> (4h)</strong> · Palácio de Schönbrunn, centro imperial caminhável, cafés vienenses e Ópera Estatal.</div>
+            <span class="badge b-euro">Trem ČD / ÖBB</span>
+          </div>
+          <div class="day-row euro">
+            <div class="day-date">02–04/10<small>Budapeste · 2–3 noites</small></div>
+            <div><strong>🚂♨️ Trem direto <code>Viena → Budapeste</code> (2h40) + Banhos Termais</strong> · Parlamento iluminado, Bastião dos Pescadores, cruzeiro no Danúbio e relax nos <strong>Banhos Termais Széchenyi / Gellért</strong>!</div>
+            <span class="badge b-euro">Termais + Trem</span>
+          </div>
+          <div class="day-row">
+            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
+            <div><strong>Volta ao Brasil</strong> · Voo direto <code>BUD → LIS</code> (R$ 2.060 — casa perfeitamente com Azul <code>CNF↔LIS</code>!) ou <code>BUD → BER</code> (R$ 1.120–1.409) p/ bilhete TAP.</div>
+            <span class="badge b-warn">Depende do voo</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top:-6px;">
+        *Nota: a antiga opção da Casa do Papai Noel em Rovaniemi (Finlândia) foi retirada do shortlist principal por menor prioridade do casal, mas pode ser reativada a qualquer momento.
+      </p>
+
+    </section>
+
+    <!-- ==================== ABA 4: VOOS, TRENS & HOTÉIS ==================== -->
+    <section id="tab-logistica" class="tab-panel stack">
+
+      <!-- COMPARATIVO PROTAGONISTA: EUROPA vs BERLIM -->
+      <div class="card">
+        <h2>⚖️ Decisão de Passagens: Chegar/Sair da Europa vs. Chegar/Sair de Berlim</h2>
+        <p class="muted" style="margin-top:-4px; margin-bottom:6px;">
+          Comparação na mesma régua para <strong>2 adultos com 2 malas despachadas + assentos</strong> · Cotação real de <strong>09/12/2026</strong> (1 EUR ≈ R$ 6,22).
+          Separação explícita entre <strong>Parcela 1 (Brasil ↔ Europa)</strong> e <strong>Parcela 2 (trecho adicional até/de Berlim)</strong>.
+        </p>
+
+        <div class="strategy-grid">
+          <!-- ESTRATÉGIA 1: AZUL -->
+          <div class="strategy-card azul">
+            <div class="strategy-head">
+              <div>
+                <span class="badge b-info">Estratégia 1 · 2 Bilhetes Separados</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🟦 Chegar por Lisboa (Azul)</h3>
+              </div>
+              <span class="badge b-done">Abaixo da meta CNF↔LIS!</span>
+            </div>
+
+            <div class="parcel-list">
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 1 — Brasil ↔ Europa</strong>
+                  Azul <code>CNF → VCP → LIS</code> (malas + assentos R$ 0 na categoria Azul)
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">R$ 12.664</span>
+                  <span class="eur">(€ 2.036)</span>
+                </div>
+              </div>
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 2 — Trecho adicional até/de Berlim</strong>
+                  <code>LIS ↔ BER</code> I/V direto c/ 2 malas (Ryanair R$ 5.086 ou TAP R$ 5.232)
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">+R$ 5.086 – R$ 5.232</span>
+                  <span class="eur">(€ 818 – € 841)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="parcel-total">
+              <span class="t-lbl">Total chegada e saída de Berlim</span>
+              <div class="t-val">
+                <span class="t-brl">R$ 17.750 – R$ 17.896</span>
+                <span class="t-eur">(€ 2.854 – € 2.877) · base sem 2ª metade</span>
+              </div>
+            </div>
+
+            <div class="small" style="color:var(--muted);">
+              <strong>Quando vence:</strong> nas <strong>Opções C</strong> (<code>ARN→LIS</code> direto ~R$ 2.800) e <strong>D</strong> (<code>BUD→LIS</code> direto R$ 2.060 — mais barato que <code>BER→LIS</code>!), ou se emitirem <code>CNF↔LIS</code> em <strong>pontos Azul</strong>.<br>
+              <strong>Atenção:</strong> 1 parada em VCP (14h10) e exige folga de conexão em Lisboa por serem bilhetes separados.
+            </div>
+          </div>
+
+          <!-- ESTRATÉGIA 2: TAP -->
+          <div class="strategy-card tap">
+            <div class="strategy-head">
+              <div>
+                <span class="badge b-aurora">Estratégia 2 · 1 Bilhete Protegido</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🟩 Bilhete Único até Berlim (TAP)</h3>
+              </div>
+              <span class="badge b-info">Conexão protegida</span>
+            </div>
+
+            <div class="parcel-list">
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 1 — Brasil ↔ Berlim (completo)</strong>
+                  TAP <code>CNF → LIS → BER</code> (base R$ 14.436 + malas + assentos; Kiwi c/ 2 malas: R$ 17.862)
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">R$ 17.800 – R$ 18.400</span>
+                  <span class="eur">(€ 2.862 – € 2.958)</span>
+                </div>
+              </div>
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 2 — Trecho adicional até/de Berlim</strong>
+                  Não precisa comprar trecho separado até Berlim
+                </div>
+                <div class="parcel-val">
+                  <span class="brl" style="color:var(--success);">R$ 0</span>
+                  <span class="eur">(já incluso)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="parcel-total">
+              <span class="t-lbl">Total chegada e saída de Berlim</span>
+              <div class="t-val">
+                <span class="t-brl">R$ 17.800 – R$ 18.400</span>
+                <span class="t-eur">(€ 2.862 – € 2.958) · base sem 2ª metade</span>
+              </div>
+            </div>
+
+            <div class="small" style="color:var(--muted);">
+              <strong>Quando vence:</strong> casa muito bem com as <strong>Opções A</strong> (<code>BER↔KEF</code> R$ 4.810 I/V) e <strong>B</strong> (<code>BER↔TOS</code> R$ 4.773 I/V), dando conexão 100% protegida e voo <strong>direto <code>CNF ↔ LIS</code></strong> (9h20 vs. 14h10 via VCP).<br>
+              <strong>Meta monitoramento:</strong> se cair abaixo de R$ 14–15k c/ malas em jan–mai/2027, vence com folga em qualquer rota!
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>💡 Insight-chave para a conversa:</strong> para chegar e sair de Berlim os dois praticamente <strong>empatam (~R$ 17,8k vs. ~R$ 18,1k)</strong>.
+          Por isso, se escolherem <strong>Opção C (Estocolmo/Abisko)</strong> ou <strong>Opção D (Budapeste)</strong>, a <strong>Azul via Lisboa</strong> leva vantagem pela volta barata e direta até Lisboa (ou pontos Azul); já para <strong>Opção A (Islândia)</strong> e <strong>Opção B (Tromsø)</strong>, voltar via Berlim com <strong>TAP bilhete único</strong> fica mais simples e competitivo!
+        </div>
+      </div>
+
+      <!-- VOOS INTERCONTINENTAIS DETALHADOS -->
+      <div class="card">
+        <h2>✈️ Histórico de Cotações Intercontinentais (2 adultos · 08–09/12/2026)</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:12px;">Sempre somando bagagem despachada + assentos nas concorrentes da Azul. Ref.: 1 EUR ≈ R$ 6,22.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rota &amp; Companhia</th>
+                <th>Datas Ref.</th>
+                <th>Escalas / Tempo</th>
+                <th>Tarifa Base (2x)</th>
+                <th>Extras (Malas/Ass.)</th>
+                <th>Total Real (R$ / Ref. €)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><strong>Azul (<code>AD</code>) — <code>CNF ↔ LIS</code></strong><br><span class="small">Bilhete único · Só Brasil↔Europa</span></td>
+                <td>22/09 – 06/10</td>
+                <td>1 parada (VCP) · 14h10</td>
+                <td class="num">R$ 12.664</td>
+                <td><span class="badge b-done">R$ 0 (Azul)</span></td>
+                <td class="num">R$ 12.664 <span class="eur">(€ 2.036)</span><br><span class="small">c/ LIS↔BER: R$ 17.750–17.896</span></td>
+                <td><span class="badge b-done">Queda -R$ 1.934</span><br><span class="small">Abaixo da meta R$ 14k</span></td>
+              </tr>
+              <tr>
+                <td><strong>TAP (parceira Azul) — <code>CNF ↔ BER</code></strong><br><span class="small">Bilhete único até Berlim</span></td>
+                <td>22/09 – 06/10</td>
+                <td>1 parada (LIS) · 14h05</td>
+                <td class="num">R$ 14.436</td>
+                <td class="small">+R$ 2.740 malas<br>+~R$ 1.200 assentos</td>
+                <td class="num">R$ 17.800 – 18.400<br><span class="eur">(€ 2.862 – € 2.958)</span></td>
+                <td><span class="badge b-info">Mais prático</span><br><span class="small">Kiwi c/ 2 malas: R$ 17.862</span></td>
+              </tr>
+              <tr>
+                <td><strong>TAP Open-Jaw — <code>CNF→BER</code> / <code>ARN→CNF</code></strong><br><span class="small">Retorno direto de Estocolmo (Opção C)</span></td>
+                <td>22/09 – 06/10</td>
+                <td>1 parada (LIS)*</td>
+                <td class="num">R$ 15.647</td>
+                <td class="small">+R$ 2.740 malas<br>+~R$ 1.200 assentos</td>
+                <td class="num">R$ 19.000 – 19.600<br><span class="eur">(€ 3.055 – € 3.151)</span></td>
+                <td><span class="badge b-warn">Subiu +R$ 898</span><br><span class="small">*Pernoite em Lisboa na volta</span></td>
+              </tr>
+              <tr>
+                <td><strong>TAP Direto — <code>CNF ↔ LIS</code></strong><br><span class="small">Único voo direto de Confins</span></td>
+                <td>22/09 – 06/10</td>
+                <td><strong>Direto</strong> · 9h20</td>
+                <td class="num">R$ 14.417</td>
+                <td class="small">+R$ 2.740 malas<br>+~R$ 1.000 assentos</td>
+                <td class="num">R$ 17.900 – 18.200<br><span class="eur">(€ 2.878 – € 2.926)</span></td>
+                <td><span class="badge b-wait">Só se cair</span><br><span class="small">Só Brasil↔Europa</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gol + KLM / Air France — <code>CNF ↔ BER</code></strong></td>
+                <td>22/09 – 06/10</td>
+                <td>2 paradas · 18h+</td>
+                <td class="num">R$ 17.344+</td>
+                <td class="small">+~R$ 4.000</td>
+                <td class="num">R$ 21.300 – 22.900<br><span class="eur">(€ 3.424 – € 3.682)</span></td>
+                <td><span class="badge b-wait">Descartado hoje</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRECHOS INTRA-EUROPEUS E TRENS -->
+      <div class="card">
+        <h2>🇪🇺 Voos Intra-Europeus &amp; Trens das 4 Finalistas (2 adultos c/ 2 malas · 08–09/12)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trecho</th>
+                <th>Modo / Companhia</th>
+                <th>Duração</th>
+                <th>Valor Casal (R$ / Ref. €)</th>
+                <th>Para qual Opção?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><code>LIS ↔ BER</code> (I/V) · ou só ida <code>LIS → BER</code></td>
+                <td>✈️ Direto (Ryanair / TAP)</td>
+                <td>3h25 – 3h45</td>
+                <td class="num">R$ 5.086 – R$ 5.232 <span class="eur">(€ 818–841)</span><br><span class="small">Só ida: R$ 2.471–2.699 (€ 397–434)</span></td>
+                <td>Parcela 2 Hub Azul</td>
+              </tr>
+              <tr>
+                <td><code>BER → KEF</code> / <code>KEF → BER</code> (Islândia)</td>
+                <td>✈️ 1 parada OSL (Norwegian / LOT)</td>
+                <td>~10h15 (checar diretos)</td>
+                <td class="num">R$ 2.445 ida · R$ 2.365 volta<br><span class="eur">(€ 393 ida · € 380 volta)</span></td>
+                <td><span class="badge b-aurora">Opção A · Islândia</span></td>
+              </tr>
+              <tr>
+                <td><code>KEF → LIS</code> (volta Islândia p/ Hub Azul)</td>
+                <td>✈️ Direto (Icelandair/TAP) / 1p (Swiss)</td>
+                <td>4h20 direto</td>
+                <td class="num">R$ 4.377 – R$ 5.558<br><span class="eur">(€ 704 – € 894)</span></td>
+                <td><span class="badge b-aurora">Opção A · Hub Azul</span></td>
+              </tr>
+              <tr>
+                <td><code>BER → TOS</code> / <code>TOS → BER</code> (Tromsø)</td>
+                <td>✈️ 1 parada OSL (Norwegian) / CPH (SAS)</td>
+                <td>4h45 ida / 5h50 volta</td>
+                <td class="num">R$ 2.456 ida · R$ 2.317 volta<br><span class="eur">(€ 395 ida · € 373 volta)</span></td>
+                <td><span class="badge b-aurora">Opção B · Tromsø</span></td>
+              </tr>
+              <tr>
+                <td><code>TOS → LIS</code> (volta Tromsø p/ Hub Azul)</td>
+                <td>✈️ 1 parada OSL (SAS+TAP / Norwegian)</td>
+                <td>16h45</td>
+                <td class="num">R$ 5.177 – R$ 5.262<br><span class="eur">(€ 832 – € 846)</span></td>
+                <td><span class="badge b-aurora">Opção B · Hub Azul</span></td>
+              </tr>
+              <tr>
+                <td><code>BER → ARN</code> · <code>KRN → ARN</code> · <code>ARN → LIS</code></td>
+                <td>✈️ Direto (Norwegian / SAS / TAP)</td>
+                <td>1h35 / 1h35 / 4h35</td>
+                <td class="num">R$ 1.224–1.392 · R$ 1.653–2.119<br><span class="small">ARN→LIS: R$ 2.757–2.814 (€ 443–452)</span></td>
+                <td><span class="badge b-info">Opção C · Abisko</span></td>
+              </tr>
+              <tr>
+                <td><code>Estocolmo → Abisko</code> (Trem Noturno SJ)</td>
+                <td>🚂 <strong>SJ</strong> · 1ª classe c/ banheiro privativo</td>
+                <td>~17h (noturno)</td>
+                <td class="num">R$ 2.000 – R$ 2.800<br><span class="eur">(€ 320 – € 450 · economiza 1 diária)</span></td>
+                <td><span class="badge b-info">Opção C · Abre mai–jun/27</span></td>
+              </tr>
+              <tr>
+                <td><code>Abisko ↔ Narvik</code> (Trem <em>Ofotbanen</em>)</td>
+                <td>🚂 <strong>SJ</strong> · Trem panorâmico p/ fiordes</td>
+                <td>~1h40 cada trecho</td>
+                <td class="num">R$ 225 – R$ 350<br><span class="eur">(€ 36 – € 56 · I/V p/ 2 adultos!)</span></td>
+                <td><span class="badge b-info">Opção C · Abre jun/27</span></td>
+              </tr>
+              <tr>
+                <td><code>Berlim → Praga → Viena → Budapeste</code></td>
+                <td>🚂 <strong>DB / ČD / ÖBB</strong> · 3 trens diretos</td>
+                <td>4h15 + 4h + 2h40</td>
+                <td class="num" style="color:var(--success);">R$ 560 – R$ 1.060<br><span class="eur">(€ 90 – € 170 · todos os 3 trechos!)</span></td>
+                <td><span class="badge b-euro">Opção D · Abre mar–abr/27</span></td>
+              </tr>
+              <tr class="highlight">
+                <td><code>BUD → LIS</code> · ou <code>BUD → BER</code> (Budapeste)</td>
+                <td>✈️ Direto (Ryanair / Wizz)</td>
+                <td>3h55 (LIS) / 1h30 (BER)</td>
+                <td class="num">R$ 2.060 – R$ 2.128 <span class="eur">(€ 331–342 p/ LIS)</span><br><span class="small">BUD→BER: R$ 1.120–1.409 (€ 180–227)</span></td>
+                <td><span class="badge b-done">Opção D · Mais barato que BER→LIS!</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HOSPEDAGEM -->
+      <div class="card">
+        <h2>🏨 Hospedagem no Booking.com — Berlim (Valor Exato Pré-reservado)</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:12px;">23/09 a 27/09/2027 (4 noites · 2 adultos · 1 quarto · banheiro privativo obrigatório · cancelamento grátis). Cotação Booking de 08/12/2026.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hotel (Berlim)</th>
+                <th>Bairro &amp; Acesso Largada</th>
+                <th>Nota (Loc.)</th>
+                <th>Cancelamento</th>
+                <th>Total 4 Noites (R$ / Ref. €)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td>
+                  <strong>Leonardo Smart Hotel Berlin Alexanderplatz</strong><br>
+                  <span class="small">Duplo Comfort · Banheiro privativo</span><br>
+                  <span class="small" style="color:var(--success); font-weight:700;">Diárias R$ 5.303,40 (€ 844,20) + Taxas R$ 398,00 (€ 63,32)</span>
+                </td>
+                <td>Mitte · U5 direto p/ largada (~15 min) · Metrô a 350 m</td>
+                <td class="num">8,2 (9,3)</td>
+                <td>Grátis até <strong>09/09/2027</strong><br><span class="small">Pague depois</span></td>
+                <td class="num">
+                  R$ 5.701,40 <span class="eur">(€ 907,52)</span><br>
+                  <span class="small" style="color:var(--success);">Tarifa atual: R$ 6.058 (€ 974)</span>
+                </td>
+                <td>
+                  <span class="badge b-done">Pré-reservado</span><br>
+                  <span class="badge b-done" style="margin-top:4px;">Economia R$ 357!</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>ABION Villa Suites</strong><br><span class="small">Executivo 45 m² · Banheiro privativo</span></td>
+                <td>Mitte/Tiergarten · U-Bahn 350 m · Tiergarten 1,9 km</td>
+                <td class="num">9,0 (9,5)</td>
+                <td>Grátis até 20/09/2027<br><span class="small">Pré-pago reembolsável</span></td>
+                <td class="num">~R$ 6.649<br><span class="eur">(€ 1.069)</span></td>
+                <td><span class="badge b-info">Upgrade (+R$ 948 / +€ 161)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Leonardo Hotel Berlin</strong><br><span class="small">Duplo Comfort 18 m² · Privativo</span></td>
+                <td>Charlottenburg · U2 a 100 m · 5 km largada</td>
+                <td class="num">8,7 (9,0)</td>
+                <td>Grátis até 09/09/2027</td>
+                <td class="num">~R$ 6.419<br><span class="eur">(€ 1.032)</span></td>
+                <td><span class="badge b-wait">Comparativo</span></td>
+              </tr>
+              <tr>
+                <td><strong>Motel One Berlin-Ku'Damm</strong><br><span class="small">Duplo Standard 16 m² · Privativo</span></td>
+                <td>Charlottenburg / Zoo · S-Bahn 200 m</td>
+                <td class="num">8,4 (9,2)</td>
+                <td>Grátis até 09/09/2027</td>
+                <td class="num">~R$ 7.613<br><span class="eur">(€ 1.224)</span></td>
+                <td><span class="badge b-wait">Comparativo</span></td>
+              </tr>
+              <tr>
+                <td><strong>Premier Inn Berlin City Centre</strong><br><span class="small">Duplo Standard · Privativo</span></td>
+                <td>Tiergarten · U-Bahn 500 m · Tiergarten 800 m</td>
+                <td class="num">8,3 (8,8)</td>
+                <td>Grátis até 16/09/2027</td>
+                <td class="num">~R$ 8.503<br><span class="eur">(€ 1.367)</span></td>
+                <td><span class="badge b-wait">Comparativo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:16px; padding:14px 16px; border:1px dashed #cbd5e1; border-radius:11px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">🏨 Hospedagem na 2ª Metade (5 a 7 noites · Booking c/ banheiro privativo)</strong>
+            <span class="badge b-wait">Estimativa preliminar · menos prioritária nesta fase</span>
+          </div>
+          <div class="grid-4">
+            <div><strong>🇮🇸 Opção A (Islândia · 6–7n):</strong><br><span class="brl">R$ 7.500 – R$ 10.500</span> <span class="eur">(€ 1.205–1.690)</span></div>
+            <div><strong>🇳🇴 Opção B (Tromsø/Fiordes · 6–7n):</strong><br><span class="brl">R$ 7.200 – R$ 9.800</span> <span class="eur">(€ 1.160–1.575)</span></div>
+            <div><strong>🇸🇪 Opção C (Estocolmo/Abisko · 5–6n):</strong><br><span class="brl">R$ 6.000 – R$ 8.200</span> <span class="eur">(€ 965–1.320)</span></div>
+            <div><strong>🇪🇺 Opção D (Praga/Viena/Budapeste · 6–7n):</strong><br><span class="brl" style="color:var(--success);">R$ 4.500 – R$ 6.500</span> <span class="eur">(€ 725–1.045)</span></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== ABA 5: CUSTOS ESTIMADOS ==================== -->
+    <section id="tab-custos" class="tab-panel stack">
+
+      <div class="callout info">
+        <div>
+          <p class="callout-title">💡 Transparência Total nos Números (2 adultos · ~14 dias · 1 EUR ≈ R$ 6,22 em 09/12/2026)</p>
+          <p><strong>Hotel Berlim (R$ 5.701,40)</strong> é valor <strong>exato pré-reservado</strong>. <strong>Voos Brasil↔Berlim e intra-europeus</strong> são <strong>cotações reais de 08–09/12/2026</strong>. Demais itens (incluindo hospedagem da 2ª metade) são estimativas para balizar a decisão entre as 4 finalistas (A, B, C e D).</p>
+        </div>
+      </div>
+
+      <!-- RESUMO COMPARATIVO DAS 2 ESTRATÉGIAS DE ENTRADA -->
+      <div class="card">
+        <h2>✈️ Base de Passagens Aéreas: Chegar por Lisboa (Azul) vs. Direto até Berlim (TAP)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Etapa da Passagem (2 adultos c/ 2 malas + assentos)</th>
+                <th>Estratégia 1 · Chegar por Lisboa — Azul (2 bilhetes)</th>
+                <th>Estratégia 2 · Bilhete Único até Berlim — TAP (1 bilhete)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Brasil ↔ Europa (Chegada e saída da Europa)</strong></td>
+                <td class="num">R$ 12.664 <span class="eur">(€ 2.036)</span><br><span class="small">Azul <code>CNF↔LIS</code> (malas/assentos inclusos)</span></td>
+                <td class="num">R$ 17.800 – R$ 18.400 <span class="eur">(€ 2.862 – € 2.958)</span><br><span class="small">TAP <code>CNF→LIS→BER</code> (base R$ 14.436 + extras)</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. Trecho adicional até/de Berlim (<code>LIS ↔ BER</code> I/V)</strong></td>
+                <td class="num">+R$ 5.086 – R$ 5.232 <span class="eur">(€ 818 – € 841)</span><br><span class="small">Ryanair/TAP direto c/ 2 malas</span></td>
+                <td class="num" style="color:var(--success);">R$ 0 <span class="eur">(já incluso)</span></td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>TOTAL Chegada e Saída de BERLIM (base sem 2ª metade)</strong></td>
+                <td class="num">R$ 17.750 – R$ 17.896 <span class="eur">(€ 2.854 – € 2.877)</span></td>
+                <td class="num">R$ 17.800 – R$ 18.400 <span class="eur">(€ 2.862 – € 2.958)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMPARATIVO DE CUSTO TOTAL DAS 4 OPÇÕES FINALISTAS -->
+      <div class="card">
+        <h2>🧭 Comparativo Financeiro das 4 Finalistas (Casal · 2 adultos)</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:12px;">Soma a base atual de chegada/saída de Berlim (R$ 17.750–18.400, podendo cair ~R$ 4k+ se bater a meta &lt; R$ 14k) + hotel Berlim pré-reservado (R$ 5.701,40) + acréscimo de transporte e hospedagem da 2ª metade + alimentação, passeios/termais/tours e inscrições/seguro (~R$ 12k–15k na Europa Central; ~R$ 14k–22k na Escandinávia/Islândia).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Opção de Roteiro</th>
+                <th>Acréscimo Passagens / Trens / Carro<br><span class="small">(Foco principal da decisão)</span></th>
+                <th>Est. Hospedagem 2ª Metade<br><span class="small">(Preliminar · secundária)</span></th>
+                <th>Total Viagem Completo (Casal)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🇮🇸 Opção A — Islândia (Aurora + Lagoas Termais + Carro)</strong></td>
+                <td class="num">+R$ 7.500 – R$ 9.900<br><span class="eur">(€ 1.205 – € 1.590)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 7.500 – R$ 10.500<br><span class="eur">(€ 1.205 – € 1.690)</span></td>
+                <td class="num">R$ 53.600 – R$ 66.500<br><span class="eur">(€ 8.620 – € 10.690)</span></td>
+              </tr>
+              <tr>
+                <td><strong>🇳🇴 Opção B — Tromsø + Fiordes Senja/Lofoten (Aurora)</strong></td>
+                <td class="num">+R$ 7.150 – R$ 8.600<br><span class="eur">(€ 1.150 – € 1.385)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 7.200 – R$ 9.800<br><span class="eur">(€ 1.160 – € 1.575)</span></td>
+                <td class="num">R$ 52.500 – R$ 63.500<br><span class="eur">(€ 8.440 – € 10.210)</span></td>
+              </tr>
+              <tr class="highlight-blue">
+                <td><strong>🇸🇪🇳🇴 Opção C — Estocolmo + Abisko + Trem Narvik (Aurora + Trem)</strong><br><span class="badge b-info" style="margin-top:3px;">Mais econômica com Aurora</span></td>
+                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
+                <td class="num">R$ 49.000 – R$ 60.100<br><span class="eur">(€ 7.880 – € 9.665)</span></td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>🇨🇿🇦🇹🇭🇺 Opção D — Praga + Viena + Budapeste de Trem (Sem Aurora)</strong><br><span class="badge b-done" style="margin-top:3px;">Economia de ~R$ 8k–13k</span></td>
+                <td class="num" style="color:var(--success);">+R$ 500 – R$ 2.500<br><span class="eur">(€ 80 – € 400)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 4.500 – R$ 6.500<br><span class="eur">(€ 725 – € 1.045)</span></td>
+                <td class="num" style="color:var(--success);">R$ 40.500 – R$ 50.500<br><span class="eur">(€ 6.510 – € 8.120)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABELA CONSOLIDADA POR CATEGORIA -->
+      <div class="card">
+        <h2>💰 Orçamento Consolidado por Categoria (Casal · 2 adultos)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Tipo do Dado</th>
+                <th>Valor em R$ (BRL)</th>
+                <th>Ref. EUR (€)</th>
+                <th>Observações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Voos Brasil ↔ Europa + chegada/saída Berlim (2x)</strong></td>
+                <td><span class="badge b-info">Cotação 09/12</span></td>
+                <td class="num">R$ 17.750 – R$ 18.400</td>
+                <td class="eur">(€ 2.854 – € 2.958)</td>
+                <td>Azul <code>CNF↔LIS</code> (R$ 12.664) + <code>LIS↔BER</code> (R$ 5.086–5.232) OU TAP <code>CNF↔BER</code> (R$ 17,8k–18,4k). Meta: &lt; R$ 14k!</td>
+              </tr>
+              <tr>
+                <td><strong>Acréscimo Passagens / Trens / Carro (2ª metade, 2x)</strong></td>
+                <td><span class="badge b-info">Cotação + Est.</span></td>
+                <td class="num">R$ 500 – R$ 9.900</td>
+                <td class="eur">(€ 80 – € 1.590)</td>
+                <td>A: +R$ 7,5k–9,9k · B: +R$ 7,15k–8,6k · C: +R$ 5,7k–7,8k · D: +R$ 0,5k–2,5k</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Hospedagem Berlim (23–27/09, 4 noites)</strong></td>
+                <td><span class="badge b-done">Pré-reservado</span></td>
+                <td class="num">R$ 5.701,40</td>
+                <td class="eur">(€ 907,52)</td>
+                <td><strong>Leonardo Smart Alexanderplatz</strong> — R$ 5.303,40 (€ 844,20) + R$ 398,00 (€ 63,32) taxas. Economia de R$ 357!</td>
+              </tr>
+              <tr>
+                <td><strong>Hospedagem 2ª metade (5–7 noites)</strong></td>
+                <td><span class="badge b-wait">Est. Preliminar</span></td>
+                <td class="num">R$ 4.500 – R$ 10.500</td>
+                <td class="eur">(€ 725 – € 1.690)</td>
+                <td>Booking banheiro privativo (A: R$ 7,5k–10,5k · B: R$ 7,2k–9,8k · C: R$ 6k–8,2k · D: R$ 4,5k–6,5k)</td>
+              </tr>
+              <tr>
+                <td><strong>Transporte Local Berlim (Metrô / Transfers)</strong></td>
+                <td><span class="badge b-warn">Estimado</span></td>
+                <td class="num">R$ 500 – R$ 800</td>
+                <td class="eur">(€ 80 – € 130)</td>
+                <td>Metrô/S-Bahn em Berlim (carro da Islândia/Noruega já contado no acréscimo acima)</td>
+              </tr>
+              <tr>
+                <td><strong>Alimentação (14 dias, casal)</strong></td>
+                <td><span class="badge b-warn">Estimado</span></td>
+                <td class="num">R$ 6.500 – R$ 12.500</td>
+                <td class="eur">(€ 1.045 – € 2.010)</td>
+                <td>Mais em conta na Opção D (Europa Central); mais alta na Islândia/Noruega</td>
+              </tr>
+              <tr>
+                <td><strong>Passeios, Lagoas Termais, Tours Aurora &amp; Museus</strong></td>
+                <td><span class="badge b-warn">Estimado</span></td>
+                <td class="num">R$ 2.200 – R$ 5.500</td>
+                <td class="eur">(€ 355 – € 885)</td>
+                <td>Lagoas termais (Islândia/Budapeste), Sky Station, tours aurora, teleféricos e museus</td>
+              </tr>
+              <tr>
+                <td><strong>Inscrições Maratona (2x) + Seguro Esportivo + eSIM</strong></td>
+                <td><span class="badge b-warn">Estimado</span></td>
+                <td class="num">R$ 3.400 – R$ 4.350</td>
+                <td class="eur">(€ 550 – € 700)</td>
+                <td>Seguro viagem obrigatório com cobertura esportiva (maratona)</td>
+              </tr>
+              <tr class="total-row">
+                <td>TOTAL GERAL ESTIMADO (Casal)</td>
+                <td><span class="badge b-done">R$ 5.701,40 pré-res.</span></td>
+                <td class="num">R$ 40.500 – R$ 66.500</td>
+                <td class="num">(€ 6.510 – € 10.690)</td>
+                <td><span class="small">~R$ 20,2k – R$ 33,2k/pessoa · varia entre Europa Central vs. Ártico · cai ~R$ 4k+ se voos baterem meta</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">Copiado! Agora é só colar no chat com o assistente.</div>
+
+  <script>
+    const STORAGE_KEY = 'viagem-decisoes-2027-09-maratona-berlim';
+
+    // Tabs navigation
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Option A / B / C / D switcher
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const opt = btn.dataset.opt;
+        document.querySelectorAll('.opt-btn').forEach(b => b.classList.toggle('active', b.dataset.opt === opt));
+        document.querySelectorAll('.opt-detail').forEach(d => d.classList.toggle('active', d.id === 'opt-' + opt));
+      });
+    });
+
+    // Interactive Decisions persistence (localStorage)
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateBadge(state);
+    }
+    function updateBadge(state) {
+      const total = document.querySelectorAll('.decision-card').length;
+      const chosen = Object.values(state).filter(v => v && v.choice).length;
+      const remaining = Math.max(0, total - chosen);
+      const badge = document.getElementById('pending-badge');
+      badge.textContent = remaining;
+      badge.style.background = remaining === 0 ? 'var(--success-soft)' : 'var(--danger-soft)';
+      badge.style.color = remaining === 0 ? 'var(--success)' : 'var(--danger)';
+      badge.style.borderColor = remaining === 0 ? 'var(--success-border)' : 'var(--danger-border)';
+    }
+
+    const initialState = loadState();
+    document.querySelectorAll('.decision-card').forEach(card => {
+      const id = card.dataset.decision;
+      const saved = initialState[id] || {};
+      const input = card.querySelector('.note-input');
+      if (saved.note) input.value = saved.note;
+
+      card.querySelectorAll('.choice-opt').forEach(opt => {
+        if (saved.choice === opt.dataset.value) opt.classList.add('selected');
+        opt.addEventListener('click', () => {
+          const st = loadState();
+          const already = opt.classList.contains('selected');
+          card.querySelectorAll('.choice-opt').forEach(o => o.classList.remove('selected'));
+          if (!already) {
+            opt.classList.add('selected');
+            st[id] = { ...(st[id] || {}), choice: opt.dataset.value };
+          } else {
+            st[id] = { ...(st[id] || {}), choice: '' };
+          }
+          saveState(st);
+        });
+      });
+
+      input.addEventListener('input', () => {
+        const st = loadState();
+        st[id] = { ...(st[id] || {}), note: input.value };
+        saveState(st);
+      });
+    });
+    updateBadge(initialState);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function copyDecisions() {
+      const st = loadState();
+      const labels = {
+        'destino-aurora': '1. Roteiro da 2ª Metade (A / B / C / D)',
+        'estrategia-voo': '2. Estratégia de Passagens Aéreas',
+        'ferias-datas': '3. Flexibilidade de Datas/Férias',
+        'hotel-berlim': '4. Hotel em Berlim'
+      };
+      const lines = ['Resumo das nossas decisões — Maratona de Berlim 2027 + 2ª Metade:', ''];
+      let hasAny = false;
+      Object.entries(labels).forEach(([k, label]) => {
+        const item = st[k] || {};
+        if (item.choice || item.note) hasAny = true;
+        lines.push(`- ${label}: ${item.choice || '(ainda em aberto)'}${item.note ? ' | Nota: ' + item.note : ''}`);
+      });
+      if (!hasAny) {
+        showToast('Selecione pelo menos uma opção ou escreva uma nota antes de copiar.');
+        return;
+      }
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Escolhas copiadas! Agora cole no chat com o assistente.'));
+      } else {
+        prompt('Copie o resumo abaixo e cole no chat:', text);
+      }
+    }
+
+    function clearDecisions() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('.choice-opt').forEach(o => o.classList.remove('selected'));
+      document.querySelectorAll('.note-input').forEach(i => i.value = '');
+      updateBadge({});
+      showToast('Marcações limpas.');
+    }
+  </script>
+</body>
+</html>
