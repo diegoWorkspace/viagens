@@ -2,6 +2,5 @@
 
 Resumos interativos em HTML publicados via GitHub Pages.
 
-## Viagens publicadas
-
-- **Maratona de Berlim 2027:** `/berlim-2027/`
+- **Índice geral:** https://diegoworkspace.github.io/viagens/
+- **Maratona de Berlim 2027:** https://diegoworkspace.github.io/viagens/berlim-2027/
