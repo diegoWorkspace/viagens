@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maratona de Berlim 2027 + 2ª Metade (4 Finalistas) — Resumo da Viagem</title>
+  <title>Maratona de Berlim 2027 + Estocolmo, Abisko &amp; Narvik (Opção C)</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -28,9 +28,9 @@
       --aurora: #0f766e;
       --aurora-soft: #f0fdfa;
       --aurora-border: #99f6e4;
-      --euro: #7c3aed;
-      --euro-soft: #f5f3ff;
-      --euro-border: #ddd6fe;
+      --nordic: #4338ca;
+      --nordic-soft: #eef2ff;
+      --nordic-border: #c7d2fe;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
@@ -47,7 +47,7 @@
 
     /* Header */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
       color: #fff;
       padding: 28px 20px 22px;
     }
@@ -64,13 +64,13 @@
     }
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      font-size: clamp(1.32rem, 2.7vw, 1.92rem);
       font-weight: 750;
       letter-spacing: -0.02em;
     }
     .hero-sub {
       margin: 0;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       font-size: 0.96rem;
     }
     .hero-meta {
@@ -90,6 +90,10 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
+    }
+    .pill.pill-ok {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(134, 239, 172, 0.5);
     }
     .updated-tag {
       background: rgba(255, 255, 255, 0.13);
@@ -146,9 +150,9 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
     }
 
     /* Main layout */
@@ -168,11 +172,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
     }
     .stack { display: flex; flex-direction: column; gap: 18px; }
 
@@ -202,7 +201,7 @@
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--surface-soft);
       padding: 1px 5px;
       border-radius: 5px;
@@ -229,6 +228,10 @@
       border-color: var(--success-border);
       background: var(--success-soft);
     }
+    .callout.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
     .callout-title {
       font-weight: 750;
       font-size: 1rem;
@@ -254,13 +257,13 @@
     .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
     .b-info { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
     .b-aurora { background: var(--aurora-soft); color: var(--aurora); border: 1px solid var(--aurora-border); }
-    .b-euro { background: var(--euro-soft); color: var(--euro); border: 1px solid var(--euro-border); }
+    .b-nordic { background: var(--nordic-soft); color: var(--nordic); border: 1px solid var(--nordic-border); }
     .b-wait { background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); }
 
     /* Stepper */
     .stepper {
       display: grid;
-      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      grid-template-columns: repeat(5, minmax(155px, 1fr));
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
@@ -319,6 +322,27 @@
       flex: 0 0 auto;
       margin-top: 2px;
       font-size: 0.95rem;
+    }
+
+    /* Decided Banner Grid */
+    .decided-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .decided-item {
+      background: #fff;
+      border: 1px solid var(--success-border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+    .decided-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--success);
+      margin-bottom: 3px;
     }
 
     /* Flight Strategy Side-by-Side Comparison */
@@ -431,7 +455,7 @@
     }
     .insight-box strong { color: #92400e; }
 
-    /* Cost Strip inside Options A/B/C/D */
+    /* Cost Strip inside Variations */
     .cost-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -468,7 +492,7 @@
     .cost-box.savings .cost-box-label { color: var(--success); }
     .cost-box.secondary .cost-box-label { color: var(--light); }
     .cost-box-val {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -488,13 +512,13 @@
     .decision-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--danger);
+      border-left: 5px solid var(--warn);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
     }
-    .decision-card.prio-med { border-left-color: var(--warn); }
     .decision-card.prio-low { border-left-color: var(--primary); }
+    .decision-card.prio-alert { border-left-color: var(--danger); }
     .decision-head {
       display: flex;
       flex-wrap: wrap;
@@ -513,12 +537,9 @@
     }
     .choice-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
-    }
-    .choice-grid.cols-2 {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
     .choice-opt {
       border: 1.5px solid var(--border);
@@ -547,10 +568,6 @@
       padding: 4px 8px;
       border-radius: 7px;
       margin-top: 2px;
-    }
-    .choice-price.save {
-      color: var(--success);
-      background: rgba(21, 128, 61, 0.1);
     }
     .note-input {
       width: 100%;
@@ -593,12 +610,12 @@
     }
     .btn-outline:hover { background: var(--primary-soft); }
 
-    /* Option Switcher (A / B / C / D) */
+    /* Option Switcher (C1 / C2 / C3) */
     .opt-switcher {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .opt-btn {
       text-align: left;
@@ -626,7 +643,6 @@
       color: var(--primary);
       letter-spacing: 0.04em;
     }
-    .opt-tag.tag-save { color: var(--success); }
     .opt-name {
       font-size: 0.98rem;
       font-weight: 750;
@@ -645,14 +661,8 @@
       flex-direction: column;
       gap: 2px;
     }
-    .opt-cost-pill .main-add {
-      font-weight: 800;
-      color: var(--text);
-    }
-    .opt-cost-pill .sec-hotel {
-      color: var(--light);
-      font-size: 0.76rem;
-    }
+    .opt-cost-pill .main-add { font-weight: 800; color: var(--text); }
+    .opt-cost-pill .sec-hotel { color: var(--light); font-size: 0.76rem; }
 
     .opt-detail { display: none; }
     .opt-detail.active { display: block; animation: fadeIn 0.18s ease-out; }
@@ -662,7 +672,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .pc-box {
       padding: 10px 13px;
@@ -677,49 +687,107 @@
       border-color: var(--warn-border);
     }
 
-    /* Timeline */
+    /* Detailed Day-by-Day Timeline */
+    .block-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 750;
+      font-size: 0.92rem;
+      margin: 18px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .block-banner.berlin { background: #fef2f2; color: #991b1b; border: 1px solid var(--danger-border); }
+    .block-banner.stockholm { background: var(--nordic-soft); color: var(--nordic); border: 1px solid var(--nordic-border); }
+    .block-banner.arctic { background: var(--aurora-soft); color: var(--aurora); border: 1px solid var(--aurora-border); }
+
     .timeline {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .day-row {
-      display: grid;
-      grid-template-columns: 132px 1fr auto;
-      gap: 14px;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 11px;
+    .day-card {
       border: 1px solid var(--border);
+      border-radius: 12px;
       background: #fff;
+      padding: 14px 16px;
     }
-    .day-row.fixed {
-      border-color: var(--danger-border);
+    .day-card.fixed {
+      border: 2px solid var(--danger-border);
       background: #fff8f8;
     }
-    .day-row.arctic {
+    .day-card.arctic {
       border-color: var(--aurora-border);
-      background: var(--aurora-soft);
+      background: #f6fefc;
     }
-    .day-row.euro {
-      border-color: var(--euro-border);
-      background: var(--euro-soft);
+    .day-card.train {
+      border-color: var(--nordic-border);
+      background: #f8f9ff;
     }
-    .day-date {
-      font-weight: 750;
-      font-size: 0.88rem;
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .day-title {
+      font-weight: 800;
+      font-size: 0.95rem;
       color: var(--text);
     }
-    .day-date small {
-      display: block;
-      font-weight: 500;
-      color: var(--light);
-      font-size: 0.78rem;
+    .day-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
     }
-    @media (max-width: 680px) {
-      .day-row { grid-template-columns: 1fr; gap: 6px; }
-      .parcel-row, .parcel-total { flex-direction: column; align-items: flex-start; }
-      .parcel-val, .parcel-total .t-val { text-align: left; }
+    .slot {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .slot strong.slot-lbl {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    /* Destination Hotel Cards (Option C) */
+    .dest-hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .dest-hotel-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+    }
+    .dest-hotel-card.alert {
+      border: 1.5px solid var(--danger-border);
+      background: #fff8f8;
+    }
+    .dest-hotel-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* Tables */
@@ -771,42 +839,17 @@
       border-color: var(--success-border);
       background: linear-gradient(180deg, #f3fef6 0%, #ffffff 48%);
     }
+    .kpi.kpi-primary {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 48%);
+    }
     .kpi-label { font-size: 0.77rem; color: var(--light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
     .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 5px 0 3px; color: var(--text); font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
-    .mini-compare {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-    .mini-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      background: #fff;
-      font-size: 0.84rem;
-    }
-    .mini-box strong.head {
-      display: block;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .mini-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 3px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .mini-line:last-child {
-      border-bottom: none;
-      padding-top: 6px;
-      margin-top: 2px;
-      font-weight: 800;
-      color: var(--text);
+    @media (max-width: 680px) {
+      .parcel-row, .parcel-total { flex-direction: column; align-items: flex-start; }
+      .parcel-val, .parcel-total .t-val { text-align: left; }
     }
 
     .toast {
@@ -836,17 +879,17 @@
     <div class="container">
       <div class="hero-top">
         <div>
-          <h1>🏃‍♂️✨ Maratona de Berlim 2027 + 2ª Metade (4 Finalistas)</h1>
-          <p class="hero-sub">Painel de acompanhamento e decisões para conversar a dois — Diego &amp; Esposa</p>
+          <h1>🏃‍♂️✨ Maratona de Berlim 2027 + Estocolmo, Abisko &amp; Narvik</h1>
+          <p class="hero-sub">Opção C escolhida pelo casal! Painel atualizado para acompanhar passagens (&lt; R$ 12k) e escolher a variação do roteiro</p>
         </div>
         <div class="updated-tag">Atualizado em 09/12/2026 · Câmbio ref.: 1 EUR ≈ R$ 6,22</div>
       </div>
       <div class="hero-meta">
+        <span class="pill pill-ok">✅ Destino Definido: Opção C (100% Trem no Ártico)</span>
         <span class="pill">🛫 Origem: CNF (Confins)</span>
-        <span class="pill">👥 Casal (ambos correm!)</span>
-        <span class="pill">🏁 Prova: 26/09/2027 (Dom)</span>
-        <span class="pill">📅 Janela: ~22/09 a ~06/10/2027 (~14 dias)</span>
-        <span class="pill">🎯 Fase Atual: Passagens &amp; Finalistas A / B / C / D</span>
+        <span class="pill">🏁 Prova: 26/09/2027 (Dom · Casal corre!)</span>
+        <span class="pill">📅 Janela ampla: ~19–23/09 a ~05–10/10/2027</span>
+        <span class="pill">🎯 Fase 2: Passagens &lt; R$ 12k</span>
       </div>
     </div>
   </header>
@@ -855,8 +898,8 @@
   <nav class="tabs-bar" aria-label="Seções do planejamento">
     <div class="tabs">
       <button class="tab-btn active" data-tab="status">📍 Onde Estamos</button>
-      <button class="tab-btn" data-tab="decisoes">🧭 Decisões Pendentes <span class="tab-count" id="pending-badge">4</span></button>
-      <button class="tab-btn" data-tab="roteiros">🗺️ Roteiro &amp; Opções (A / B / C / D)</button>
+      <button class="tab-btn" data-tab="decisoes">🧭 Decisões Pendentes <span class="tab-count" id="pending-badge">3</span></button>
+      <button class="tab-btn" data-tab="roteiros">🗺️ Roteiro &amp; Variações (C1 / C2 / C3)</button>
       <button class="tab-btn" data-tab="logistica">✈️ Voos, Trens &amp; Hotéis</button>
       <button class="tab-btn" data-tab="custos">💰 Custos Estimados</button>
     </div>
@@ -867,17 +910,17 @@
     <!-- ==================== ABA 1: ONDE ESTAMOS ==================== -->
     <section id="tab-status" class="tab-panel active stack">
 
-      <div class="callout">
+      <div class="callout info">
         <div>
-          <p class="callout-title">🚦 Gargalo Atual: Escolher entre as 4 Finalistas (A/B/C/D) + Estratégia de Passagem Aérea</p>
+          <p class="callout-title">🎯 Fase 2 em Andamento: Aguardando Queda das Passagens (&lt; R$ 12.000) + Escolha C1 / C2 / C3</p>
           <p>
-            A Casa do Papai Noel (Rovaniemi) saiu da prioridade e agora comparamos <strong>4 finalistas</strong>: 3 rotas com <strong>Aurora Boreal</strong>
-            (<strong>A: Islândia</strong> · <strong>B: Tromsø + Fiordes</strong> · <strong>C: Estocolmo + Abisko + Trem Narvik</strong>) + 1 alternativa
-            <strong>100% de trem na Europa Central</strong> (<strong>D: Praga + Viena + Budapeste</strong>, ~R$ 8k–13k mais barata).
-            O hotel de Berlim já está garantido por <strong>R$ 5.701,40</strong> <em>(€ 907,52 — economia de R$ 357!)</em>.
+            <strong>Grande avanço!</strong> O destino está fechado (<strong>Opção C: Berlim + Estocolmo + Trem Noturno SJ + Abisko + Trem Panorâmico Narvik</strong>)
+            e o hotel de Berlim foi <strong>mantido</strong> (<strong>R$ 5.701,40</strong> / <em>€ 907,52</em>).
+            Agora o foco é capturar passagens Brasil ↔ Europa <strong>abaixo de R$ 12.000</strong> (casal c/ malas) usando a <strong>flexibilidade ampla (&gt; ±2 dias)</strong> —
+            monitoramento automático já está ativo 4x/semana às 22h em <code>BER</code>, <code>LIS</code>, <code>MAD</code> e <code>ARN</code>!
           </p>
         </div>
-        <button class="btn" onclick="switchTab('decisoes')">Ver decisões para discutir →</button>
+        <button class="btn" onclick="switchTab('decisoes')">Ver refinamentos para decidir →</button>
       </div>
 
       <!-- STEPPER -->
@@ -885,80 +928,79 @@
         <h2>📊 Em que ponto do planejamento estamos</h2>
         <div class="stepper">
           <div class="step done">
-            <div class="step-num"><span>Fase 1</span><span class="badge b-done">Feito</span></div>
-            <div class="step-title">Base &amp; Âncoras</div>
-            <div class="step-desc">Origem CNF, prova confirmada (26/09/2027), 2 semanas e hotel Berlim pré-reservado (R$ 5.701,40).</div>
+            <div class="step-num"><span>Fase 1</span><span class="badge b-done">Concluída!</span></div>
+            <div class="step-title">Destino &amp; Base Berlim</div>
+            <div class="step-desc"><strong>Opção C escolhida!</strong> Origem CNF, prova 26/09 e Hotel Berlim mantido (R$ 5.701,40).</div>
           </div>
           <div class="step current">
-            <div class="step-num"><span>Fase 2</span><span class="badge b-now">Agora</span></div>
-            <div class="step-title">Passagens &amp; Opção A/B/C/D</div>
-            <div class="step-desc">Escolher a 2ª metade (3 rotas de Aurora vs. Europa Central de trem) e estratégia Azul LIS vs. TAP BER.</div>
+            <div class="step-num"><span>Fase 2</span><span class="badge b-now">Gargalo Atual</span></div>
+            <div class="step-title">Passagens (&lt; R$ 12k)</div>
+            <div class="step-desc">Monitor 4x/sem ativo (<code>BER/LIS/MAD/ARN</code>) com flexibilidade &gt; ±2 dias e foco em bilhete único protegido.</div>
           </div>
           <div class="step">
-            <div class="step-num"><span>Fase 3</span><span class="badge b-warn">Estimado</span></div>
-            <div class="step-title">Roteiro &amp; Dias Exatos</div>
-            <div class="step-desc">Travar ±1 dia em cada cidade assim que as datas exatas das passagens forem emitidas.</div>
+            <div class="step-num"><span>Fase 3</span><span class="badge b-warn">Refinando</span></div>
+            <div class="step-title">Variação C1/C2/C3 &amp; Dias</div>
+            <div class="step-desc">Definir C1 (14d), C2 (15d c/ Narvik) ou C3 (16–17d c/ Copenhague) e 4 ou 5 noites em Berlim.</div>
           </div>
           <div class="step">
-            <div class="step-num"><span>Fase 4</span><span class="badge b-wait">Travado</span></div>
-            <div class="step-title">Hotéis (2ª Metade) &amp; Trens</div>
-            <div class="step-desc">Reservar Booking (banheiro privativo) na 2ª metade e trens SJ / DB-ČD-ÖBB (abrem mar–jun/2027).</div>
+            <div class="step-num"><span>Fase 4</span><span class="badge b-wait">Após Voos</span></div>
+            <div class="step-title">Hotéis Norte &amp; Trens SJ</div>
+            <div class="step-desc"><strong>Prioridade #1 pós-voo: Abisko c/ banheiro privativo!</strong> Trens SJ abrem mai–jun/2027.</div>
           </div>
           <div class="step">
             <div class="step-num"><span>Fase 5</span><span class="badge b-wait">Futuro</span></div>
             <div class="step-title">Reservas &amp; Checklist</div>
-            <div class="step-desc">Inscrição oficial, jantar carb-loading, Reichstag, lagoas termais/carro/tours e seguro esportivo.</div>
+            <div class="step-desc">Inscrição oficial, carb-loading, Reichstag, Aurora Sky Station / Narvikfjellet e seguro esportivo.</div>
           </div>
         </div>
       </div>
 
       <!-- KPIs RÁPIDOS -->
       <div class="grid-3">
-        <div class="kpi">
-          <div class="kpi-label">Estratégia 1 · Chegar por Lisboa (Azul)</div>
-          <div class="kpi-value">R$ 17.750 – 17.896 <span class="eur">(€ 2.854–2.877)</span></div>
+        <div class="kpi kpi-primary">
+          <div class="kpi-label">🎯 Nova Meta de Passagens (Monitor 4x/sem)</div>
+          <div class="kpi-value">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929)</span></div>
           <div class="kpi-sub">
-            <strong>R$ 12.664</strong> <em>(€ 2.036)</em> Brasil↔Europa (<code>CNF↔LIS</code> c/ malas) + <strong>R$ 5.086–5.232</strong> <em>(€ 818–841)</em> <code>LIS↔BER</code>.
-          </div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Estratégia 2 · Bilhete Único Berlim (TAP)</div>
-          <div class="kpi-value">R$ 17.800 – 18.400 <span class="eur">(€ 2.862–2.958)</span></div>
-          <div class="kpi-sub">
-            <code>CNF→LIS→BER</code> já com 2 malas + assentos e <strong>R$ 0</strong> de trecho extra até Berlim · conexão protegida.
+            2 adultos c/ malas · Hoje está <strong>R$ 17.750–18.400</strong> até Berlim — atingir a meta economiza <strong>~R$ 6.000+!</strong>
           </div>
         </div>
         <div class="kpi kpi-success">
-          <div class="kpi-label">Hotel Berlim Pré-reservado (Valor Exato)</div>
+          <div class="kpi-label">🏨 Hotel Berlim Mantido (Valor Exato)</div>
           <div class="kpi-value">R$ 5.701,40 <span class="eur">(€ 907,52)</span></div>
           <div class="kpi-sub">
-            4 noites (23–27/09) · <strong>Economia de R$ 357</strong> vs. tarifa atual (R$ 6.058) · Cancel. grátis até 09/09/2027.
+            Leonardo Smart Alexanderplatz (23–27/09) · <strong>Economia R$ 357</strong> · Cancelamento grátis até 09/09/2027.
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">💰 Orçamento Estimado Opção C1 (Casal)</div>
+          <div class="kpi-value">R$ 43,0k – 53,7k <span class="eur">(€ 6.915–8.635)</span></div>
+          <div class="kpi-sub">
+            Atingindo a meta de voos &lt; R$ 12k (<strong>~R$ 21,5k–26,8k/pessoa</strong>) · Com voos atuais: R$ 49,0k–60,1k.
           </div>
         </div>
       </div>
 
-      <!-- O QUE JÁ ESTÁ DEFINIDO vs O QUE FALTA -->
+      <!-- O QUE JÁ ESTÁ DEFINIDO vs PRÓXIMOS PASSOS -->
       <div class="grid-2">
         <div class="card">
-          <h2>✅ O que já está definido</h2>
+          <h2>✅ Já Definido pelo Casal</h2>
           <ul class="clean">
-            <li><span class="icon-dot">🏁</span><div><strong>Data da Maratona de Berlim:</strong> Domingo, <strong>26/09/2027</strong> (ambos correm!). Retirada de kit na Expo em 24 ou 25/09.</div></li>
-            <li><span class="icon-dot">🛫</span><div><strong>Aeroporto de saída:</strong> Confins (<code>CNF</code>), priorizando <strong>Azul e parceiras</strong> (sempre comparando custo total real com malas e assentos).</div></li>
-            <li><span class="icon-dot">📅</span><div><strong>Duração da viagem:</strong> ~2 semanas (~22/09 a ~06/10/2027) — exceção aprovada para unir Maratona + grande roteiro na 2ª metade.</div></li>
-            <li><span class="icon-dot">🏨</span><div><strong>Hotel Berlim pré-reservado (valor exato):</strong> <em>Leonardo Smart Hotel Berlin Alexanderplatz</em> (23–27/09, 4 noites, banheiro privativo) por <strong>R$ 5.701,40</strong> <em>(€ 907,52)</em> — sendo <strong>R$ 5.303,40</strong> <em>(€ 844,20)</em> diárias + <strong>R$ 398,00</strong> <em>(€ 63,32)</em> taxas. <strong>Cancelamento grátis até 09/09/2027</strong> e <strong>economia de R$ 357</strong> <em>(€ 66,48)</em> sobre a tarifa atual!</div></li>
-            <li><span class="icon-dot">🎯</span><div><strong>Shortlist refinado:</strong> Casa do Papai Noel (Rovaniemi) descartada como prioridade; foco total nas <strong>4 finalistas (A, B, C e D)</strong>.</div></li>
-            <li><span class="icon-dot">🤖</span><div><strong>Monitoramento automático de voos ativo:</strong> rodando 4x por semana às 22h com alerta para tarifas abaixo de <strong>R$ 14.000</strong> (2 adultos).</div></li>
+            <li><span class="icon-dot">🇸🇪</span><div><strong>Destino fechado — Opção C:</strong> Berlim (Maratona) + <strong>Estocolmo</strong> + <strong>Trem Noturno SJ</strong> + <strong>Abisko</strong> (<em>Blue Hole</em>) + <strong>Trem Panorâmico <em>Ofotbanen</em> até Narvik</strong> — maior chance climática de Aurora e melhor custo-benefício!</div></li>
+            <li><span class="icon-dot">🏁</span><div><strong>Data-âncora da Maratona:</strong> Domingo, <strong>26/09/2027</strong> (ambos correm!). Retirada de kit preferencial na sexta 24/09.</div></li>
+            <li><span class="icon-dot">🏨</span><div><strong>Hotel Berlim MANTIDO:</strong> <em>Leonardo Smart Hotel Berlin Alexanderplatz</em> (23–27/09, 4 noites, banheiro privativo) por <strong>R$ 5.701,40</strong> <em>(€ 907,52 = R$ 5.303,40 diárias + R$ 398,00 taxas)</em>. Só trocar por proposta irrecusável (equivalente a pé da largada pelo mesmo preço ou muito mais barato).</div></li>
+            <li><span class="icon-dot">✈️</span><div><strong>Estratégia de Passagens:</strong> aguardar queda para <strong>&lt; R$ 12.000</strong> (2 adultos c/ malas), com <strong>ampla flexibilidade de datas (&gt; ±2 dias)</strong> e abertura para a porta de entrada mais barata na Europa (preferência por bilhete único protegido).</div></li>
+            <li><span class="icon-dot">🤖</span><div><strong>Monitoramento automático atualizado:</strong> rodando <strong>4x/semana às 22h</strong> com alerta <strong>&lt; R$ 12.000</strong> e janela flexível ±3 dias em <code>BER</code>, <code>LIS</code>, <code>MAD</code> e <code>ARN</code>.</div></li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>⏳ O que falta definir (por ordem de impacto)</h2>
+          <h2>⏳ Próximos Passos &amp; Pendências (por ordem)</h2>
           <ul class="clean">
-            <li><span class="icon-dot">🔴</span><div><strong>1. Escolher a 2ª metade (Opção A, B, C ou D):</strong> decide entre <strong>Aurora Boreal</strong> (Islândia / Tromsø / Abisko+Narvik) vs. <strong>Europa Central 100% trem</strong> (Praga+Viena+Budapeste) — acréscimo de transporte varia de <strong>+R$ 500</strong> a <strong>+R$ 9.900</strong>!</div></li>
-            <li><span class="icon-dot">🔴</span><div><strong>2. Estratégia de passagens aéreas:</strong> <strong>Azul via Lisboa</strong> (<strong>R$ 17.750–17.896</strong> até Berlim — excelente p/ Opções C e D voltando de <code>ARN/BUD → LIS</code> ou pontos Azul) vs. <strong>TAP bilhete único até Berlim</strong> (<strong>R$ 17.800–18.400</strong> — ótimo p/ Opções A e B com voos <code>KEF/TOS↔BER</code>).</div></li>
-            <li><span class="icon-dot">🟡</span><div><strong>3. Validar datas exatas de férias no Google Calendar:</strong> confirmar flexibilidade de ±1 a ±2 dias ao redor de 22/09 a 06/10/2027.</div></li>
-            <li><span class="icon-dot">🟡</span><div><strong>4. Hotel Berlim — manter ou fazer upgrade?</strong> Com o valor exato de <strong>R$ 5.701,40</strong> <em>(€ 907,52)</em>, o upgrade para o <em>ABION Villa Suites</em> (<strong>~R$ 6.649</strong> / <em>€ 1.069</em>) custa <strong>+R$ 948</strong> <em>(+€ 161)</em>.</div></li>
-            <li><span class="icon-dot">🟢</span><div><strong>5. Hotéis da 2ª metade e trens:</strong> destravam após decisões 1 e 2 (estimativa preliminar de hospedagem: <strong>R$ 4.500–10.500</strong>; trens abrem entre mar–jun/2027).</div></li>
+            <li><span class="icon-dot">🔴</span><div><strong>1. Aguardar emissão das passagens (&lt; R$ 12k):</strong> melhor janela histórica costuma ser <strong>jan–mai/2027</strong>; acompanhar alertas do robô e checar oportunidades com pontos Azul.</div></li>
+            <li><span class="icon-dot">🟡</span><div><strong>2. Escolher a variação da Opção C (C1, C2 ou C3):</strong> <strong>C1</strong> Clássica 14d (4n Abisko + bate-volta Narvik) vs. <strong>C2</strong> 15d c/ pernoite em Narvik + <code>EVE→ARN</code> vs. <strong>C3</strong> Estendida 16–17d c/ Copenhague de trem.</div></li>
+            <li><span class="icon-dot">🟡</span><div><strong>3. Definir 4 ou 5 noites em Berlim:</strong> voar <code>BER→ARN</code> na noite de segunda 27/09 (mantendo 4n) ou dormir mais uma noite em Berlim e ir na terça 28/09.</div></li>
+            <li><span class="icon-dot">⚠️</span><div><strong>4. Prioridade #1 logo após emitir voos — Hotel em Abisko:</strong> oferta minúscula de quartos com <strong>banheiro privativo</strong>! Reservar no Booking com cancelamento grátis imediatamente após fechar datas.</div></li>
+            <li><span class="icon-dot">🟢</span><div><strong>5. Comprar trens SJ na abertura (mai–jun/2027):</strong> garantir cabine privativa <strong>1ª classe c/ banheiro</strong> no trem noturno <code>Estocolmo → Abisko</code> + bilhetes <code>Abisko ↔ Narvik</code> (<em>Ofotbanen</em>).</div></li>
           </ul>
         </div>
       </div>
@@ -968,10 +1010,30 @@
     <!-- ==================== ABA 2: DECISÕES PENDENTES ==================== -->
     <section id="tab-decisoes" class="tab-panel stack">
 
+      <div class="callout success">
+        <div style="width:100%;">
+          <p class="callout-title">✅ Já Decidido pelo Casal (Fase 1 Concluída!)</p>
+          <div class="decided-grid">
+            <div class="decided-item">
+              <strong>🇸🇪 Roteiro Macro: Opção C</strong>
+              Berlim + Estocolmo + Trem Noturno SJ + Abisko + Trem Panorâmico Narvik (100% trem no Ártico!).
+            </div>
+            <div class="decided-item">
+              <strong>🏨 Hotel Berlim: Mantido</strong>
+              Leonardo Smart Alexanderplatz (<strong>R$ 5.701,40</strong> / € 907,52) — só trocar por oferta irrecusável perto da largada.
+            </div>
+            <div class="decided-item">
+              <strong>✈️ Passagens: Aguardar &lt; R$ 12k</strong>
+              Flexibilidade ampla (&gt; ±2 dias), entrada mais barata na Europa, preferência por bilhete único protegido.
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="callout info">
         <div>
-          <p class="callout-title">💬 Modo Conversa a Dois</p>
-          <p>Marquem abaixo o que vocês preferem e anotem observações — tudo fica salvo no navegador. Depois clique em <strong>"Copiar escolhas para o chat"</strong> e cole na conversa com o assistente para atualizar o planejamento automaticamente.</p>
+          <p class="callout-title">💬 Modo Conversa a Dois — Refinamentos da Opção C</p>
+          <p>Marquem abaixo as preferências para fechar os detalhes do roteiro enquanto aguardamos as passagens. Tudo fica salvo no navegador — clique em <strong>"Copiar escolhas para o chat"</strong> quando quiser atualizar o assistente.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" onclick="copyDecisions()">📋 Copiar escolhas para o chat</button>
@@ -979,576 +1041,485 @@
         </div>
       </div>
 
-      <!-- DECISÃO 1 -->
-      <article class="decision-card" data-decision="destino-aurora">
+      <!-- DECISÃO 1: VARIAÇÃO C1 / C2 / C3 -->
+      <article class="decision-card" data-decision="variacao-opcao-c">
         <div class="decision-head">
           <div>
-            <span class="badge b-now">🔴 Bloqueador #1</span>
-            <h3 style="margin-top:6px;">Qual das 4 opções finalistas vamos escolher para a 2ª metade?</h3>
+            <span class="badge b-warn">🟡 Importante #1</span>
+            <h3 style="margin-top:6px;">Qual variação da Opção C encaixa melhor no ritmo do casal?</h3>
           </div>
-          <span class="small">Impacta: estratégia de voo (LIS vs. BER), orçamento total e estilo da viagem</span>
+          <span class="small">Impacta: duração (14 a 17 dias), volta por KRN vs. EVE e hotéis do Norte</span>
         </div>
         <div class="decision-why">
-          <strong>Por que decidir cedo:</strong> define se o foco é <strong>Aurora Boreal</strong> (A, B ou C) ou <strong>Europa Central 100% trem com economia de ~R$ 8k–13k</strong> (D), e determina qual estratégia de passagem intercontinental compensa mais. <em>(Casa do Papai Noel/Rovaniemi foi retirada do shortlist principal.)</em>
-        </div>
-        <div class="choice-grid cols-2">
-          <div class="choice-opt" data-value="Opção A — Islândia (Aurora + Lagoas Termais + Carro) | +R$ 7.500–9.900 transporte | Total ~R$ 53,6k–66,5k">
-            <strong>🇮🇸 Opção A: Islândia (Aurora + Lagoas Termais + Carro)</strong>
-            <span>Aurora à noite + natureza épica (cachoeiras, geleiras, praias negras) + águas termais pós-maratona de dia.</span>
-            <div class="choice-price">Passagens + Carro: +R$ 7.500 – R$ 9.900 (€ 1.205–1.590)</div>
-            <span class="small">Hotel 2ª metade (est. prelim.): R$ 7.500 – R$ 10.500 (€ 1.205–1.690) · Total: R$ 53,6k–66,5k</span>
-          </div>
-          <div class="choice-opt" data-value="Opção B — Tromsø + Fiordes de Senja/Lofoten (Aurora + Noruega) | +R$ 7.150–8.600 transporte | Total ~R$ 52,5k–63,5k">
-            <strong>🇳🇴 Opção B: Tromsø + Fiordes Senja/Lofoten (Aurora)</strong>
-            <span>Cidade ártica vibrante e caminhável + fiordes dramáticos de carro (sem taxa internacional).</span>
-            <div class="choice-price">Passagens + Carro: +R$ 7.150 – R$ 8.600 (€ 1.150–1.385)</div>
-            <span class="small">Hotel 2ª metade (est. prelim.): R$ 7.200 – R$ 9.800 (€ 1.160–1.575) · Total: R$ 52,5k–63,5k</span>
-          </div>
-          <div class="choice-opt" data-value="Opção C — Estocolmo + Abisko + Trem Panorâmico Narvik (Aurora + 100% Trem) | +R$ 5.700–7.800 transporte | Total ~R$ 49,0k–60,1k">
-            <strong>🇸🇪🇳🇴 Opção C: Estocolmo + Abisko + Trem Narvik (Aurora + Trem)</strong>
-            <span>Melhor céu limpo da Europa (<em>Blue Hole</em>) + Estocolmo + trem noturno SJ + trem panorâmico até os fiordes. Mais econômica com Aurora!</span>
-            <div class="choice-price">Passagens + Trens: +R$ 5.700 – R$ 7.800 (€ 915–1.255)</div>
-            <span class="small">Hotel 2ª metade (est. prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320) · Total: R$ 49,0k–60,1k</span>
-          </div>
-          <div class="choice-opt" data-value="Opção D — Praga + Viena + Budapeste de Trem (Zero Voos Internos + Termais) | +R$ 500–2.500 transporte | Total ~R$ 40,5k–50,5k">
-            <strong>🇨🇿🇦🇹🇭🇺 Opção D: Praga + Viena + Budapeste (100% Trem + Termais)</strong>
-            <span>Zero voos internos, 2 dias por capital histórica, banhos termais em Budapeste e economia de ~R$ 8k–13k! Sem Aurora.</span>
-            <div class="choice-price save">Passagens + Trens: +R$ 500 – R$ 2.500 (€ 80–400)</div>
-            <span class="small">Hotel 2ª metade (est. prelim.): R$ 4.500 – R$ 6.500 (€ 725–1.045) · Total: R$ 40,5k–50,5k</span>
-          </div>
-        </div>
-        <input class="note-input" type="text" placeholder="Anotação do casal sobre as 4 opções (ex.: quanto pesa ver Aurora nesta viagem vs. economia/conforto)..." />
-      </article>
-
-      <!-- DECISÃO 2 -->
-      <article class="decision-card" data-decision="estrategia-voo">
-        <div class="decision-head">
-          <div>
-            <span class="badge b-now">🔴 Bloqueador #2</span>
-            <h3 style="margin-top:6px;">Chegar por Lisboa (Azul) vs. Bilhete Único até Berlim (TAP)?</h3>
-          </div>
-          <span class="small">Base: 2 adultos c/ 2 malas + assentos · Cotação 09/12/2026</span>
-        </div>
-        <div class="decision-why">
-          <strong>Comparação na mesma régua (chegada e saída de Berlim):</strong> os dois praticamente <strong>empatam (~R$ 17,8k vs. ~R$ 18,1k)</strong>. A escolha certa se conecta direto com a opção A/B/C/D:
-          <div class="mini-compare">
-            <div class="mini-box">
-              <strong class="head">🟦 Estratégia 1 — Lisboa via Azul (2 bilhetes)</strong>
-              <div class="mini-line"><span>1. Brasil ↔ Europa (<code>CNF↔LIS</code> c/ malas Azul)</span><span class="brl">R$ 12.664 <span class="eur">(€ 2.036)</span></span></div>
-              <div class="mini-line"><span>2. Trecho até/de Berlim (<code>LIS↔BER</code> I/V c/ malas)</span><span class="brl">+R$ 5.086–5.232 <span class="eur">(€ 818–841)</span></span></div>
-              <div class="mini-line"><span>TOTAL chegada/saída Berlim</span><span class="brl">R$ 17.750–17.896 <span class="eur">(€ 2.854–2.877)</span></span></div>
-            </div>
-            <div class="mini-box">
-              <strong class="head">🟩 Estratégia 2 — Bilhete Único TAP até Berlim</strong>
-              <div class="mini-line"><span>1. Brasil ↔ Berlim (<code>CNF→LIS→BER</code> c/ malas+ass.)</span><span class="brl">R$ 17.800–18.400 <span class="eur">(€ 2.862–2.958)</span></span></div>
-              <div class="mini-line"><span>2. Trecho adicional até/de Berlim</span><span class="brl">R$ 0 <span class="eur">(já incluso)</span></span></div>
-              <div class="mini-line"><span>TOTAL chegada/saída Berlim</span><span class="brl">R$ 17.800–18.400 <span class="eur">(€ 2.862–2.958)</span></span></div>
-            </div>
-          </div>
-          <strong>Insight combinado com A/B/C/D:</strong> <strong>Azul via Lisboa</strong> brilha na <strong>Opção C</strong> (<code>ARN→LIS</code> direto ~R$ 2.800) e na <strong>Opção D</strong> (<code>BUD→LIS</code> direto R$ 2.060 — mais barato que <code>BER→LIS</code>!), ou com pontos Azul. Já <strong>TAP bilhete único <code>CNF↔BER</code></strong> casa super bem com <strong>Opção A</strong> (<code>BER↔KEF</code> ~R$ 4.810 I/V) e <strong>Opção B</strong> (<code>BER↔TOS</code> ~R$ 4.773 I/V), além de ter voo direto <code>CNF↔LIS</code> e conexão protegida!
+          <strong>Por que escolher agora:</strong> como vocês têm <strong>ampla flexibilidade de datas (&gt; ±2 dias)</strong>, saber se preferem 14 dias (C1), 15 dias sem zigue-zague dormindo no fiorde de Narvik (C2) ou 16–17 dias incluindo Copenhague (C3) ajuda a emitir a passagem certa na hora em que bater a meta &lt; R$ 12.000!
         </div>
         <div class="choice-grid">
-          <div class="choice-opt" data-value="Estratégia 1 — Azul CNF↔LIS (R$ 12.664 ou pontos) + trechos europeus separados">
-            <strong>Chegar por Lisboa — Azul (2 bilhetes)</strong>
-            <span>R$ 12.664 Brasil↔Europa (malas/assentos grátis). Ideal p/ Opções C/D (<code>ARN/BUD → LIS</code>) ou pontos Azul.</span>
+          <div class="choice-opt" data-value="C1 — Clássica Equilibrada (14d): 4n Abisko + bate-volta Narvik | +R$ 5.700–7.800 transporte | Total meta: R$ 43k–53,7k">
+            <strong>C1 · Clássica Equilibrada (14d) ⭐ Recomendada</strong>
+            <span><strong>4 noites seguidas em Abisko</strong> (máxima chance no <em>Blue Hole</em> sem trocar de hotel!) + bate-volta de trem a Narvik + volta via <code>KRN → ARN</code>.</span>
+            <div class="choice-price">Transporte Norte: +R$ 5.700 – R$ 7.800 (€ 915–1.255)</div>
+            <span class="small">Hotel Norte (prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320) · Total na meta: R$ 43,0k–53,7k</span>
           </div>
-          <div class="choice-opt" data-value="Estratégia 2 — Bilhete único TAP até Berlim (CNF→LIS→BER) com conexão protegida">
-            <strong>Bilhete Único TAP até Berlim (1 bilhete)</strong>
-            <span>R$ 17.800–18.400 já em Berlim. Casa muito bem com Opções A/B (<code>BER↔KEF/TOS</code>) + voo direto <code>CNF↔LIS</code> (9h20).</span>
+          <div class="choice-opt" data-value="C2 — Sem Zigue-Zague c/ Pernoite em Narvik (15d): 3n Abisko + 1–2n Narvik + EVE→ARN | +R$ 5.950–8.000 transporte | Total meta: R$ 44,3k–55,3k">
+            <strong>C2 · Sem Zigue-Zague + Pernoite em Narvik (15d)</strong>
+            <span>3n Abisko + 1–2n em Narvik (aurora sobre o fiorde + teleférico <em>Narvikfjellet</em>) + volta direto <code>EVE → OSL → ARN</code> (SAS <strong>R$ 1.988</strong> c/ 2 malas!).</span>
+            <div class="choice-price">Transporte Norte: +R$ 5.950 – R$ 8.000 (€ 955–1.285)</div>
+            <span class="small">Hotel Norte (prelim.): R$ 6.500 – R$ 8.800 (€ 1.045–1.415) · Total na meta: R$ 44,3k–55,3k</span>
           </div>
-          <div class="choice-opt" data-value="Seguir monitorando (jan–mai/2027) e checar pontos Azul após fechar A/B/C/D">
-            <strong>Monitorar mais + checar pontos Azul</strong>
-            <span>Ainda faltam 9,5 meses! Manter o robô buscando queda da TAP abaixo de R$ 14–15k c/ malas enquanto definimos A/B/C/D.</span>
+          <div class="choice-opt" data-value="C3 — Estendida c/ Copenhague de Trem (16–17d): +2n Copenhague + trem X2000 | +R$ 6.600–9.000 transporte | Total meta: R$ 47,5k–60,1k">
+            <strong>C3 · Estendida c/ Copenhague de Trem (16–17d)</strong>
+            <span>Aproveita a flexibilidade ampla p/ incluir <strong>2n em Copenhague</strong> + trem rápido <strong>SJ X2000</strong> (5h15 pela Ponte de Øresund) até Estocolmo.</span>
+            <div class="choice-price">Transporte Norte: +R$ 6.600 – R$ 9.000 (€ 1.060–1.445)</div>
+            <span class="small">Hotel Norte (prelim.): R$ 8.000 – R$ 11.000 (€ 1.285–1.770) · Total na meta: R$ 47,5k–60,1k</span>
           </div>
         </div>
-        <input class="note-input" type="text" placeholder="Anotação sobre voos, saldo de pontos Azul ou conforto de conexão..." />
+        <input class="note-input" type="text" placeholder="Anotação sobre C1 vs. C2 vs. C3 (ex.: vontade de dormir no fiorde em Narvik ou incluir Copenhague)..." />
       </article>
 
-      <!-- DECISÃO 3 -->
-      <article class="decision-card prio-med" data-decision="ferias-datas">
+      <!-- DECISÃO 2: NOITES EM BERLIM -->
+      <article class="decision-card" data-decision="noites-berlim">
         <div class="decision-head">
           <div>
-            <span class="badge b-warn">🟡 Importante #3</span>
-            <h3 style="margin-top:6px;">Qual a flexibilidade real de datas de férias (ida e volta)?</h3>
+            <span class="badge b-warn">🟡 Importante #2</span>
+            <h3 style="margin-top:6px;">Noites em Berlim: manter 4 noites (até seg 27/09) ou adicionar a 5ª noite?</h3>
           </div>
-          <span class="small">Impacta: economia de R$ 1.000 a R$ 3.000 nas passagens</span>
+          <span class="small">Pré-reserva atual: 23 a 27/09 (4 noites · R$ 5.701,40)</span>
         </div>
         <div class="decision-why">
-          <strong>Por que importa:</strong> para aproveitar tarifas mais baixas em dias específicos da semana, precisamos saber qual é o limite mais cedo de embarque (ex.: 20 ou 21/09?) e mais tarde de retorno (ex.: 06, 07 ou 08/10?) no trabalho de vocês dois.
+          <strong>Como funciona na prática:</strong> na segunda pós-maratona (27/09) vocês terão a manhã e a tarde livres em Berlim (deixando as malas no hotel). A dúvida é se preferem voar para Estocolmo já na noite de segunda ou dormir mais 1 noite em Berlim (27→28/09) para descansar com mais calma.
         </div>
         <div class="choice-grid">
-          <div class="choice-opt" data-value="Flexível em ±2 dias ao redor de 22/09 a 06/10 (14 a 15 dias)">
-            <strong>Flexível ±2 dias (20–23/09 até 05–08/10)</strong>
-            <span>Dá folga máxima para escolher os dias mais baratos de voo e encaixar 1 dia extra se a tarifa compensar.</span>
+          <div class="choice-opt" data-value="Manter 4 noites em Berlim (check-out seg 27/09 + voo à noite BER→ARN 21h35)">
+            <strong>Manter 4 noites (check-out seg 27/09)</strong>
+            <span>Aproveita a segunda em Berlim, pega voo direto <code>BER→ARN</code> à noite (21h35→23h10, 1h35) descansando sentado e acorda em Estocolmo!</span>
           </div>
-          <div class="choice-opt" data-value="Rígido em 14 dias exatos (22/09 a 06/10)">
-            <strong>Janela fixa: 22/09 a 06/10/2027</strong>
-            <span>Mais previsível para férias, porém com menos margem para fugir de dias de tarifa cheia.</span>
+          <div class="choice-opt" data-value="Adicionar 5ª noite em Berlim (check-out ter 28/09 + voo manhã/meio-dia BER→ARN)">
+            <strong>Adicionar 5ª noite (27 → 28/09)</strong>
+            <span>Curte segunda-feira inteira sem pressa pós-42 km e voa <code>BER→ARN</code> na manhã/meio-dia de terça (09h35 ou 12h15).</span>
           </div>
-          <div class="choice-opt" data-value="Podemos encurtar para 12–13 dias se ficar muito melhor de voo/custo">
-            <strong>Aceitamos 12–13 dias se otimizar custo</strong>
-            <span>Fica mais próximo do perfil habitual do casal (~10 dias) sem sacrificar a Maratona + 2ª metade bem aproveitada.</span>
+          <div class="choice-opt" data-value="Decidir 4 ou 5 noites em Berlim só após emitir a passagem intercontinental">
+            <strong>Decidir após sair a passagem</strong>
+            <span>Ajusta de uma vez junto com a data exata de chegada na Europa e o preço de <code>BER→ARN</code>.</span>
           </div>
         </div>
-        <input class="note-input" type="text" placeholder="Anotação sobre férias/Google Calendar de vocês dois..." />
+        <input class="note-input" type="text" placeholder="Anotação sobre o ritmo pós-maratona em Berlim..." />
       </article>
 
-      <!-- DECISÃO 4 -->
-      <article class="decision-card prio-low" data-decision="hotel-berlim">
+      <!-- DECISÃO 3: HOTEL EM ABISKO (ALERTA PÓS-VOOS) -->
+      <article class="decision-card prio-alert" data-decision="hotel-abisko">
         <div class="decision-head">
           <div>
-            <span class="badge b-info">🟢 Pode decidir com calma #4</span>
-            <h3 style="margin-top:6px;">Hotel em Berlim: manter pré-reserva (R$ 5.701,40) ou fazer upgrade?</h3>
+            <span class="badge b-now">⚠️ Próximo Passo Crítico (Logo após os Voos) #3</span>
+            <h3 style="margin-top:6px;">Hotel em Abisko (Banheiro Privativo Obrigatório): qual estratégia adotar?</h3>
           </div>
-          <span class="small">Cancelamento grátis até 09/09/2027 · Economia de R$ 357 já garantida</span>
+          <span class="small">Oferta minúscula de banheiro privativo · 1ª reserva assim que saírem os voos!</span>
         </div>
         <div class="decision-why">
-          <strong>Valor exato garantido:</strong> vocês já travaram o <em>Leonardo Smart Alexanderplatz</em> (23–27/09, 4 noites) por <strong>R$ 5.701,40</strong> <em>(€ 907,52 = R$ 5.303,40 diárias + R$ 398,00 taxas)</em> — <strong>R$ 357 mais barato</strong> que o preço atual no Booking (R$ 6.058 / € 974) e sem pagar nada agora. Com esse desconto garantido, o upgrade para o <em>ABION Villa Suites</em> (<strong>~R$ 6.649</strong> / <em>€ 1.069</em>) custa <strong>+R$ 948</strong> <em>(+€ 161)</em>.
+          <strong>⚠️ Alerta importante:</strong> Abisko é uma vila minúscula e <strong>muitas acomodações econômicas/cabanas têm banheiro compartilhado</strong>. Como <strong>banheiro privativo é requisito inviolável</strong>, essa será a <strong>primeira reserva imediata</strong> no Booking assim que fecharmos as datas dos voos!
         </div>
         <div class="choice-grid">
-          <div class="choice-opt" data-value="Manter Leonardo Smart Alexanderplatz (R$ 5.701,40 / € 907,52 — economia de R$ 357, pague depois)">
-            <strong>Manter Leonardo Smart (R$ 5.701,40 / € 907,52)</strong>
-            <span>Loc. 9,3, U5 direto até a largada (~15 min), já economizou R$ 357 e não precisa pagar nada agora.</span>
+          <div class="choice-opt" data-value="Priorizar Abisko Mountain Lodge ou STF Abisko Turiststation (apenas Hotel Room c/ banheiro privativo)">
+            <strong>Foco em Abisko Mountain Lodge / STF Hotel Room</strong>
+            <span>No coração de Abisko (perto do trem e do Lago Torneträsk), filtrando rigorosamente <strong>banheiro privativo</strong> — reservar no dia em que fecharmos os voos!</span>
           </div>
-          <div class="choice-opt" data-value="Trocar para ABION Villa Suites (~R$ 6.649 / € 1.069 — +R$ 948 / +€ 161, quarto 45 m², nota 9,0)">
-            <strong>Upgrade p/ ABION Villa Suites (~R$ 6.649 / € 1.069)</strong>
-            <span><strong>+R$ 948</strong> (+€ 161), suíte de 45 m², nota 9,0 / loc. 9,5, porém exige pré-pagamento (reembolsável até 20/09/2027).</span>
+          <div class="choice-opt" data-value="Incluir Hotel Fjället em Björkliden (7 km, 1 parada de trem) como plano B forte">
+            <strong>Incluir Björkliden (Hotel Fjället) como Plano B</strong>
+            <span>Fica a apenas 7 km (1 parada de trem), tem quartos confortáveis com banheiro privativo e vista incrível do lago/montanhas.</span>
           </div>
-          <div class="choice-opt" data-value="Decidir só depois de fechar o voo e confirmar se serão 4 ou 5 noites em Berlim">
-            <strong>Esperar fechar os voos primeiro</strong>
-            <span>Não mexe agora; ajusta tudo de uma vez quando soubermos se saímos de Berlim na segunda (27) ou terça (28).</span>
+          <div class="choice-opt" data-value="Pesquisar e travar pré-reserva reembolsável em Abisko desde já (cancelamento grátis)">
+            <strong>Já mapear pré-reserva reembolsável agora</strong>
+            <span>Mesmo antes dos voos, checar disponibilidade e cancelamento grátis no Booking assim que definirmos C1 vs. C2.</span>
           </div>
         </div>
-        <input class="note-input" type="text" placeholder="Anotação sobre hotel em Berlim ou número de noites lá..." />
+        <input class="note-input" type="text" placeholder="Anotação sobre hospedagem em Abisko / Estocolmo / Narvik..." />
       </article>
 
     </section>
 
-    <!-- ==================== ABA 3: ROTEIRO & OPÇÕES A / B / C / D ==================== -->
+    <!-- ==================== ABA 3: ROTEIRO & VARIAÇÕES (C1 / C2 / C3) ==================== -->
     <section id="tab-roteiros" class="tab-panel stack">
 
-      <div class="callout info">
+      <div class="callout success">
         <div>
-          <p class="callout-title">🧩 4 Opções Finalistas para a 2ª Metade (~27–28/09 a 05–06/10/2027)</p>
-          <p>Todas mantêm o <strong>bloco fixo da Maratona de Berlim (23 a 27/09)</strong>. Em cada opção destacamos o <strong>acréscimo real de passagens/trens/carro</strong> (prioridade) e a <em>estimativa preliminar de hospedagem</em> (secundária). Dias marcados como <strong>Flexível ±1 dia</strong> ajustam conforme o preço da passagem.</p>
+          <p class="callout-title">✅ Opção C Escolhida: Berlim + Estocolmo + Abisko + Trem Panorâmico Narvik</p>
+          <p>Abaixo estão as <strong>3 variações da Opção C (C1, C2 e C3)</strong> para escolher o ritmo ideal, seguidas pelo <strong>roteiro detalhado dia a dia (Manhã / Tarde / Noite)</strong> já calibrado para o modo <strong>Maratona</strong> em Berlim e o modo <strong>Aurora Boreal</strong> no Ártico!</p>
         </div>
       </div>
 
-      <!-- TABELA COMPARATIVA RÁPIDA 4 COLUNAS -->
+      <!-- TABELA COMPARATIVA DAS 3 VARIAÇÕES -->
       <div class="card">
-        <h2>⚖️ Comparativo Rápido — A vs. B vs. C vs. D</h2>
+        <h2>⚖️ Comparativo das 3 Variações da Opção C (C1 vs. C2 vs. C3)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Critério</th>
-                <th>🇮🇸 Opção A · Islândia</th>
-                <th>🇳🇴 Opção B · Tromsø + Fiordes</th>
-                <th>🇸🇪🇳🇴 Opção C · Abisko + Narvik</th>
-                <th>🇨🇿🇦🇹🇭🇺 Opção D · Europa Central</th>
+                <th>Variação</th>
+                <th>Duração</th>
+                <th>Divisão de Noites</th>
+                <th>Diferencial Principal</th>
+                <th>Acréscimo Transporte Norte (2x)</th>
+                <th>Hotel Norte (Preliminar)</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Destaque principal</strong></td>
-                <td>Aurora + natureza épica + <strong>lagoas termais</strong></td>
-                <td>Cidade ártica vibrante + <strong>fiordes de Senja/Lofoten</strong></td>
-                <td><strong>Melhor céu limpo</strong> (<em>Blue Hole</em>) + Estocolmo + trem panorâmico</td>
-                <td><strong>Zero voos internos</strong> + 3 capitais + <strong>banhos termais</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Chance de Aurora</strong></td>
-                <td><span class="badge b-aurora">Alta</span> (clima costeiro variável)</td>
-                <td><span class="badge b-aurora">Alta</span> (carro ajuda a buscar céu limpo)</td>
-                <td><span class="badge b-done">Muito Alta</span> (microclima seco)</td>
-                <td><span class="badge b-wait">Não tem</span> (fora do Ártico)</td>
-              </tr>
-              <tr>
-                <td><strong>Pós-maratona / Relax</strong></td>
-                <td><strong>Lagoas termais naturais</strong> (Sky/Blue/Secret Lagoon)</td>
-                <td>Paisagens de carro + cafés em Tromsø</td>
-                <td>Descansa dormindo no trem noturno SJ</td>
-                <td><strong>Banhos termais em Budapeste</strong> + clima ameno (15–20 °C)</td>
-              </tr>
-              <tr>
-                <td><strong>Deslocamento interno</strong></td>
-                <td>Voo <code>BER↔KEF</code> + <strong>Carro 4x4/SUV</strong></td>
-                <td>Voo <code>BER↔TOS</code> + <strong>Carro</strong> (sem taxa cross-border)</td>
-                <td>Voo curto + <strong>100% Trem</strong> (Noturno SJ + <em>Ofotbanen</em>)</td>
-                <td><strong>100% Trem direto</strong> saindo de Berlim (DB/ČD/ÖBB)</td>
-              </tr>
-              <tr class="highlight-blue">
-                <td><strong>Acréscimo Passagens / Trens / Carro (2x)</strong></td>
-                <td class="num">+R$ 7.500 – R$ 9.900<br><span class="eur">(€ 1.205 – € 1.590)</span></td>
-                <td class="num">+R$ 7.150 – R$ 8.600<br><span class="eur">(€ 1.150 – € 1.385)</span></td>
-                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
-                <td class="num" style="color:var(--success);">+R$ 500 – R$ 2.500<br><span class="eur">(€ 80 – € 400)</span></td>
-              </tr>
-              <tr>
-                <td><strong>Est. Preliminar Hospedagem (5–7n)</strong><br><span class="small">Secundária · Booking privativo</span></td>
-                <td class="num" style="color:var(--muted);">R$ 7.500 – R$ 10.500<br><span class="eur">(€ 1.205 – € 1.690)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 7.200 – R$ 9.800<br><span class="eur">(€ 1.160 – € 1.575)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 4.500 – R$ 6.500<br><span class="eur">(€ 725 – € 1.045)</span></td>
-              </tr>
               <tr class="highlight">
-                <td><strong>Total Viagem Completo (Casal)</strong></td>
-                <td class="num">R$ 53.600 – R$ 66.500<br><span class="eur">(€ 8.620 – € 10.690)</span></td>
-                <td class="num">R$ 52.500 – R$ 63.500<br><span class="eur">(€ 8.440 – € 10.210)</span></td>
-                <td class="num">R$ 49.000 – R$ 60.100<br><span class="eur">(€ 7.880 – € 9.665)</span></td>
-                <td class="num" style="color:var(--success);">R$ 40.500 – R$ 50.500<br><span class="eur">(€ 6.510 – € 8.120)</span></td>
+                <td><strong>C1 — Clássica Equilibrada</strong><br><span class="badge b-done" style="margin-top:3px;">Recomendada</span></td>
+                <td class="num">14 dias</td>
+                <td>Berlim (4–5n) · Estocolmo (2n) · Trem SJ (1n) · <strong>Abisko (4n)</strong> c/ bate-volta Narvik</td>
+                <td><strong>Máximo de noites seguidas (4n) em Abisko</strong> (<em>Blue Hole</em>), sem trocar de hotel no Ártico!</td>
+                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
+              </tr>
+              <tr>
+                <td><strong>C2 — Sem Zigue-Zague (Narvik)</strong><br><span class="badge b-info" style="margin-top:3px;">Fiorde à noite</span></td>
+                <td class="num">15 dias</td>
+                <td>Berlim (4–5n) · Estocolmo (2n) · Trem SJ (1n) · Abisko (3n) · <strong>Narvik (1–2n)</strong></td>
+                <td>Aurora no fiorde + teleférico <em>Narvikfjellet</em> sem voltar a Kiruna (<code>EVE→ARN</code> <strong>R$ 1.988</strong>!)</td>
+                <td class="num">+R$ 5.950 – R$ 8.000<br><span class="eur">(€ 955 – € 1.285)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.500 – R$ 8.800<br><span class="eur">(€ 1.045 – € 1.415)</span></td>
+              </tr>
+              <tr>
+                <td><strong>C3 — Estendida c/ Copenhague</strong><br><span class="badge b-nordic" style="margin-top:3px;">Flexibilidade ampla</span></td>
+                <td class="num">16–17 dias</td>
+                <td>Berlim (4–5n) · <strong>Copenhague (2n)</strong> · Estocolmo (2n) · Trem SJ (1n) · Abisko/Narvik (4n)</td>
+                <td>Inclui <strong>Copenhague</strong> + trem rápido SJ X2000 (5h15 pela <strong>Ponte de Øresund</strong>) até Estocolmo!</td>
+                <td class="num">+R$ 6.600 – R$ 9.000<br><span class="eur">(€ 1.060 – € 1.445)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 8.000 – R$ 11.000<br><span class="eur">(€ 1.285 – € 1.770)</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- SELETOR INTERATIVO A / B / C / D -->
+      <!-- SELETOR INTERATIVO C1 / C2 / C3 -->
       <div class="opt-switcher" role="tablist">
-        <button class="opt-btn active" data-opt="A">
-          <div class="opt-tag">Opção A · Aurora + Lagoas Termais</div>
-          <div class="opt-name">🇮🇸 Islândia de Carro</div>
-          <div class="opt-meta">Berlim (4–5n) → Costa Sul + Snæfellsnes (6–7n)</div>
-          <div class="opt-cost-pill">
-            <span class="main-add">✈️🚗 +R$ 7.500 – R$ 9.900 <span class="eur">(€ 1.205–1.590)</span></span>
-            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 7.500 – R$ 10.500 (€ 1.205–1.690)</span>
-          </div>
-        </button>
-
-        <button class="opt-btn" data-opt="B">
-          <div class="opt-tag">Opção B · Aurora + Fiordes</div>
-          <div class="opt-name">🇳🇴 Tromsø + Senja / Lofoten</div>
-          <div class="opt-meta">Berlim (4–5n) → Tromsø (2–3n) → Fiordes (3–4n)</div>
-          <div class="opt-cost-pill">
-            <span class="main-add">✈️🚗 +R$ 7.150 – R$ 8.600 <span class="eur">(€ 1.150–1.385)</span></span>
-            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 7.200 – R$ 9.800 (€ 1.160–1.575)</span>
-          </div>
-        </button>
-
-        <button class="opt-btn" data-opt="C">
-          <div class="opt-tag">Opção C · Melhor Aurora + 100% Trem</div>
-          <div class="opt-name">🇸🇪🇳🇴 Estocolmo + Abisko + Narvik</div>
-          <div class="opt-meta">Berlim (4–5n) → Estocolmo (2d) → Trem SJ → Abisko/Narvik (3–4n)</div>
+        <button class="opt-btn active" data-opt="C1">
+          <div class="opt-tag">Variação C1 · Recomendada (14 dias)</div>
+          <div class="opt-name">🇸🇪 Clássica Equilibrada (4n Abisko)</div>
+          <div class="opt-meta">Bate-volta Narvik de trem + volta por Kiruna (<code>KRN→ARN</code>)</div>
           <div class="opt-cost-pill">
             <span class="main-add">✈️🚂 +R$ 5.700 – R$ 7.800 <span class="eur">(€ 915–1.255)</span></span>
-            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320)</span>
+            <span class="sec-hotel">🏨 Hotel Norte (prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320)</span>
           </div>
         </button>
 
-        <button class="opt-btn" data-opt="D">
-          <div class="opt-tag tag-save">Opção D · Zero Voos + Economia ~R$ 8k–13k</div>
-          <div class="opt-name">🇨🇿🇦🇹🇭🇺 Praga + Viena + Budapeste</div>
-          <div class="opt-meta">Berlim (4–5n) → Trem Praga (2n) → Viena (2n) → Budapeste (2–3n)</div>
+        <button class="opt-btn" data-opt="C2">
+          <div class="opt-tag">Variação C2 · Sem Zigue-Zague (15 dias)</div>
+          <div class="opt-name">🇸🇪🇳🇴 Pernoite no Fiorde de Narvik</div>
+          <div class="opt-meta">3n Abisko + 1–2n Narvik + volta direto <code>EVE→OSL→ARN</code></div>
           <div class="opt-cost-pill">
-            <span class="main-add" style="color:var(--success);">🚂✈️ +R$ 500 – R$ 2.500 <span class="eur">(€ 80–400)</span></span>
-            <span class="sec-hotel">🏨 Hotel (est. prelim.): R$ 4.500 – R$ 6.500 (€ 725–1.045)</span>
+            <span class="main-add">✈️🚂 +R$ 5.950 – R$ 8.000 <span class="eur">(€ 955–1.285)</span></span>
+            <span class="sec-hotel">🏨 Hotel Norte (prelim.): R$ 6.500 – R$ 8.800 (€ 1.045–1.415)</span>
+          </div>
+        </button>
+
+        <button class="opt-btn" data-opt="C3">
+          <div class="opt-tag">Variação C3 · Escandinávia Completa (16–17 dias)</div>
+          <div class="opt-name">🇩🇰🇸🇪🇳🇴 Estendida c/ Copenhague de Trem</div>
+          <div class="opt-meta">+2n Copenhague + Trem X2000 (Ponte de Øresund) → Estocolmo</div>
+          <div class="opt-cost-pill">
+            <span class="main-add">✈️🚂 +R$ 6.600 – R$ 9.000 <span class="eur">(€ 1.060–1.445)</span></span>
+            <span class="sec-hotel">🏨 Hotel Norte (prelim.): R$ 8.000 – R$ 11.000 (€ 1.285–1.770)</span>
           </div>
         </button>
       </div>
 
-      <!-- DETALHE OPÇÃO A: ISLÂNDIA -->
-      <div id="opt-A" class="opt-detail active card">
-        <h2>🇮🇸 Opção A — Berlim + Islândia (Aurora + Lagoas Termais + Carro)</h2>
-        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
-          Combina <strong>Aurora Boreal à noite</strong> com <strong>natureza épica de dia</strong> (cachoeiras, geleiras, praias de areia negra, gêiseres) e <strong>águas termais naturais</strong> (Sky Lagoon, Blue Lagoon, Secret Lagoon) perfeitas para soltar a musculatura pós-42 km!
-        </p>
-
+      <!-- DETALHE VARIAÇÃO C1 -->
+      <div id="opt-C1" class="opt-detail active card">
+        <h3>⭐ Variação C1 — Clássica Equilibrada (14 dias)</h3>
         <div class="cost-strip">
           <div class="cost-box">
-            <div class="cost-box-label"><span>✈️🚗 Acréscimo Passagens + Carro (Casal)</span><span class="badge b-info">Foco da decisão</span></div>
-            <div class="cost-box-val">+R$ 7.500 – R$ 9.900 <span class="eur">(€ 1.205 – € 1.590)</span></div>
-            <div class="cost-box-sub">
-              <code>BER → KEF</code> <strong>R$ 2.445</strong> (€ 393) + <code>KEF → BER</code> <strong>R$ 2.365</strong> (€ 380) <em>[ou <code>KEF → LIS</code> direto R$ 4.377–5.221 no Hub Azul]</em> + carro 4x4/SUV 6–7 dias c/ seguro cascalho + combustível <strong>~R$ 3.200–4.800</strong> (€ 515–770).
-            </div>
-          </div>
-          <div class="cost-box secondary">
-            <div class="cost-box-label"><span>🏨 Hospedagem Islândia (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
-            <div class="cost-box-val">R$ 7.500 – R$ 10.500 <span class="eur">(€ 1.205 – € 1.690)</span></div>
-            <div class="cost-box-sub">
-              Média ~R$ 1.150–1.550/noite em início de outubro (Booking com banheiro privativo). Reservar cedo na região de Vík/Costa Sul. <strong>Total viagem estimado: R$ 53.600 – R$ 66.500 (€ 8.620–10.690).</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="pc-grid">
-          <div class="pc-box"><strong>✅ Prós:</strong> Melhor combinação dia (paisagens + lagoas termais pós-maratona) e noite (aurora); início de out tem estradas livres antes do inverno pesado; autonomia total de carro.</div>
-          <div class="pc-box con"><strong>⚠️ Contras:</strong> Maior orçamento total das 4 opções (transporte + hospedagem + alimentação); clima costeiro mais ventoso/variável exige flexibilidade para caçar céu aberto.</div>
-        </div>
-
-        <div class="timeline">
-          <div class="day-row">
-            <div class="day-date">22/09 (Qua)<small>Flexível ±1 dia</small></div>
-            <div><strong>Embarque CNF → Europa</strong> · TAP bilhete único <code>CNF→LIS→BER</code> casa muito bem com <code>BER↔KEF</code>.</div>
-            <span class="badge b-warn">Depende do voo</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">23–25/09<small>Berlim · Noites 1–3</small></div>
-            <div><strong>Bloco Pré-Maratona em Berlim</strong> · Check-in Leonardo Smart Alexanderplatz (<strong>R$ 5.701,40</strong>), Expo Tempelhof na sexta 24/09, descanso e jantar <em>carb-loading</em> sábado 25/09.</div>
-            <span class="badge b-done">Hotel pré-reservado</span>
-          </div>
-          <div class="day-row fixed">
-            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
-            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo os 42 km + comemoração perto do hotel!</div>
-            <span class="badge b-now">DATA FIXA</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
-            <div><strong>Recuperação + Berlim clássica</strong> · Turismo leve (Muro, Reichstag, Ilha dos Museus) ou deslocamento antecipado conforme voo p/ <code>KEF</code>.</div>
-            <span class="badge b-warn">Flexível ±1 dia</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">28–29/09<small>Islândia · Noites 1–2</small></div>
-            <div><strong>♨️ Voo <code>BER → KEF</code> + Retirada do Carro + Sky/Blue Lagoon</strong> · Banho termal imediato para recuperar as pernas + Reykjavík + Círculo Dourado (Thingvellir, Geysir, Gullfoss, Secret Lagoon) e 1ª caça à Aurora!</div>
-            <span class="badge b-aurora">Termais + Aurora</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">30/09–02/10<small>Costa Sul · 3 noites</small></div>
-            <div><strong>✨ Costa Sul épica (Vík → Jökulsárlón)</strong> · Cachoeiras Seljalandsfoss e Skógafoss, praia de areia negra Reynisfjara, lagoa glacial de Jökulsárlón e Diamond Beach — 3 noites em céu escuro p/ Aurora!</div>
-            <span class="badge b-aurora">Zona Aurora</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">03–04/10<small>Snæfellsnes · 1–2n</small></div>
-            <div><strong>🚗 Península de Snæfellsnes ("Islândia em miniatura")</strong> · Montanha Kirkjufell, falésias costeiras, focas e última noite de caça à Aurora antes de devolver o carro em Keflavík.</div>
-            <span class="badge b-aurora">Zona Aurora</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
-            <div><strong>Volta ao Brasil</strong> · Voo <code>KEF → BER</code> (R$ 2.365) + <code>BER → CNF</code> (ou direto <code>KEF → LIS → CNF</code> se Hub Azul).</div>
-            <span class="badge b-warn">Depende do voo</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- DETALHE OPÇÃO B: TROMSØ + FIORDES -->
-      <div id="opt-B" class="opt-detail card">
-        <h2>🇳🇴 Opção B — Berlim + Tromsø + Fiordes de Senja ou Lofoten (Noruega)</h2>
-        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
-          Combina <strong>Tromsø</strong> (a capital ártica mais vibrante e caminhável da Europa) com <strong>fiordes dramáticos de carro</strong> em Senja ou Ilhas Lofoten — montanhas mergulhando no mar e Aurora refletindo na água, tudo dentro da Noruega (zero taxa internacional de carro!).
-        </p>
-
-        <div class="cost-strip">
-          <div class="cost-box">
-            <div class="cost-box-label"><span>✈️🚗 Acréscimo Passagens + Carro (Casal)</span><span class="badge b-info">Foco da decisão</span></div>
-            <div class="cost-box-val">+R$ 7.150 – R$ 8.600 <span class="eur">(€ 1.150 – € 1.385)</span></div>
-            <div class="cost-box-sub">
-              <code>BER → OSL → TOS</code> <strong>R$ 2.456</strong> (€ 395, 4h45 total) + <code>TOS → CPH → BER</code> <strong>R$ 2.317</strong> (€ 373, 5h50) <em>[ou <code>TOS → LIS</code> R$ 5.177 no Hub Azul]</em> + carro alugado 4–5 dias retirando/devolvendo em Tromsø + combustível/ferry <strong>~R$ 2.400–3.500</strong> (€ 385–565).
-            </div>
-          </div>
-          <div class="cost-box secondary">
-            <div class="cost-box-label"><span>🏨 Hospedagem Noruega (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
-            <div class="cost-box-val">R$ 7.200 – R$ 9.800 <span class="eur">(€ 1.160 – € 1.575)</span></div>
-            <div class="cost-box-sub">
-              2–3 noites no centro caminhável de Tromsø + 3–4 noites em Senja ou Lofoten com estacionamento (Booking banheiro privativo). <strong>Total viagem estimado: R$ 52.500 – R$ 63.500 (€ 8.440–10.210).</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="pc-grid">
-          <div class="pc-box"><strong>✅ Prós:</strong> Visual diurno absurdo (fiordes + montanhas); Tromsø tem ótima oferta de hotéis no Booking e fácil acesso de carro a regiões secas (Skibotn) para fugir de nuvens costeiras.</div>
-          <div class="pc-box con"><strong>⚠️ Contras:</strong> Noruega tem custo elevado de hospedagem e alimentação; costa de Tromsø pode ser nublada (carro ou tour móvel resolve bem).</div>
-        </div>
-
-        <div class="timeline">
-          <div class="day-row">
-            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
-            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
-            <span class="badge b-done">Hotel pré-reservado</span>
-          </div>
-          <div class="day-row fixed">
-            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
-            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Dia da prova + comemoração.</div>
-            <span class="badge b-now">DATA FIXA</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
-            <div><strong>Recuperação + Berlim clássica</strong> · Dia leve para curtir a cidade antes de subir para o Ártico norueguês.</div>
-            <span class="badge b-warn">Flexível ±1 dia</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">28–29/09<small>Tromsø · 2–3 noites</small></div>
-            <div><strong>✈️ Voo <code>BER → OSL → TOS</code> (4h45) + Tromsø</strong> · Centro histórico caminhável, Catedral do Ártico, teleférico Fjellheisen (vista panorâmica dos fiordes) e 1º tour/caça à Aurora (região seca de Skibotn).</div>
-            <span class="badge b-aurora">Capital Ártica</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">30/09–03/10<small>Senja / Lofoten · 3–4n</small></div>
-            <div><strong>🚗✨ Road Trip pelos Fiordes (Ilha de Senja ou Lofoten)</strong> · Mirantes épicos (Segla, Bergsbotn, Ersfjordstranda), estradas cênicas costeiras e 3–4 noites caçando Aurora refletida nos fiordes com liberdade total!</div>
-            <span class="badge b-aurora">Fiordes + Aurora</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">04/10 (Seg)<small>Retorno a Tromsø</small></div>
-            <div><strong>Volta tranquila para Tromsø + devolução do carro</strong> · Última noite ártica (ou conexão opcional de 1 dia em Copenhague/Oslo).</div>
-            <span class="badge b-warn">Flexível ±1 dia</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
-            <div><strong>Volta ao Brasil</strong> · Voo <code>TOS → CPH → BER</code> (5h50, R$ 2.317) + retorno <code>BER → CNF</code> (ou <code>TOS → LIS</code> se Hub Azul).</div>
-            <span class="badge b-warn">Depende do voo</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- DETALHE OPÇÃO C: ESTOCOLMO + ABISKO + TREM NARVIK -->
-      <div id="opt-C" class="opt-detail card">
-        <h2>🇸🇪🇳🇴 Opção C — Estocolmo + Abisko + Trem Panorâmico até Narvik (Aurora + 100% Trem)</h2>
-        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
-          A <strong>mais econômica entre as opções com Aurora Boreal</strong> e 100% alinhada ao perfil ferroviário do casal: 2 dias em <strong>Estocolmo</strong> + <strong>trem noturno SJ</strong> até <strong>Abisko</strong> (melhor microclima de céu limpo da Europa) + <strong>trem panorâmico <em>Ofotbanen</em></strong> (1h40) até os fiordes noruegueses de <strong>Narvik</strong>!
-        </p>
-
-        <div class="cost-strip">
-          <div class="cost-box">
-            <div class="cost-box-label"><span>✈️🚂 Acréscimo Passagens + Trens (Casal)</span><span class="badge b-done">Melhor custo c/ Aurora</span></div>
+            <div class="cost-box-label"><span>✈️🚂 Acréscimo Transporte Norte (Casal)</span><span class="badge b-done">Menor custo</span></div>
             <div class="cost-box-val">+R$ 5.700 – R$ 7.800 <span class="eur">(€ 915 – € 1.255)</span></div>
             <div class="cost-box-sub">
-              <code>BER → ARN</code> <strong>R$ 1.224–1.392</strong> (€ 197–224) · Trem noturno SJ 1ª classe c/ banheiro privativo <strong>~R$ 2.000–2.800</strong> (€ 320–450, economiza 1 diária) · Trem panorâmico <code>Abisko ↔ Narvik</code> <strong>~R$ 225–350</strong> I/V (€ 36–56) · Transfer Kiruna <strong>~R$ 250</strong> · <code>KRN → ARN</code> <strong>R$ 1.653–2.119</strong> (€ 266–341) · Ajuste retorno via <code>ARN</code> (<strong>+R$ 265</strong> Hub Azul ou <strong>+R$ 1.200</strong> Open-Jaw TAP).
+              <code>BER→ARN</code> (R$ 1.224–1.392) · Trem noturno SJ 1ª classe c/ banheiro (~R$ 2.000–2.800) · Trem panorâmico <code>Abisko↔Narvik</code> I/V (~R$ 225–350) · Transfer Kiruna (~R$ 250) · <code>KRN→ARN</code> (R$ 1.653–2.119) · Ajuste retorno via <code>ARN</code> (+R$ 265 Hub Azul ou +R$ 1.200 Open-Jaw).
             </div>
           </div>
           <div class="cost-box secondary">
-            <div class="cost-box-label"><span>🏨 Hospedagem Norte (5–6 noites em hotel)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
+            <div class="cost-box-label"><span>🏨 Hospedagem Norte (5–6 noites)</span><span class="badge b-wait">Est. preliminar</span></div>
             <div class="cost-box-val">R$ 6.000 – R$ 8.200 <span class="eur">(€ 965 – € 1.320)</span></div>
             <div class="cost-box-sub">
-              2 noites Estocolmo + 3–4 noites Abisko/Narvik (descontando 1 noite dormindo no trem SJ). <em>Pouca oferta c/ banheiro privativo em Abisko — reservar cedo!</em> <strong>Total viagem estimado: R$ 49.000 – R$ 60.100 (€ 7.880–9.665).</strong>
+              2 noites Estocolmo (R$ 1.900–2.600) + 4 noites seguidas em Abisko (R$ 4.100–5.600, descontando 1 noite no trem SJ). <strong>Total na meta de voos (&lt; R$ 12k): R$ 43.000 – R$ 53.700 (€ 6.915–8.635).</strong>
             </div>
           </div>
         </div>
-
         <div class="pc-grid">
-          <div class="pc-box"><strong>✅ Prós:</strong> Maior chance climática de céu limpo da Europa (<em>Blue Hole</em>); 100% trem (zero aluguel/seguro de carro); une capital vibrante (Estocolmo) + Ártico (Abisko) + fiorde norueguês (Narvik).</div>
-          <div class="pc-box con"><strong>⚠️ Contras:</strong> Pouca oferta de quartos com banheiro privativo em Abisko (precisa reservar assim que definir); trem noturno SJ abre só 3–4 meses antes (mai–jun/2027).</div>
-        </div>
-
-        <div class="timeline">
-          <div class="day-row">
-            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
-            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
-            <span class="badge b-done">Hotel pré-reservado</span>
-          </div>
-          <div class="day-row fixed">
-            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
-            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo + comemoração pós-prova!</div>
-            <span class="badge b-now">DATA FIXA</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
-            <div><strong>Recuperação + Berlim clássica</strong> · Muro, Reichstag, Ilha dos Museus (ou voo noturno p/ Estocolmo).</div>
-            <span class="badge b-warn">Flexível ±1 dia</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">28–29/09<small>Estocolmo · 2 noites</small></div>
-            <div><strong>✈️ Voo direto <code>BER → ARN</code> (1h35) + Estocolmo</strong> · Gamla Stan caminhável, Museu Vasa, metrô artístico e cafés suecos.</div>
-            <span class="badge b-wait">Hotel a definir</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">30/09 (Qui)<small>Trem Noturno SJ</small></div>
-            <div><strong>🚂 Embarque no Trem Noturno SJ (1ª classe c/ banheiro privativo)</strong> · Estocolmo → Abisko (~17h, dorme no trem e economiza 1 noite de hotel!).</div>
-            <span class="badge b-aurora">Abre mai–jun/27</span>
-          </div>
-          <div class="day-row arctic">
-            <div class="day-date">01–04/10<small>Abisko + Narvik · 3–4n</small></div>
-            <div><strong>✨ Abisko (<em>Blue Hole</em>) + Trem Panorâmico <em>Ofotbanen</em> até Narvik!</strong> · Aurora Sky Station, lago Torneträsk e viagem de 1h40 numa das ferrovias mais bonitas do mundo descendo até os fiordes noruegueses (bate-volta ou 1 noite em Narvik).</div>
-            <span class="badge b-aurora">Aurora + Fiorde</span>
-          </div>
-          <div class="day-row">
-            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
-            <div><strong>Volta ao Brasil</strong> · Transfer Kiruna + voo <code>KRN → ARN</code> + retorno direto <code>ARN → LIS → CNF</code> (excelente p/ Hub Azul!).</div>
-            <span class="badge b-warn">Depende do voo</span>
-          </div>
+          <div class="pc-box"><strong>✅ Prós:</strong> 4 noites seguidas no melhor microclima de céu limpo da Europa (<em>Blue Hole</em>), zero troca de hotel no Ártico, cabe certinho em 14 dias e permite visitar o Icehotel 365 perto de Kiruna!</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Bate-volta em Narvik dá ~4h30 na cidade (sem ver Narvik à noite) e exige voltar de trem de Narvik até Abisko e depois até Kiruna.</div>
         </div>
       </div>
 
-      <!-- DETALHE OPÇÃO D: EUROPA CENTRAL DE TREM -->
-      <div id="opt-D" class="opt-detail card">
-        <h2>🇨🇿🇦🇹🇭🇺 Opção D — Clássico da Europa Central de TREM: Praga + Viena + Budapeste</h2>
-        <p class="muted" style="margin-top:-4px; margin-bottom:10px;">
-          Alternativa fora do Ártico que maximiza a preferência por <strong>trem direto</strong>, ritmo dinâmico de <strong>2 dias por capital histórica</strong>, clima ameno de outono (~15–20 °C) e <strong>banhos termais em Budapeste</strong> — economizando <strong>~R$ 8.000 a R$ 13.000</strong> frente às rotas árticas!
-        </p>
-
+      <!-- DETALHE VARIAÇÃO C2 -->
+      <div id="opt-C2" class="opt-detail card">
+        <h3>🇸🇪🇳🇴 Variação C2 — Sem Zigue-Zague c/ Pernoite no Fiorde de Narvik (15 dias)</h3>
         <div class="cost-strip">
-          <div class="cost-box savings">
-            <div class="cost-box-label"><span>🚂✈️ Acréscimo Passagens + Trens (Casal)</span><span class="badge b-done">Economia ~R$ 8k–13k!</span></div>
-            <div class="cost-box-val">+R$ 500 – R$ 2.500 <span class="eur">(€ 80 – € 400)</span></div>
+          <div class="cost-box">
+            <div class="cost-box-label"><span>✈️🚂 Acréscimo Transporte Norte (Casal)</span><span class="badge b-info">+R$ 250 vs. C1</span></div>
+            <div class="cost-box-val">+R$ 5.950 – R$ 8.000 <span class="eur">(€ 955 – € 1.285)</span></div>
             <div class="cost-box-sub">
-              3 trens diretos comprados na abertura (DB/ČD/ÖBB): <strong>R$ 560–1.060</strong> (€ 90–170 total casal!) + volta <code>BUD → LIS</code> direto <strong>R$ 2.060</strong> (R$ 490 mais barato que <code>BER → LIS</code>!) ou <code>BUD → BER</code> direto <strong>R$ 1.120–1.409</strong>.
+              <code>BER→ARN</code> (R$ 1.224–1.392) · Trem noturno SJ 1ª classe (~R$ 2.000–2.800) · Trem <code>Abisko→Narvik</code> só ida (~R$ 140–200) · Transfer Narvik→<code>EVE</code> (~R$ 300) · Voo <code>EVE→OSL→ARN</code> (<strong>SAS R$ 1.988</strong> / € 320 c/ 2 malas!) · Ajuste retorno via <code>ARN</code>.
             </div>
           </div>
           <div class="cost-box secondary">
-            <div class="cost-box-label"><span>🏨 Hospedagem Capitais (6–7 noites)</span><span class="badge b-wait">Est. preliminar · secundária</span></div>
-            <div class="cost-box-val">R$ 4.500 – R$ 6.500 <span class="eur">(€ 725 – € 1.045)</span></div>
+            <div class="cost-box-label"><span>🏨 Hospedagem Norte (6–7 noites)</span><span class="badge b-wait">Est. preliminar</span></div>
+            <div class="cost-box-val">R$ 6.500 – R$ 8.800 <span class="eur">(€ 1.045 – € 1.415)</span></div>
             <div class="cost-box-sub">
-              ~2 noites em Praga + ~2 noites em Viena + 2–3 noites em Budapeste (Booking com banheiro privativo perto de metrô/centro). <strong>Total viagem estimado: R$ 40.500 – R$ 50.500 (€ 6.510–8.120).</strong>
+              2 noites Estocolmo + 3 noites Abisko + 1–2 noites em Narvik (Scandic / Quality Hotel, boa oferta de banheiro privativo!). <strong>Total na meta de voos (&lt; R$ 12k): R$ 44.300 – R$ 55.300 (€ 7.120–8.890).</strong>
+            </div>
+          </div>
+        </div>
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Rota linear sem voltar atrás; permite curtir o teleférico <em>Narvikfjellet</em> no pôr do sol e caçar aurora sobre o fiorde norueguês; alivia 1 noite de busca difícil em Abisko!</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Troca de hotel 1 vez a mais no Ártico e voo <code>EVE→ARN</code> tem 1 escala rápida em Oslo (4h00 total vs. 1h35 direto de Kiruna).</div>
+        </div>
+      </div>
+
+      <!-- DETALHE VARIAÇÃO C3 -->
+      <div id="opt-C3" class="opt-detail card">
+        <h3>🇩🇰🇸🇪🇳🇴 Variação C3 — Estendida Escandinávia c/ Copenhague de Trem (16–17 dias)</h3>
+        <div class="cost-strip">
+          <div class="cost-box">
+            <div class="cost-box-label"><span>✈️🚂 Acréscimo Transporte Norte (Casal)</span><span class="badge b-nordic">4 países!</span></div>
+            <div class="cost-box-val">+R$ 6.600 – R$ 9.000 <span class="eur">(€ 1.060 – € 1.445)</span></div>
+            <div class="cost-box-sub">
+              Trem <code>Berlim→Copenhague</code> ou voo (~R$ 900–1.500) · Trem rápido <strong>SJ X2000</strong> <code>Copenhague→Estocolmo</code> (5h15 pela Ponte de Øresund, ~R$ 600–1.000) · Trem noturno SJ (~R$ 2.000–2.800) · <code>Ofotbanen</code> (~R$ 225–350) · <code>KRN/EVE→ARN</code> (~R$ 1.650–2.100).
+            </div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🏨 Hospedagem Norte (7–8 noites)</span><span class="badge b-wait">Est. preliminar</span></div>
+            <div class="cost-box-val">R$ 8.000 – R$ 11.000 <span class="eur">(€ 1.285 – € 1.770)</span></div>
+            <div class="cost-box-sub">
+              2 noites Copenhague (R$ 2.000–2.800) + 2 noites Estocolmo + 4 noites Abisko/Narvik. <strong>Total na meta de voos (&lt; R$ 12k): R$ 47.500 – R$ 60.100 (€ 7.635–9.665).</strong>
+            </div>
+          </div>
+        </div>
+        <div class="pc-grid">
+          <div class="pc-box"><strong>✅ Prós:</strong> Aproveita ao máximo a flexibilidade ampla de datas para incluir Copenhague (Nyhavn, Tivoli, arquitetura nórdica) cruzando a icônica Ponte de Øresund 100% de trem!</div>
+          <div class="pc-box con"><strong>⚠️ Contras:</strong> Viagem mais longa (16–17 dias) e soma ~+R$ 3.500–5.000 no orçamento total (hotéis + alimentação em Copenhague).</div>
+        </div>
+      </div>
+
+      <!-- ROTEIRO DETALHADO DIA A DIA (MANHÃ / TARDE / NOITE) -->
+      <div class="card">
+        <h2>🗓️ Roteiro Detalhado Dia a Dia — Base Opção C (C1 / C2 · 14 a 15 dias)</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:10px;">
+          Datas de referência ao redor da prova fixa <strong>26/09/2027 (domingo)</strong> — ajustáveis em ±2 a ±4 dias conforme a melhor tarifa &lt; R$ 12.000.
+          <em>(Na <strong>C3</strong>, inserem-se 2 noites em Copenhague + trem X2000 de 5h15 entre o Dia 6 e o Dia 7.)</em>
+        </p>
+
+        <!-- BLOCO 1: BERLIM -->
+        <div class="block-banner berlin">
+          <span>🏃‍♂️ BLOCO 1 — Berlim (Modo Maratona · Pré-prova leve + Prova + Recuperação)</span>
+          <span class="badge b-done">Hotel Mantido · R$ 5.701,40</span>
+        </div>
+
+        <div class="timeline">
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 1 — ~22/09 (Qua): Embarque Brasil → Europa</span>
+              <span class="badge b-warn">Flexível (&gt; ±2 dias)</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">✈️ Embarque</strong>Voo noturno saindo de <code>CNF</code> (bilhete único protegido ou porta de entrada mais barata na Europa).</div>
+              <div class="slot"><strong class="slot-lbl">👟 Regra de Ouro</strong>Tênis de prova, meias, relógio GPS e roupa da maratona <strong>sempre na mala de mão</strong>!</div>
+            </div>
+          </div>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 2 — ~23/09 (Qui): Chegada em Berlim + Aclimatação</span>
+              <span class="badge b-done">Check-in Leonardo Smart</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã / Tarde</strong>Chegada em <code>BER</code> → trem direto <strong>FEX / RE8 / S9</strong> (~35–40 min) até Alexanderplatz → check-in no hotel.</div>
+              <div class="slot"><strong class="slot-lbl">🌆 Fim de Tarde / Noite</strong>Caminhada leve por <strong>Hackescher Markt / Ilha dos Museus</strong> (luz natural p/ fuso +5h), jantar leve e dormir cedo.</div>
+            </div>
+          </div>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 3 — 24/09 (Sex): Retirada de Kit na Expo + Turismo Leve</span>
+              <span class="badge b-info">Poupar pernas</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã</strong>Retirada do kit na <strong>Marathon Expo</strong> (Tempelhof · U8/U6 — sexta tem bem menos fila que sábado!).</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Metrô U5/S-Bahn: <strong>Portão de Brandemburgo</strong> (reconhecimento da largada), Memorial do Holocausto e <strong>Cúpula do Reichstag</strong> (agendar grátis antes).</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite</strong>Jantar tranquilo próximo ao hotel (Rosa-Luxemburg-Platz / Mitte).</div>
+            </div>
+          </div>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 4 — 25/09 (Sáb): Véspera da Maratona</span>
+              <span class="badge b-info">Descanso + Carb-Loading</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã</strong>Opcional: <strong>Breakfast Run</strong> (6 km recreativos) ou cafés em Mitte + barco panorâmico no Rio Spree (sentados!).</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Descanso no hotel, organizar chip, número de peito, géis e guarda-volumes. Caminhada mínima!</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite</strong><strong>Jantar de <em>carb-loading</em> reservado</strong> com antecedência perto de Mitte. Dormir cedo!</div>
+            </div>
+          </div>
+
+          <div class="day-card fixed">
+            <div class="day-head">
+              <span class="day-title">Dia 5 — 26/09 (Dom): 🏅 GENERALI BERLIN MARATHON 2027!</span>
+              <span class="badge b-now">DATA FIXA · AMBOS CORREM!</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã</strong>Linha <strong>U5 direta</strong> de Alexanderplatz até <em>Brandenburger Tor / Bundestag</em> (~15 min). Combinar ponto de encontro fixo pós-prova + roupa seca!</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Retorno de U5 para banho, pernas para o alto e descanso merecido no hotel.</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite</strong>Jantar especial de comemoração das medalhas em Berlim! 🥂</div>
+            </div>
+          </div>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 6 — 27/09 (Seg): Recuperação Pós-Prova + Turismo Leve</span>
+              <span class="badge b-warn">4 ou 5 noites em Berlim?</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã</strong>Café sem pressa + movimento leve: <strong>East Side Gallery</strong> (Muro de Berlim de S-Bahn), Checkpoint Charlie ou Tiergarten.</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde / Noite</strong><em>Se 4 noites:</em> voo direto <code>BER→ARN</code> à noite (21h35→23h10). <em>Se 5 noites:</em> aproveita segunda toda e voa terça de manhã (09h35/12h15).</div>
             </div>
           </div>
         </div>
 
-        <div class="pc-grid">
-          <div class="pc-box"><strong>✅ Prós:</strong> Economia de ~R$ 8.000 a R$ 13.000 no orçamento total; zero aeroportos internos; clima super agradável; gastronomia/arquitetura top + banhos termais em Budapeste.</div>
-          <div class="pc-box con"><strong>⚠️ Contras:</strong> Não inclui Aurora Boreal (deixaria o sonho da Aurora para uma viagem dedicada no futuro).</div>
+        <!-- BLOCO 2: ESTOCOLMO -->
+        <div class="block-banner stockholm">
+          <span>🇸🇪 BLOCO 2 — Estocolmo (2 dias dinâmicos + Embarque no Trem Noturno SJ)</span>
+          <span class="badge b-nordic">100% Metrô &amp; Trem</span>
         </div>
 
         <div class="timeline">
-          <div class="day-row">
-            <div class="day-date">22–25/09<small>Ida + Berlim</small></div>
-            <div><strong>Mesmo bloco de Berlim pré-prova</strong> · Chegada 23/09 (Leonardo Smart R$ 5.701,40), Expo 24/09, descanso e carb-loading 25/09.</div>
-            <span class="badge b-done">Hotel pré-reservado</span>
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 7 — ~28/09 (Ter): Estocolmo — Gamla Stan &amp; Centro Histórico</span>
+              <span class="badge b-nordic">Estocolmo · Noite 1</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã / Tarde</strong>Trem <strong>Arlanda Express</strong> (18 min até <em>Centralstation</em>) + check-in perto da estação. Exploração a pé de <strong>Gamla Stan</strong>, Stortorget, Palácio Real e Riddarholmen.</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite</strong>Jantar sueco em Gamla Stan ou Södermalm + tour rápido pelas estações artísticas do metrô (<em>Tunnelbana</em>).</div>
+            </div>
           </div>
-          <div class="day-row fixed">
-            <div class="day-date">26/09 (Dom)<small>Berlim · Noite 4</small></div>
-            <div><strong>🏁 GENERALI BERLIN MARATHON 2027</strong> · Casal correndo + comemoração!</div>
-            <span class="badge b-now">DATA FIXA</span>
+
+          <div class="day-card train">
+            <div class="day-head">
+              <span class="day-title">Dia 8 — ~29/09 (Qua): Djurgården (Museu Vasa) + 🚂 Trem Noturno SJ!</span>
+              <span class="badge b-aurora">Dorme no trem · Economiza 1 diária!</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã</strong>Malas no locker da <em>Centralstation</em> → balsa/bonde até <strong>Djurgården</strong>: imperdível <strong>Museu Vasa</strong> + almoço no mercado <em>Östermalms Saluhall</em>.</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Mirante <strong>Monteliusvägen</strong> em Södermalm + comprar snacks/jantar leve para levar a bordo.</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite (~18h10)</strong><strong>Embarque no Trem Noturno SJ (1ª classe c/ banheiro e chuveiro privativos)</strong> rumo ao Círculo Polar Ártico!</div>
+            </div>
           </div>
-          <div class="day-row">
-            <div class="day-date">27/09 (Seg)<small>Berlim · Flexível</small></div>
-            <div><strong>Recuperação + Berlim clássica</strong> · Dia tranquilo de recuperação antes de embarcar no trem em Berlin Hbf.</div>
-            <span class="badge b-warn">Flexível ±1 dia</span>
+        </div>
+
+        <!-- BLOCO 3: ABISKO & NARVIK -->
+        <div class="block-banner arctic">
+          <span>✨ BLOCO 3 — Abisko (Blue Hole) &amp; Trem Panorâmico Narvik (Modo Aurora Boreal)</span>
+          <span class="badge b-aurora">80–90% de chance em 3–4 noites!</span>
+        </div>
+
+        <div class="timeline">
+          <div class="day-card arctic">
+            <div class="day-head">
+              <span class="day-title">Dia 9 — ~30/09 (Qui): Chegada em Abisko + 1ª Noite de Aurora!</span>
+              <span class="badge b-aurora">Aurora #1</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã (~10h50)</strong>Desembarque na porta do Parque Nacional (<em>Abisko Turiststation / Östra</em>), check-in (banheiro privativo!) e almoço.</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Caminhada leve pelo <strong>Cânion Abiskojåkka</strong> e margens do <strong>Lago Torneträsk</strong> nas cores de outono ártico (<em>ruska</em>).</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite (21h–02h)</strong><strong>Caça à Aurora #1:</strong> margem/píer do Lago Torneträsk (reflexo da aurora na água descongelada!) ou <strong>Aurora Sky Station</strong>.</div>
+            </div>
           </div>
-          <div class="day-row euro">
-            <div class="day-date">28–29/09<small>Praga · 2 noites</small></div>
-            <div><strong>🚂 Trem direto <code>Berlim → Praga</code> (4h15 pelo Vale do Elba!)</strong> · Ponte Carlos, Castelo de Praga, Cidade Velha e Relógio Astronômico — tudo a pé ou metrô.</div>
-            <span class="badge b-euro">Trem DB / ČD</span>
+
+          <div class="day-card arctic">
+            <div class="day-head">
+              <span class="day-title">Dia 10 — ~01/10 (Sex): 🚂 Trem Panorâmico Ofotbanen até Narvik (Noruega)!</span>
+              <span class="badge b-aurora">Ferrovia cênica · 1h40</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã (~10h55)</strong>Trem panorâmico <strong>Ofotbanen</strong> (<code>Abisko → Narvik</code>) descendo entre montanhas, cachoeiras e túneis até o fiorde!</div>
+              <div class="slot"><strong class="slot-lbl">🌤️ Tarde</strong>Teleférico <strong>Narvikfjellet</strong> (vista 360° do fiorde <em>Ofotfjorden</em>), porto e almoço de frutos do mar noruegueses.</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Fim de Tarde / Noite</strong><em>Na C1:</em> trem volta (~15h15→16h55) + <strong>Aurora #2</strong> (tour fotográfico <em>Lights Over Lapland</em>). <em>(Na C2, Narvik vai para o Dia 12 com pernoite!)</em></div>
+            </div>
           </div>
-          <div class="day-row euro">
-            <div class="day-date">30/09–01/10<small>Viena · 2 noites</small></div>
-            <div><strong>🚂 Trem direto <code>Praga → Viena</code> (4h)</strong> · Palácio de Schönbrunn, centro imperial caminhável, cafés vienenses e Ópera Estatal.</div>
-            <span class="badge b-euro">Trem ČD / ÖBB</span>
+
+          <div class="day-card arctic">
+            <div class="day-head">
+              <span class="day-title">Dia 11 — ~02/10 (Sáb): Parque Nacional de Abisko + Sauna Ártica + Aurora #3</span>
+              <span class="badge b-aurora">Aurora #3</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">☀️ Manhã / Tarde</strong>Trilha leve até a cachoeira <strong>Silverfallet</strong> (1 parada de trem até Björkliden) + <strong>sauna panorâmica à beira do Lago Torneträsk</strong>!</div>
+              <div class="slot"><strong class="slot-lbl">🌙 Noite</strong><strong>Caça à Aurora #3</strong> (reserva de segurança climática no <em>Blue Hole</em>).</div>
+            </div>
           </div>
-          <div class="day-row euro">
-            <div class="day-date">02–04/10<small>Budapeste · 2–3 noites</small></div>
-            <div><strong>🚂♨️ Trem direto <code>Viena → Budapeste</code> (2h40) + Banhos Termais</strong> · Parlamento iluminado, Bastião dos Pescadores, cruzeiro no Danúbio e relax nos <strong>Banhos Termais Széchenyi / Gellért</strong>!</div>
-            <span class="badge b-euro">Termais + Trem</span>
+
+          <div class="day-card arctic">
+            <div class="day-head">
+              <span class="day-title">Dia 12 — ~03/10 (Dom): Dia Extra Ártico — Abisko #4 (C1) ou Pernoite em Narvik (C2)</span>
+              <span class="badge b-aurora">Aurora #4</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">🇸🇪 Se Variação C1</strong>Manhã livre/descanso em Abisko + <strong>4ª noite de Aurora</strong> no microclima mais seco da Europa!</div>
+              <div class="slot"><strong class="slot-lbl">🇳🇴 Se Variação C2</strong>Trem panorâmico <code>Abisko → Narvik</code> + pôr do sol no teleférico <strong>Narvikfjellet</strong> + <strong>noite de Aurora sobre o fiorde</strong>!</div>
+            </div>
           </div>
-          <div class="day-row">
-            <div class="day-date">05–06/10<small>Retorno · Flexível</small></div>
-            <div><strong>Volta ao Brasil</strong> · Voo direto <code>BUD → LIS</code> (R$ 2.060 — casa perfeitamente com Azul <code>CNF↔LIS</code>!) ou <code>BUD → BER</code> (R$ 1.120–1.409) p/ bilhete TAP.</div>
-            <span class="badge b-warn">Depende do voo</span>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 13 — ~04/10 ou 05/10: Retorno do Ártico para Estocolmo (KRN ou EVE → ARN)</span>
+              <span class="badge b-info">Margem de segurança</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">🇸🇪 Se C1 (via Kiruna)</strong>Transfer <code>Abisko → Kiruna</code> (~1h15) + visita opcional ao <strong>Icehotel 365</strong> (aberto o ano todo!) + voo direto <code>KRN → ARN</code> (1h35).</div>
+              <div class="slot"><strong class="slot-lbl">🇳🇴 Se C2 (via Narvik)</strong>Transfer <code>Narvik → EVE</code> (~1h) + voo <code>EVE → OSL → ARN</code> (SAS, 4h00, <strong>R$ 1.988</strong> c/ 2 malas!).</div>
+            </div>
+          </div>
+
+          <div class="day-card">
+            <div class="day-head">
+              <span class="day-title">Dia 14/15 — ~05/10 a 06/10: Retorno Europa → Brasil (CNF)</span>
+              <span class="badge b-warn">Conforme voo &lt; R$ 12k</span>
+            </div>
+            <div class="day-slots">
+              <div class="slot"><strong class="slot-lbl">🛫 Volta a BH</strong>Retorno <code>ARN → LIS → CNF</code> (Open-Jaw ou Hub Azul) ou via hub europeu escolhido na janela promocional &lt; R$ 12.000.</div>
+            </div>
           </div>
         </div>
       </div>
-
-      <p class="small" style="margin-top:-6px;">
-        *Nota: a antiga opção da Casa do Papai Noel em Rovaniemi (Finlândia) foi retirada do shortlist principal por menor prioridade do casal, mas pode ser reativada a qualquer momento.
-      </p>
 
     </section>
 
     <!-- ==================== ABA 4: VOOS, TRENS & HOTÉIS ==================== -->
     <section id="tab-logistica" class="tab-panel stack">
 
+      <div class="callout info">
+        <div>
+          <p class="callout-title">🎯 Nova Meta de Compra Ativa: &lt; R$ 12.000 (Casal c/ Malas) · Robô 4x/Semana às 22h</p>
+          <p>
+            Decisão do casal: <strong>aguardar tarifas promocionais</strong> na janela esperada de <strong>jan–mai/2027</strong>, usando a <strong>flexibilidade ampla (&gt; ±2 dias)</strong> e monitorando as portas mais baratas (<code>BER</code>, <code>LIS</code>, <code>MAD</code> e <code>ARN</code>), com preferência por <strong>bilhete único protegido</strong> quando o preço compensar.
+          </p>
+        </div>
+      </div>
+
       <!-- COMPARATIVO PROTAGONISTA: EUROPA vs BERLIM -->
       <div class="card">
-        <h2>⚖️ Decisão de Passagens: Chegar/Sair da Europa vs. Chegar/Sair de Berlim</h2>
+        <h2>⚖️ Comparativo Base de Passagens: Chegar/Sair da Europa vs. Chegar/Sair de Berlim</h2>
         <p class="muted" style="margin-top:-4px; margin-bottom:6px;">
-          Comparação na mesma régua para <strong>2 adultos com 2 malas despachadas + assentos</strong> · Cotação real de <strong>09/12/2026</strong> (1 EUR ≈ R$ 6,22).
-          Separação explícita entre <strong>Parcela 1 (Brasil ↔ Europa)</strong> e <strong>Parcela 2 (trecho adicional até/de Berlim)</strong>.
+          Linha de base atual em <strong>09/12/2026</strong> (2 adultos c/ 2 malas + assentos · 1 EUR ≈ R$ 6,22) — separando <strong>Parcela 1 (Brasil ↔ Europa)</strong> e <strong>Parcela 2 (trecho adicional até/de Berlim)</strong>.
         </p>
 
         <div class="strategy-grid">
-          <!-- ESTRATÉGIA 1: AZUL -->
           <div class="strategy-card azul">
             <div class="strategy-head">
               <div>
                 <span class="badge b-info">Estratégia 1 · 2 Bilhetes Separados</span>
                 <h3 class="strategy-title" style="margin-top:6px;">🟦 Chegar por Lisboa (Azul)</h3>
               </div>
-              <span class="badge b-done">Abaixo da meta CNF↔LIS!</span>
+              <span class="badge b-warn">Hoje: ~R$ 17,8k até BER</span>
             </div>
 
             <div class="parcel-list">
@@ -1575,24 +1546,22 @@
             </div>
 
             <div class="parcel-total">
-              <span class="t-lbl">Total chegada e saída de Berlim</span>
+              <span class="t-lbl">Total atual chegada/saída Berlim</span>
               <div class="t-val">
                 <span class="t-brl">R$ 17.750 – R$ 17.896</span>
-                <span class="t-eur">(€ 2.854 – € 2.877) · base sem 2ª metade</span>
+                <span class="t-eur">(€ 2.854 – € 2.877) · Meta: &lt; R$ 12k!</span>
               </div>
             </div>
 
             <div class="small" style="color:var(--muted);">
-              <strong>Quando vence:</strong> nas <strong>Opções C</strong> (<code>ARN→LIS</code> direto ~R$ 2.800) e <strong>D</strong> (<code>BUD→LIS</code> direto R$ 2.060 — mais barato que <code>BER→LIS</code>!), ou se emitirem <code>CNF↔LIS</code> em <strong>pontos Azul</strong>.<br>
-              <strong>Atenção:</strong> 1 parada em VCP (14h10) e exige folga de conexão em Lisboa por serem bilhetes separados.
+              <strong>Vantagem na Opção C:</strong> permite voltar direto de Estocolmo (<code>ARN → LIS</code> por R$ 2.757–2.814) sem Open-Jaw caro — e pode ficar excelente se emitirem <code>CNF↔LIS</code> em <strong>pontos Azul</strong> ou promoção abaixo de R$ 10–12k.
             </div>
           </div>
 
-          <!-- ESTRATÉGIA 2: TAP -->
           <div class="strategy-card tap">
             <div class="strategy-head">
               <div>
-                <span class="badge b-aurora">Estratégia 2 · 1 Bilhete Protegido</span>
+                <span class="badge b-aurora">Estratégia 2 · 1 Bilhete Protegido (Preferência)</span>
                 <h3 class="strategy-title" style="margin-top:6px;">🟩 Bilhete Único até Berlim (TAP)</h3>
               </div>
               <span class="badge b-info">Conexão protegida</span>
@@ -1622,97 +1591,23 @@
             </div>
 
             <div class="parcel-total">
-              <span class="t-lbl">Total chegada e saída de Berlim</span>
+              <span class="t-lbl">Total atual chegada/saída Berlim</span>
               <div class="t-val">
                 <span class="t-brl">R$ 17.800 – R$ 18.400</span>
-                <span class="t-eur">(€ 2.862 – € 2.958) · base sem 2ª metade</span>
+                <span class="t-eur">(€ 2.862 – € 2.958) · Meta: &lt; R$ 12k!</span>
               </div>
             </div>
 
             <div class="small" style="color:var(--muted);">
-              <strong>Quando vence:</strong> casa muito bem com as <strong>Opções A</strong> (<code>BER↔KEF</code> R$ 4.810 I/V) e <strong>B</strong> (<code>BER↔TOS</code> R$ 4.773 I/V), dando conexão 100% protegida e voo <strong>direto <code>CNF ↔ LIS</code></strong> (9h20 vs. 14h10 via VCP).<br>
-              <strong>Meta monitoramento:</strong> se cair abaixo de R$ 14–15k c/ malas em jan–mai/2027, vence com folga em qualquer rota!
+              <strong>Alvo do monitoramento:</strong> conexão 100% protegida + voo direto <code>CNF ↔ LIS</code> (9h20). Se a TAP (ou parceira/Open-Jaw <code>CNF→BER / ARN→CNF</code>) cair próximo de <strong>R$ 12.000</strong> em jan–mai/2027, vence com folga!
             </div>
           </div>
         </div>
-
-        <div class="insight-box">
-          <strong>💡 Insight-chave para a conversa:</strong> para chegar e sair de Berlim os dois praticamente <strong>empatam (~R$ 17,8k vs. ~R$ 18,1k)</strong>.
-          Por isso, se escolherem <strong>Opção C (Estocolmo/Abisko)</strong> ou <strong>Opção D (Budapeste)</strong>, a <strong>Azul via Lisboa</strong> leva vantagem pela volta barata e direta até Lisboa (ou pontos Azul); já para <strong>Opção A (Islândia)</strong> e <strong>Opção B (Tromsø)</strong>, voltar via Berlim com <strong>TAP bilhete único</strong> fica mais simples e competitivo!
-        </div>
       </div>
 
-      <!-- VOOS INTERCONTINENTAIS DETALHADOS -->
+      <!-- VOOS INTRA-EUROPEUS E TRENS DA OPÇÃO C -->
       <div class="card">
-        <h2>✈️ Histórico de Cotações Intercontinentais (2 adultos · 08–09/12/2026)</h2>
-        <p class="small" style="margin-top:-6px; margin-bottom:12px;">Sempre somando bagagem despachada + assentos nas concorrentes da Azul. Ref.: 1 EUR ≈ R$ 6,22.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rota &amp; Companhia</th>
-                <th>Datas Ref.</th>
-                <th>Escalas / Tempo</th>
-                <th>Tarifa Base (2x)</th>
-                <th>Extras (Malas/Ass.)</th>
-                <th>Total Real (R$ / Ref. €)</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="highlight">
-                <td><strong>Azul (<code>AD</code>) — <code>CNF ↔ LIS</code></strong><br><span class="small">Bilhete único · Só Brasil↔Europa</span></td>
-                <td>22/09 – 06/10</td>
-                <td>1 parada (VCP) · 14h10</td>
-                <td class="num">R$ 12.664</td>
-                <td><span class="badge b-done">R$ 0 (Azul)</span></td>
-                <td class="num">R$ 12.664 <span class="eur">(€ 2.036)</span><br><span class="small">c/ LIS↔BER: R$ 17.750–17.896</span></td>
-                <td><span class="badge b-done">Queda -R$ 1.934</span><br><span class="small">Abaixo da meta R$ 14k</span></td>
-              </tr>
-              <tr>
-                <td><strong>TAP (parceira Azul) — <code>CNF ↔ BER</code></strong><br><span class="small">Bilhete único até Berlim</span></td>
-                <td>22/09 – 06/10</td>
-                <td>1 parada (LIS) · 14h05</td>
-                <td class="num">R$ 14.436</td>
-                <td class="small">+R$ 2.740 malas<br>+~R$ 1.200 assentos</td>
-                <td class="num">R$ 17.800 – 18.400<br><span class="eur">(€ 2.862 – € 2.958)</span></td>
-                <td><span class="badge b-info">Mais prático</span><br><span class="small">Kiwi c/ 2 malas: R$ 17.862</span></td>
-              </tr>
-              <tr>
-                <td><strong>TAP Open-Jaw — <code>CNF→BER</code> / <code>ARN→CNF</code></strong><br><span class="small">Retorno direto de Estocolmo (Opção C)</span></td>
-                <td>22/09 – 06/10</td>
-                <td>1 parada (LIS)*</td>
-                <td class="num">R$ 15.647</td>
-                <td class="small">+R$ 2.740 malas<br>+~R$ 1.200 assentos</td>
-                <td class="num">R$ 19.000 – 19.600<br><span class="eur">(€ 3.055 – € 3.151)</span></td>
-                <td><span class="badge b-warn">Subiu +R$ 898</span><br><span class="small">*Pernoite em Lisboa na volta</span></td>
-              </tr>
-              <tr>
-                <td><strong>TAP Direto — <code>CNF ↔ LIS</code></strong><br><span class="small">Único voo direto de Confins</span></td>
-                <td>22/09 – 06/10</td>
-                <td><strong>Direto</strong> · 9h20</td>
-                <td class="num">R$ 14.417</td>
-                <td class="small">+R$ 2.740 malas<br>+~R$ 1.000 assentos</td>
-                <td class="num">R$ 17.900 – 18.200<br><span class="eur">(€ 2.878 – € 2.926)</span></td>
-                <td><span class="badge b-wait">Só se cair</span><br><span class="small">Só Brasil↔Europa</span></td>
-              </tr>
-              <tr>
-                <td><strong>Gol + KLM / Air France — <code>CNF ↔ BER</code></strong></td>
-                <td>22/09 – 06/10</td>
-                <td>2 paradas · 18h+</td>
-                <td class="num">R$ 17.344+</td>
-                <td class="small">+~R$ 4.000</td>
-                <td class="num">R$ 21.300 – 22.900<br><span class="eur">(€ 3.424 – € 3.682)</span></td>
-                <td><span class="badge b-wait">Descartado hoje</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TRECHOS INTRA-EUROPEUS E TRENS -->
-      <div class="card">
-        <h2>🇪🇺 Voos Intra-Europeus &amp; Trens das 4 Finalistas (2 adultos c/ 2 malas · 08–09/12)</h2>
+        <h2>🇸🇪🇳🇴 Voos Internos &amp; Trens da Opção C (2 adultos c/ 2 malas · 08–09/12/2026)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1721,94 +1616,83 @@
                 <th>Modo / Companhia</th>
                 <th>Duração</th>
                 <th>Valor Casal (R$ / Ref. €)</th>
-                <th>Para qual Opção?</th>
+                <th>Variação / Janela</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="highlight">
-                <td><code>LIS ↔ BER</code> (I/V) · ou só ida <code>LIS → BER</code></td>
-                <td>✈️ Direto (Ryanair / TAP)</td>
-                <td>3h25 – 3h45</td>
-                <td class="num">R$ 5.086 – R$ 5.232 <span class="eur">(€ 818–841)</span><br><span class="small">Só ida: R$ 2.471–2.699 (€ 397–434)</span></td>
-                <td>Parcela 2 Hub Azul</td>
+              <tr>
+                <td><code>BER → ARN</code> (Berlim → Estocolmo)</td>
+                <td>✈️ Direto (Norwegian / Eurowings)</td>
+                <td>1h35</td>
+                <td class="num">R$ 1.224 – R$ 1.392<br><span class="eur">(€ 197 – € 224)</span></td>
+                <td><span class="badge b-done">C1 e C2</span></td>
               </tr>
               <tr>
-                <td><code>BER → KEF</code> / <code>KEF → BER</code> (Islândia)</td>
-                <td>✈️ 1 parada OSL (Norwegian / LOT)</td>
-                <td>~10h15 (checar diretos)</td>
-                <td class="num">R$ 2.445 ida · R$ 2.365 volta<br><span class="eur">(€ 393 ida · € 380 volta)</span></td>
-                <td><span class="badge b-aurora">Opção A · Islândia</span></td>
-              </tr>
-              <tr>
-                <td><code>KEF → LIS</code> (volta Islândia p/ Hub Azul)</td>
-                <td>✈️ Direto (Icelandair/TAP) / 1p (Swiss)</td>
-                <td>4h20 direto</td>
-                <td class="num">R$ 4.377 – R$ 5.558<br><span class="eur">(€ 704 – € 894)</span></td>
-                <td><span class="badge b-aurora">Opção A · Hub Azul</span></td>
-              </tr>
-              <tr>
-                <td><code>BER → TOS</code> / <code>TOS → BER</code> (Tromsø)</td>
-                <td>✈️ 1 parada OSL (Norwegian) / CPH (SAS)</td>
-                <td>4h45 ida / 5h50 volta</td>
-                <td class="num">R$ 2.456 ida · R$ 2.317 volta<br><span class="eur">(€ 395 ida · € 373 volta)</span></td>
-                <td><span class="badge b-aurora">Opção B · Tromsø</span></td>
-              </tr>
-              <tr>
-                <td><code>TOS → LIS</code> (volta Tromsø p/ Hub Azul)</td>
-                <td>✈️ 1 parada OSL (SAS+TAP / Norwegian)</td>
-                <td>16h45</td>
-                <td class="num">R$ 5.177 – R$ 5.262<br><span class="eur">(€ 832 – € 846)</span></td>
-                <td><span class="badge b-aurora">Opção B · Hub Azul</span></td>
-              </tr>
-              <tr>
-                <td><code>BER → ARN</code> · <code>KRN → ARN</code> · <code>ARN → LIS</code></td>
-                <td>✈️ Direto (Norwegian / SAS / TAP)</td>
-                <td>1h35 / 1h35 / 4h35</td>
-                <td class="num">R$ 1.224–1.392 · R$ 1.653–2.119<br><span class="small">ARN→LIS: R$ 2.757–2.814 (€ 443–452)</span></td>
-                <td><span class="badge b-info">Opção C · Abisko</span></td>
-              </tr>
-              <tr>
-                <td><code>Estocolmo → Abisko</code> (Trem Noturno SJ)</td>
+                <td><code>Estocolmo → Abisko</code> (Trem Noturno)</td>
                 <td>🚂 <strong>SJ</strong> · 1ª classe c/ banheiro privativo</td>
                 <td>~17h (noturno)</td>
                 <td class="num">R$ 2.000 – R$ 2.800<br><span class="eur">(€ 320 – € 450 · economiza 1 diária)</span></td>
-                <td><span class="badge b-info">Opção C · Abre mai–jun/27</span></td>
+                <td><span class="badge b-info">Abre mai–jun/2027</span></td>
               </tr>
               <tr>
                 <td><code>Abisko ↔ Narvik</code> (Trem <em>Ofotbanen</em>)</td>
-                <td>🚂 <strong>SJ</strong> · Trem panorâmico p/ fiordes</td>
+                <td>🚂 <strong>SJ</strong> · Ferrovia panorâmica nos fiordes</td>
                 <td>~1h40 cada trecho</td>
-                <td class="num">R$ 225 – R$ 350<br><span class="eur">(€ 36 – € 56 · I/V p/ 2 adultos!)</span></td>
-                <td><span class="badge b-info">Opção C · Abre jun/27</span></td>
+                <td class="num">R$ 225 – R$ 350 <span class="eur">(€ 36–56 I/V)</span><br><span class="small">Só ida na C2: ~R$ 140–200</span></td>
+                <td><span class="badge b-info">Abre jun/2027</span></td>
               </tr>
               <tr>
-                <td><code>Berlim → Praga → Viena → Budapeste</code></td>
-                <td>🚂 <strong>DB / ČD / ÖBB</strong> · 3 trens diretos</td>
-                <td>4h15 + 4h + 2h40</td>
-                <td class="num" style="color:var(--success);">R$ 560 – R$ 1.060<br><span class="eur">(€ 90 – € 170 · todos os 3 trechos!)</span></td>
-                <td><span class="badge b-euro">Opção D · Abre mar–abr/27</span></td>
+                <td><code>KRN → ARN</code> (Kiruna → Estocolmo)</td>
+                <td>✈️ Direto (Norwegian / SAS)</td>
+                <td>1h35</td>
+                <td class="num">R$ 1.653 – R$ 2.119<br><span class="eur">(€ 266 – € 341)</span></td>
+                <td><span class="badge b-done">Variação C1</span></td>
               </tr>
-              <tr class="highlight">
-                <td><code>BUD → LIS</code> · ou <code>BUD → BER</code> (Budapeste)</td>
-                <td>✈️ Direto (Ryanair / Wizz)</td>
-                <td>3h55 (LIS) / 1h30 (BER)</td>
-                <td class="num">R$ 2.060 – R$ 2.128 <span class="eur">(€ 331–342 p/ LIS)</span><br><span class="small">BUD→BER: R$ 1.120–1.409 (€ 180–227)</span></td>
-                <td><span class="badge b-done">Opção D · Mais barato que BER→LIS!</span></td>
+              <tr class="highlight-blue">
+                <td><strong><code>EVE → OSL → ARN</code> (Narvik → Estocolmo)</strong> ✨ <em>Novo!</em></td>
+                <td>✈️ 1 parada OSL (<strong>SAS</strong>)</td>
+                <td>4h00</td>
+                <td class="num">R$ 1.988<br><span class="eur">(€ 320 · c/ 2 malas!)</span></td>
+                <td><span class="badge b-info">Variação C2 (sem voltar a Kiruna!)</span></td>
+              </tr>
+              <tr>
+                <td><code>Copenhague → Estocolmo</code> (Trem X2000)</td>
+                <td>🚂 <strong>SJ X2000</strong> · pela Ponte de Øresund</td>
+                <td>5h15</td>
+                <td class="num">~R$ 600 – R$ 1.000<br><span class="eur">(€ 96 – € 160)</span></td>
+                <td><span class="badge b-nordic">Variação C3</span></td>
+              </tr>
+              <tr>
+                <td><code>ARN → LIS</code> (volta Estocolmo p/ Hub Azul)</td>
+                <td>✈️ Direto (TAP)</td>
+                <td>4h35</td>
+                <td class="num">R$ 2.757 – R$ 2.814<br><span class="eur">(€ 443 – € 452)</span></td>
+                <td>Se usar Hub Azul <code>CNF↔LIS</code></td>
+              </tr>
+              <tr>
+                <td><code>LIS → BER</code> (só ida) · ou <code>LIS ↔ BER</code> (I/V)</td>
+                <td>✈️ Direto (Ryanair / TAP)</td>
+                <td>3h25 – 3h45</td>
+                <td class="num">R$ 2.471–2.699 <span class="eur">(só ida)</span><br><span class="small">I/V: R$ 5.086–5.232 (€ 818–841)</span></td>
+                <td>Se usar Hub Azul <code>CNF↔LIS</code></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- HOSPEDAGEM -->
+      <!-- HOSPEDAGEM BERLIM + DESTINOS DA OPÇÃO C -->
       <div class="card">
-        <h2>🏨 Hospedagem no Booking.com — Berlim (Valor Exato Pré-reservado)</h2>
-        <p class="small" style="margin-top:-6px; margin-bottom:12px;">23/09 a 27/09/2027 (4 noites · 2 adultos · 1 quarto · banheiro privativo obrigatório · cancelamento grátis). Cotação Booking de 08/12/2026.</p>
+        <h2>🏨 Hospedagem no Booking.com — Berlim (Mantido!) &amp; Destinos da Opção C</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:12px;">
+          <strong>Decisão Berlim:</strong> pré-reserva mantida — só trocar se surgir proposta irrecusável (equivalente a pé da largada pelo mesmo preço ou muito mais barato).
+        </p>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Hotel (Berlim)</th>
+                <th>Hotel (Berlim · 23–27/09/2027)</th>
                 <th>Bairro &amp; Acesso Largada</th>
                 <th>Nota (Loc.)</th>
                 <th>Cancelamento</th>
@@ -1823,7 +1707,7 @@
                   <span class="small">Duplo Comfort · Banheiro privativo</span><br>
                   <span class="small" style="color:var(--success); font-weight:700;">Diárias R$ 5.303,40 (€ 844,20) + Taxas R$ 398,00 (€ 63,32)</span>
                 </td>
-                <td>Mitte · U5 direto p/ largada (~15 min) · Metrô a 350 m</td>
+                <td>Mitte · U5 direto p/ largada (~15 min) · Metrô 350 m</td>
                 <td class="num">8,2 (9,3)</td>
                 <td>Grátis até <strong>09/09/2027</strong><br><span class="small">Pague depois</span></td>
                 <td class="num">
@@ -1831,17 +1715,17 @@
                   <span class="small" style="color:var(--success);">Tarifa atual: R$ 6.058 (€ 974)</span>
                 </td>
                 <td>
-                  <span class="badge b-done">Pré-reservado</span><br>
-                  <span class="badge b-done" style="margin-top:4px;">Economia R$ 357!</span>
+                  <span class="badge b-done">Mantido!</span><br>
+                  <span class="badge b-done" style="margin-top:4px;">Economia R$ 357</span>
                 </td>
               </tr>
               <tr>
-                <td><strong>ABION Villa Suites</strong><br><span class="small">Executivo 45 m² · Banheiro privativo</span></td>
+                <td><strong>ABION Villa Suites</strong> *(referência upgrade)*<br><span class="small">Executivo 45 m² · Banheiro privativo</span></td>
                 <td>Mitte/Tiergarten · U-Bahn 350 m · Tiergarten 1,9 km</td>
                 <td class="num">9,0 (9,5)</td>
                 <td>Grátis até 20/09/2027<br><span class="small">Pré-pago reembolsável</span></td>
                 <td class="num">~R$ 6.649<br><span class="eur">(€ 1.069)</span></td>
-                <td><span class="badge b-info">Upgrade (+R$ 948 / +€ 161)</span></td>
+                <td><span class="badge b-wait">+R$ 948 (+€ 161)</span></td>
               </tr>
               <tr>
                 <td><strong>Leonardo Hotel Berlin</strong><br><span class="small">Duplo Comfort 18 m² · Privativo</span></td>
@@ -1851,36 +1735,34 @@
                 <td class="num">~R$ 6.419<br><span class="eur">(€ 1.032)</span></td>
                 <td><span class="badge b-wait">Comparativo</span></td>
               </tr>
-              <tr>
-                <td><strong>Motel One Berlin-Ku'Damm</strong><br><span class="small">Duplo Standard 16 m² · Privativo</span></td>
-                <td>Charlottenburg / Zoo · S-Bahn 200 m</td>
-                <td class="num">8,4 (9,2)</td>
-                <td>Grátis até 09/09/2027</td>
-                <td class="num">~R$ 7.613<br><span class="eur">(€ 1.224)</span></td>
-                <td><span class="badge b-wait">Comparativo</span></td>
-              </tr>
-              <tr>
-                <td><strong>Premier Inn Berlin City Centre</strong><br><span class="small">Duplo Standard · Privativo</span></td>
-                <td>Tiergarten · U-Bahn 500 m · Tiergarten 800 m</td>
-                <td class="num">8,3 (8,8)</td>
-                <td>Grátis até 16/09/2027</td>
-                <td class="num">~R$ 8.503<br><span class="eur">(€ 1.367)</span></td>
-                <td><span class="badge b-wait">Comparativo</span></td>
-              </tr>
             </tbody>
           </table>
         </div>
 
-        <div style="margin-top:16px; padding:14px 16px; border:1px dashed #cbd5e1; border-radius:11px; background:#f8fafc;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <strong style="font-size:0.93rem;">🏨 Hospedagem na 2ª Metade (5 a 7 noites · Booking c/ banheiro privativo)</strong>
-            <span class="badge b-wait">Estimativa preliminar · menos prioritária nesta fase</span>
+        <h3 style="margin-top:20px; margin-bottom:6px;">📍 Bairros &amp; Hotéis da Opção C (Booking · Banheiro Privativo Obrigatório)</h3>
+        <div class="dest-hotel-grid">
+          <div class="dest-hotel-card">
+            <h4>🇸🇪 Estocolmo (2 noites) <span class="badge b-wait">R$ 1.900–2.600</span></h4>
+            <p class="small" style="margin:0 0 6px;">Ref. (€ 305 – € 420) · ~28–29/09</p>
+            <div><strong>Melhores bairros:</strong> <strong>Norrmalm / entorno da <em>Stockholm Centralstation</em></strong> (perfeito p/ deixar malas no locker e embarcar no trem SJ às ~18h!) ou <strong>Gamla Stan / Östermalm</strong> (a 1–2 paradas de metrô).</div>
           </div>
-          <div class="grid-4">
-            <div><strong>🇮🇸 Opção A (Islândia · 6–7n):</strong><br><span class="brl">R$ 7.500 – R$ 10.500</span> <span class="eur">(€ 1.205–1.690)</span></div>
-            <div><strong>🇳🇴 Opção B (Tromsø/Fiordes · 6–7n):</strong><br><span class="brl">R$ 7.200 – R$ 9.800</span> <span class="eur">(€ 1.160–1.575)</span></div>
-            <div><strong>🇸🇪 Opção C (Estocolmo/Abisko · 5–6n):</strong><br><span class="brl">R$ 6.000 – R$ 8.200</span> <span class="eur">(€ 965–1.320)</span></div>
-            <div><strong>🇪🇺 Opção D (Praga/Viena/Budapeste · 6–7n):</strong><br><span class="brl" style="color:var(--success);">R$ 4.500 – R$ 6.500</span> <span class="eur">(€ 725–1.045)</span></div>
+
+          <div class="dest-hotel-card alert">
+            <h4>⚠️ Abisko (3–4 noites) <span class="badge b-now">PRIORIDADE #1!</span></h4>
+            <p class="small" style="margin:0 0 6px; color:var(--danger); font-weight:700;">Est. 4n: R$ 4.100–5.600 (€ 660–900) · Pouquíssimos c/ banheiro privativo!</p>
+            <div><strong>Checar imediatamente pós-voos:</strong> <strong>Abisko Mountain Lodge</strong> (quartos privativos + ótimo restaurante), <strong>STF Abisko Turiststation</strong> (<em>APENAS Hotel Room privativo — descartar cabanas/hostel!</em>), <strong>Abisko Guesthouse</strong> (suíte privativa) ou <strong>Hotel Fjället em Björkliden</strong> (7 km / 1 parada de trem).</div>
+          </div>
+
+          <div class="dest-hotel-card">
+            <h4>🇳🇴 Narvik (1–2n · C2) <span class="badge b-wait">R$ 950–1.350/n</span></h4>
+            <p class="small" style="margin:0 0 6px;">Ref. (€ 155 – € 215/noite)</p>
+            <div><strong>Melhor região:</strong> Centro de Narvik, caminhável até a <em>Narvik stasjon</em> e o teleférico <em>Narvikfjellet</em> (ex.: <strong>Scandic Narvik</strong> / <strong>Quality Hotel Grand Royal</strong> — ótima oferta c/ banheiro privativo).</div>
+          </div>
+
+          <div class="dest-hotel-card">
+            <h4>🇩🇰 Copenhague (2n · C3) <span class="badge b-wait">R$ 2.000–2.800</span></h4>
+            <p class="small" style="margin:0 0 6px;">Ref. (€ 320 – € 450)</p>
+            <div><strong>Melhor região:</strong> <strong>Vesterbro / Indre By</strong>, colado na estação <em>København H</em> para pegar o trem rápido X2000 até Estocolmo.</div>
           </div>
         </div>
       </div>
@@ -1890,16 +1772,59 @@
     <!-- ==================== ABA 5: CUSTOS ESTIMADOS ==================== -->
     <section id="tab-custos" class="tab-panel stack">
 
-      <div class="callout info">
+      <div class="callout success">
         <div>
-          <p class="callout-title">💡 Transparência Total nos Números (2 adultos · ~14 dias · 1 EUR ≈ R$ 6,22 em 09/12/2026)</p>
-          <p><strong>Hotel Berlim (R$ 5.701,40)</strong> é valor <strong>exato pré-reservado</strong>. <strong>Voos Brasil↔Berlim e intra-europeus</strong> são <strong>cotações reais de 08–09/12/2026</strong>. Demais itens (incluindo hospedagem da 2ª metade) são estimativas para balizar a decisão entre as 4 finalistas (A, B, C e D).</p>
+          <p class="callout-title">💡 Impacto da Nova Meta de Passagens (&lt; R$ 12.000): Economia de ~R$ 6.000+ no Total!</p>
+          <p>
+            Hoje as passagens Brasil ↔ Berlim custam <strong>R$ 17.750–18.400</strong> (cotação 09/12/2026). Como vocês decidiram aguardar tarifas abaixo de <strong>R$ 12.000</strong> com ampla flexibilidade (&gt; ±2 dias), a tabela abaixo compara os <strong>dois cenários lado a lado</strong> (Passagens Atuais vs. Atingindo a Meta!). Câmbio ref.: <strong>1 EUR ≈ R$ 6,22</strong>.
+          </p>
         </div>
       </div>
 
-      <!-- RESUMO COMPARATIVO DAS 2 ESTRATÉGIAS DE ENTRADA -->
+      <!-- COMPARATIVO C1 / C2 / C3: ATUAL vs META DE VOOS -->
       <div class="card">
-        <h2>✈️ Base de Passagens Aéreas: Chegar por Lisboa (Azul) vs. Direto até Berlim (TAP)</h2>
+        <h2>🧭 Comparativo Financeiro — C1 vs. C2 vs. C3 (Atual vs. Meta de Voos &lt; R$ 12k)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variação da Opção C (2 adultos)</th>
+                <th>Acréscimo Transporte Norte</th>
+                <th>Hotel Norte (Preliminar)</th>
+                <th>Total c/ Passagens Atuais (~R$ 18k)</th>
+                <th>🎯 Total Atingindo Meta Voos (&lt; R$ 12k)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><strong>C1 — Clássica Equilibrada (14d)</strong><br><span class="badge b-done" style="margin-top:3px;">Recomendada</span></td>
+                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 49.000 – R$ 60.100<br><span class="eur">(€ 7.880 – € 9.665)</span></td>
+                <td class="num" style="color:var(--success); font-size:0.96rem;">R$ 43.000 – R$ 53.700<br><span class="eur">(€ 6.915 – € 8.635)</span></td>
+              </tr>
+              <tr>
+                <td><strong>C2 — Sem Zigue-Zague c/ Narvik (15d)</strong><br><span class="badge b-info" style="margin-top:3px;">+1 noite no fiorde</span></td>
+                <td class="num">+R$ 5.950 – R$ 8.000<br><span class="eur">(€ 955 – € 1.285)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 6.500 – R$ 8.800<br><span class="eur">(€ 1.045 – € 1.415)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 50.300 – R$ 61.700<br><span class="eur">(€ 8.085 – € 9.920)</span></td>
+                <td class="num" style="color:var(--success); font-size:0.96rem;">R$ 44.300 – R$ 55.300<br><span class="eur">(€ 7.120 – € 8.890)</span></td>
+              </tr>
+              <tr>
+                <td><strong>C3 — Estendida c/ Copenhague (16–17d)</strong><br><span class="badge b-nordic" style="margin-top:3px;">+2n Copenhague</span></td>
+                <td class="num">+R$ 6.600 – R$ 9.000<br><span class="eur">(€ 1.060 – € 1.445)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 8.000 – R$ 11.000<br><span class="eur">(€ 1.285 – € 1.770)</span></td>
+                <td class="num" style="color:var(--muted);">R$ 53.500 – R$ 66.500<br><span class="eur">(€ 8.600 – € 10.690)</span></td>
+                <td class="num" style="color:var(--success); font-size:0.96rem;">R$ 47.500 – R$ 60.100<br><span class="eur">(€ 7.635 – € 9.665)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BASE DE PASSAGENS (SEPARAÇÃO EUROPA vs BERLIM) -->
+      <div class="card">
+        <h2>✈️ Referência de Passagens: Chegar por Lisboa (Azul) vs. Direto até Berlim (TAP)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1920,63 +1845,23 @@
                 <td class="num">+R$ 5.086 – R$ 5.232 <span class="eur">(€ 818 – € 841)</span><br><span class="small">Ryanair/TAP direto c/ 2 malas</span></td>
                 <td class="num" style="color:var(--success);">R$ 0 <span class="eur">(já incluso)</span></td>
               </tr>
-              <tr class="highlight">
-                <td><strong>TOTAL Chegada e Saída de BERLIM (base sem 2ª metade)</strong></td>
+              <tr>
+                <td><strong>TOTAL ATUAL Chegada e Saída de BERLIM</strong></td>
                 <td class="num">R$ 17.750 – R$ 17.896 <span class="eur">(€ 2.854 – € 2.877)</span></td>
                 <td class="num">R$ 17.800 – R$ 18.400 <span class="eur">(€ 2.862 – € 2.958)</span></td>
               </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- COMPARATIVO DE CUSTO TOTAL DAS 4 OPÇÕES FINALISTAS -->
-      <div class="card">
-        <h2>🧭 Comparativo Financeiro das 4 Finalistas (Casal · 2 adultos)</h2>
-        <p class="small" style="margin-top:-6px; margin-bottom:12px;">Soma a base atual de chegada/saída de Berlim (R$ 17.750–18.400, podendo cair ~R$ 4k+ se bater a meta &lt; R$ 14k) + hotel Berlim pré-reservado (R$ 5.701,40) + acréscimo de transporte e hospedagem da 2ª metade + alimentação, passeios/termais/tours e inscrições/seguro (~R$ 12k–15k na Europa Central; ~R$ 14k–22k na Escandinávia/Islândia).</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Opção de Roteiro</th>
-                <th>Acréscimo Passagens / Trens / Carro<br><span class="small">(Foco principal da decisão)</span></th>
-                <th>Est. Hospedagem 2ª Metade<br><span class="small">(Preliminar · secundária)</span></th>
-                <th>Total Viagem Completo (Casal)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>🇮🇸 Opção A — Islândia (Aurora + Lagoas Termais + Carro)</strong></td>
-                <td class="num">+R$ 7.500 – R$ 9.900<br><span class="eur">(€ 1.205 – € 1.590)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 7.500 – R$ 10.500<br><span class="eur">(€ 1.205 – € 1.690)</span></td>
-                <td class="num">R$ 53.600 – R$ 66.500<br><span class="eur">(€ 8.620 – € 10.690)</span></td>
-              </tr>
-              <tr>
-                <td><strong>🇳🇴 Opção B — Tromsø + Fiordes Senja/Lofoten (Aurora)</strong></td>
-                <td class="num">+R$ 7.150 – R$ 8.600<br><span class="eur">(€ 1.150 – € 1.385)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 7.200 – R$ 9.800<br><span class="eur">(€ 1.160 – € 1.575)</span></td>
-                <td class="num">R$ 52.500 – R$ 63.500<br><span class="eur">(€ 8.440 – € 10.210)</span></td>
-              </tr>
-              <tr class="highlight-blue">
-                <td><strong>🇸🇪🇳🇴 Opção C — Estocolmo + Abisko + Trem Narvik (Aurora + Trem)</strong><br><span class="badge b-info" style="margin-top:3px;">Mais econômica com Aurora</span></td>
-                <td class="num">+R$ 5.700 – R$ 7.800<br><span class="eur">(€ 915 – € 1.255)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 6.000 – R$ 8.200<br><span class="eur">(€ 965 – € 1.320)</span></td>
-                <td class="num">R$ 49.000 – R$ 60.100<br><span class="eur">(€ 7.880 – € 9.665)</span></td>
-              </tr>
               <tr class="highlight">
-                <td><strong>🇨🇿🇦🇹🇭🇺 Opção D — Praga + Viena + Budapeste de Trem (Sem Aurora)</strong><br><span class="badge b-done" style="margin-top:3px;">Economia de ~R$ 8k–13k</span></td>
-                <td class="num" style="color:var(--success);">+R$ 500 – R$ 2.500<br><span class="eur">(€ 80 – € 400)</span></td>
-                <td class="num" style="color:var(--muted);">R$ 4.500 – R$ 6.500<br><span class="eur">(€ 725 – € 1.045)</span></td>
-                <td class="num" style="color:var(--success);">R$ 40.500 – R$ 50.500<br><span class="eur">(€ 6.510 – € 8.120)</span></td>
+                <td><strong>🎯 META DE COMPRA DO CASAL (Monitor 4x/sem)</strong></td>
+                <td colspan="2" class="num" style="color:var(--success);">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929)</span> · <span class="small" style="color:var(--text);">Flexibilidade ampla (&gt; ±2 dias) · Economia alvo de ~R$ 6.000+ vs. hoje!</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TABELA CONSOLIDADA POR CATEGORIA -->
+      <!-- TABELA CONSOLIDADA POR CATEGORIA (BASE OPÇÃO C1) -->
       <div class="card">
-        <h2>💰 Orçamento Consolidado por Categoria (Casal · 2 adultos)</h2>
+        <h2>💰 Orçamento Consolidado por Categoria — Base Opção C1 (Casal · 2 adultos)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1992,51 +1877,51 @@
               <tr>
                 <td><strong>Voos Brasil ↔ Europa + chegada/saída Berlim (2x)</strong></td>
                 <td><span class="badge b-info">Cotação 09/12</span></td>
-                <td class="num">R$ 17.750 – R$ 18.400</td>
-                <td class="eur">(€ 2.854 – € 2.958)</td>
-                <td>Azul <code>CNF↔LIS</code> (R$ 12.664) + <code>LIS↔BER</code> (R$ 5.086–5.232) OU TAP <code>CNF↔BER</code> (R$ 17,8k–18,4k). Meta: &lt; R$ 14k!</td>
+                <td class="num">R$ 17.750 – R$ 18.400<br><span class="small" style="color:var(--success); font-weight:700;">Meta: &lt; R$ 12.000!</span></td>
+                <td class="eur">(€ 2.854 – € 2.958)<br><span class="small">(&lt; € 1.929 na meta)</span></td>
+                <td>Aguardando queda (monitor 4x/sem · flexibilidade ampla &gt; ±2 dias em <code>BER/LIS/MAD/ARN</code>)</td>
               </tr>
               <tr>
-                <td><strong>Acréscimo Passagens / Trens / Carro (2ª metade, 2x)</strong></td>
+                <td><strong>Acréscimo Passagens / Trens no Norte (Opção C)</strong></td>
                 <td><span class="badge b-info">Cotação + Est.</span></td>
-                <td class="num">R$ 500 – R$ 9.900</td>
-                <td class="eur">(€ 80 – € 1.590)</td>
-                <td>A: +R$ 7,5k–9,9k · B: +R$ 7,15k–8,6k · C: +R$ 5,7k–7,8k · D: +R$ 0,5k–2,5k</td>
+                <td class="num">R$ 5.700 – R$ 9.000</td>
+                <td class="eur">(€ 915 – € 1.445)</td>
+                <td>C1: R$ 5,7k–7,8k · C2: R$ 5,95k–8,0k · C3: R$ 6,6k–9,0k (<code>BER→ARN</code> + SJ + <em>Ofotbanen</em> + <code>KRN/EVE→ARN</code>)</td>
               </tr>
               <tr class="highlight">
                 <td><strong>Hospedagem Berlim (23–27/09, 4 noites)</strong></td>
-                <td><span class="badge b-done">Pré-reservado</span></td>
+                <td><span class="badge b-done">Pré-reservado · Mantido</span></td>
                 <td class="num">R$ 5.701,40</td>
                 <td class="eur">(€ 907,52)</td>
-                <td><strong>Leonardo Smart Alexanderplatz</strong> — R$ 5.303,40 (€ 844,20) + R$ 398,00 (€ 63,32) taxas. Economia de R$ 357!</td>
+                <td><strong>Leonardo Smart Alexanderplatz</strong> — R$ 5.303,40 (€ 844,20) + R$ 398,00 (€ 63,32) taxas. Economia R$ 357!</td>
               </tr>
               <tr>
-                <td><strong>Hospedagem 2ª metade (5–7 noites)</strong></td>
+                <td><strong>Hospedagem Norte / Aurora (5–8 noites)</strong></td>
                 <td><span class="badge b-wait">Est. Preliminar</span></td>
-                <td class="num">R$ 4.500 – R$ 10.500</td>
-                <td class="eur">(€ 725 – € 1.690)</td>
-                <td>Booking banheiro privativo (A: R$ 7,5k–10,5k · B: R$ 7,2k–9,8k · C: R$ 6k–8,2k · D: R$ 4,5k–6,5k)</td>
+                <td class="num">R$ 6.000 – R$ 11.000</td>
+                <td class="eur">(€ 965 – € 1.770)</td>
+                <td>C1: R$ 6k–8,2k · C2: R$ 6,5k–8,8k · C3: R$ 8k–11k (Estocolmo + Abisko privativo + Narvik/Copenhague)</td>
               </tr>
               <tr>
-                <td><strong>Transporte Local Berlim (Metrô / Transfers)</strong></td>
+                <td><strong>Transporte Local (Metrô Berlim + Estocolmo / Arlanda Express)</strong></td>
                 <td><span class="badge b-warn">Estimado</span></td>
-                <td class="num">R$ 500 – R$ 800</td>
-                <td class="eur">(€ 80 – € 130)</td>
-                <td>Metrô/S-Bahn em Berlim (carro da Islândia/Noruega já contado no acréscimo acima)</td>
+                <td class="num">R$ 900 – R$ 1.300</td>
+                <td class="eur">(€ 145 – € 210)</td>
+                <td>100% metrô e trem (zero carro alugado!)</td>
               </tr>
               <tr>
-                <td><strong>Alimentação (14 dias, casal)</strong></td>
+                <td><strong>Alimentação (14–16 dias, casal)</strong></td>
                 <td><span class="badge b-warn">Estimado</span></td>
-                <td class="num">R$ 6.500 – R$ 12.500</td>
-                <td class="eur">(€ 1.045 – € 2.010)</td>
-                <td>Mais em conta na Opção D (Europa Central); mais alta na Islândia/Noruega</td>
+                <td class="num">R$ 7.500 – R$ 10.600</td>
+                <td class="eur">(€ 1.205 – € 1.705)</td>
+                <td>Média ~R$ 530–700/dia casal</td>
               </tr>
               <tr>
-                <td><strong>Passeios, Lagoas Termais, Tours Aurora &amp; Museus</strong></td>
+                <td><strong>Passeios, Aurora Sky Station, Narvikfjellet &amp; Museus</strong></td>
                 <td><span class="badge b-warn">Estimado</span></td>
-                <td class="num">R$ 2.200 – R$ 5.500</td>
-                <td class="eur">(€ 355 – € 885)</td>
-                <td>Lagoas termais (Islândia/Budapeste), Sky Station, tours aurora, teleféricos e museus</td>
+                <td class="num">R$ 2.800 – R$ 5.000</td>
+                <td class="eur">(€ 450 – € 805)</td>
+                <td>Museu Vasa, Aurora Sky Station, tour fotográfico Abisko, teleférico Narvik</td>
               </tr>
               <tr>
                 <td><strong>Inscrições Maratona (2x) + Seguro Esportivo + eSIM</strong></td>
@@ -2046,11 +1931,11 @@
                 <td>Seguro viagem obrigatório com cobertura esportiva (maratona)</td>
               </tr>
               <tr class="total-row">
-                <td>TOTAL GERAL ESTIMADO (Casal)</td>
-                <td><span class="badge b-done">R$ 5.701,40 pré-res.</span></td>
-                <td class="num">R$ 40.500 – R$ 66.500</td>
-                <td class="num">(€ 6.510 – € 10.690)</td>
-                <td><span class="small">~R$ 20,2k – R$ 33,2k/pessoa · varia entre Europa Central vs. Ártico · cai ~R$ 4k+ se voos baterem meta</span></td>
+                <td>TOTAL GERAL ESTIMADO (Base C1, Casal)</td>
+                <td><span class="badge b-done">R$ 5.701,40 mantido</span></td>
+                <td class="num">R$ 43.000 – R$ 53.700 <span style="font-weight:500; font-size:0.8em;">(na meta!)</span><br><span class="small">Atual: R$ 49.000 – R$ 60.100</span></td>
+                <td class="num">(€ 6.915 – € 8.635)<br><span class="small">(€ 7.880 – € 9.665)</span></td>
+                <td><span class="small">~R$ 21,5k – R$ 26,8k por pessoa atingindo a meta de voos (&lt; R$ 12k)!</span></td>
               </tr>
             </tbody>
           </table>
@@ -2076,7 +1961,7 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Option A / B / C / D switcher
+    // Variation C1 / C2 / C3 switcher
     document.querySelectorAll('.opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const opt = btn.dataset.opt;
@@ -2095,14 +1980,15 @@
       updateBadge(state);
     }
     function updateBadge(state) {
-      const total = document.querySelectorAll('.decision-card').length;
-      const chosen = Object.values(state).filter(v => v && v.choice).length;
-      const remaining = Math.max(0, total - chosen);
+      const cards = Array.from(document.querySelectorAll('.decision-card'));
+      const validIds = new Set(cards.map(c => c.dataset.decision));
+      const chosen = Object.entries(state).filter(([k, v]) => validIds.has(k) && v && v.choice).length;
+      const remaining = Math.max(0, cards.length - chosen);
       const badge = document.getElementById('pending-badge');
       badge.textContent = remaining;
-      badge.style.background = remaining === 0 ? 'var(--success-soft)' : 'var(--danger-soft)';
-      badge.style.color = remaining === 0 ? 'var(--success)' : 'var(--danger)';
-      badge.style.borderColor = remaining === 0 ? 'var(--success-border)' : 'var(--danger-border)';
+      badge.style.background = remaining === 0 ? 'var(--success-soft)' : 'var(--warn-soft)';
+      badge.style.color = remaining === 0 ? 'var(--success)' : 'var(--warn)';
+      badge.style.borderColor = remaining === 0 ? 'var(--success-border)' : 'var(--warn-border)';
     }
 
     const initialState = loadState();
@@ -2146,12 +2032,11 @@
     function copyDecisions() {
       const st = loadState();
       const labels = {
-        'destino-aurora': '1. Roteiro da 2ª Metade (A / B / C / D)',
-        'estrategia-voo': '2. Estratégia de Passagens Aéreas',
-        'ferias-datas': '3. Flexibilidade de Datas/Férias',
-        'hotel-berlim': '4. Hotel em Berlim'
+        'variacao-opcao-c': '1. Variação da Opção C (C1 / C2 / C3)',
+        'noites-berlim': '2. Noites em Berlim (4 ou 5 noites)',
+        'hotel-abisko': '3. Estratégia de Hotel em Abisko (banheiro privativo)'
       };
-      const lines = ['Resumo das nossas decisões — Maratona de Berlim 2027 + 2ª Metade:', ''];
+      const lines = ['Resumo dos refinamentos — Maratona de Berlim 2027 + Opção C (Estocolmo/Abisko/Narvik):', ''];
       let hasAny = false;
       Object.entries(labels).forEach(([k, label]) => {
         const item = st[k] || {};
