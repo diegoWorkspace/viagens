@@ -95,6 +95,10 @@
       background: rgba(34, 197, 94, 0.24);
       border-color: rgba(134, 239, 172, 0.5);
     }
+    .pill.pill-warn {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: rgba(253, 230, 138, 0.6);
+    }
     .updated-tag {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -348,9 +352,12 @@
     /* Flight Strategy Side-by-Side Comparison */
     .strategy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-top: 12px;
+    }
+    @media (max-width: 780px) {
+      .strategy-grid { grid-template-columns: 1fr; }
     }
     .strategy-card {
       border: 1.5px solid var(--border);
@@ -360,6 +367,14 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .strategy-card.madri {
+      border-color: var(--warn-border);
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 42%);
+    }
+    .strategy-card.fra {
+      border-color: var(--nordic-border);
+      background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 42%);
     }
     .strategy-card.azul {
       border-color: var(--primary-border);
@@ -843,6 +858,10 @@
       border-color: var(--primary-border);
       background: linear-gradient(180deg, #eff6ff 0%, #ffffff 48%);
     }
+    .kpi.kpi-warn {
+      border-color: var(--warn-border);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 48%);
+    }
     .kpi-label { font-size: 0.77rem; color: var(--light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
     .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 5px 0 3px; color: var(--text); font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
@@ -870,6 +889,87 @@
       z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Madri Deep-Dive Breakdown */
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .variant-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .variant-card.recommended {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 48%);
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.1);
+    }
+    .variant-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .purchase-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .purchase-step {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .purchase-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .purchase-step-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .hidden-costs-box {
+      border: 1.5px solid var(--warn-border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 45%);
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .hidden-costs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .verdict-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .verdict-banner strong { color: var(--primary); }
   </style>
 </head>
 <body>
@@ -880,16 +980,18 @@
       <div class="hero-top">
         <div>
           <h1>🏃‍♂️✨ Maratona de Berlim 2027 + Estocolmo, Abisko &amp; Narvik</h1>
-          <p class="hero-sub">Opção C escolhida pelo casal! Painel atualizado para acompanhar passagens (&lt; R$ 12k) e escolher a variação do roteiro</p>
+          <p class="hero-sub">Opção C escolhida pelo casal! Meta para compra: <strong>&lt; R$ 12.000 no valor final <code>CNF → Berlim</code></strong> (já somando conexões até Berlim): <strong>nenhuma rota atingiu a meta ainda</strong>. Na varredura de <strong>12/12 (11h)</strong> (fontes MCP <strong>100% OK</strong>): detalhamos a 1ª do ranking <strong>Madri (<code>MAD</code>)</strong> — a tarifa-manchete (<strong>R$ 10.791</strong>, 23/09) <strong>não serve p/ a Maratona</strong> (perde Expo!), e a versão viável 100% GRU (<strong>R$ 11.412</strong>, 21/09) fecha em <strong>R$ 15.154–15.257</strong> só voos e <strong>~R$ 16.500 real porta a porta</strong> (c/ hotel Barajas + assentos), próxima do bilhete único <code>FRA</code>+ICE (<strong>R$ 12.536 base</strong>).</p>
         </div>
-        <div class="updated-tag">Atualizado em 10/12/2026 · Câmbio ref.: 1 EUR ≈ R$ 6,22</div>
+        <div class="updated-tag">Atualizado em 12/12/2026 (11h) · Detalhe Madri + Fontes MCP 100% OK · Meta Final CNF→BER &lt; R$ 12k · 1 EUR ≈ R$ 6,22</div>
       </div>
       <div class="hero-meta">
         <span class="pill pill-ok">✅ Destino Definido: Opção C (100% Trem no Ártico)</span>
+        <span class="pill pill-warn">🎯 Meta Final CNF→BER &lt; R$ 12.000 · 0 rotas na meta ainda</span>
+        <span class="pill pill-warn">🇪🇸 Madri viável (100% GRU): R$ 15,2k voos (~R$ 16,5k real · aguardar!)</span>
+        <span class="pill pill-ok">✅ Fontes MCP 100% OK · Monitor 2x/dia (10h/22h) + Home Assistant</span>
         <span class="pill">🛫 Origem: CNF (Confins)</span>
         <span class="pill">🏁 Prova: 26/09/2027 (Dom · Casal corre!)</span>
         <span class="pill">📅 Janela ampla: ~19–23/09 a ~05–10/10/2027</span>
-        <span class="pill">🎯 Fase 2: Passagens &lt; R$ 12k</span>
       </div>
     </div>
   </header>
@@ -898,7 +1000,7 @@
   <nav class="tabs-bar" aria-label="Seções do planejamento">
     <div class="tabs">
       <button class="tab-btn active" data-tab="status">📍 Onde Estamos</button>
-      <button class="tab-btn" data-tab="decisoes">🧭 Decisões Pendentes <span class="tab-count" id="pending-badge">3</span></button>
+      <button class="tab-btn" data-tab="decisoes">🧭 Decisões Pendentes <span class="tab-count" id="pending-badge">4</span></button>
       <button class="tab-btn" data-tab="roteiros">🗺️ Roteiro &amp; Variações (C1 / C2 / C3)</button>
       <button class="tab-btn" data-tab="logistica">✈️ Voos, Trens &amp; Hotéis</button>
       <button class="tab-btn" data-tab="custos">💰 Custos Estimados</button>
@@ -910,17 +1012,17 @@
     <!-- ==================== ABA 1: ONDE ESTAMOS ==================== -->
     <section id="tab-status" class="tab-panel active stack">
 
-      <div class="callout info">
+      <div class="callout">
         <div>
-          <p class="callout-title">🎯 Fase 2 em Andamento: Aguardando Queda das Passagens (&lt; R$ 12.000) + Escolha C1 / C2 / C3</p>
+          <p class="callout-title">🎯 Varredura 12/12/2026 (11h · Fontes MCP 100% OK): Meta &lt; R$ 12.000 Final <code>CNF → Berlim</code> · Nenhuma Rota na Meta Ainda!</p>
           <p>
-            <strong>Grande avanço!</strong> O destino está fechado (<strong>Opção C: Berlim + Estocolmo + Trem Noturno SJ + Abisko + Trem Panorâmico Narvik</strong>)
-            e o hotel de Berlim foi <strong>mantido</strong> (<strong>R$ 5.701,40</strong> / <em>€ 907,52</em>).
-            Agora o foco é capturar passagens Brasil ↔ Europa <strong>abaixo de R$ 12.000</strong> (R$ 6.000/pessoa c/ mala — <strong>meta validada como realista em set–out</strong>, especialmente jan–mai/2027, nos grandes hubs ou via Azul!).
-            O monitoramento automático já roda <strong>2x/dia (10h e 22h)</strong> em <strong>9 portas de entrada</strong> (<code>LIS</code>, <code>FRA</code>, <code>DUS</code>, <code>BER</code>, <code>AMS</code>, <code>MAD</code>, <code>ORY/CDG</code>, <code>MUC</code> e <code>ARN</code>) — com destaque para <strong>Frankfurt/Düsseldorf + trem ICE direto do aeroporto (~R$ 500–900 I/V)</strong>!
+            A meta de compra (<strong>&lt; R$ 12.000</strong> p/ 2 adultos c/ 2 malas) vale <strong>exclusivamente para o valor final saindo de Belo Horizonte (<code>CNF</code>) até chegar/sair de Berlim (<code>BER</code>)</strong> — já somando eventual trecho <code>CNF↔GRU</code> e o deslocamento <code>Hub↔BER</code> (trem ICE ou voo europeu).
+            Hoje (12/12 11h), <strong>nenhuma rota atingiu a meta</strong>: na auditoria prática de <strong>Madri (<code>MAD</code>)</strong>, o preço-manchete (<strong>R$ 10.791</strong>, 23/09) <strong>não serve para a Maratona</strong> (perde a Expo!), e na <strong>Variante C viável 100% GRU</strong> (<strong>R$ 11.412</strong>, 21/09) o custo fecha em <strong>R$ 15.154 – R$ 15.257</strong> só voos <em>(€ 2.436–2.453)</em> e <strong>~R$ 16.500 real porta a porta</strong> <em>(€ 2.653 c/ hotel Barajas + assentos · <strong>+R$ 4.500 acima da meta</strong>)</em> — veredito: <strong>aguardar</strong>!
+            <strong>Frankfurt (<code>FRA</code>) + Trem ICE</strong> manteve <strong>R$ 12.536 base</strong> inclusive em <strong>20/09–04/10 (-11,7%)</strong>, fechando em <strong>~R$ 15.836 – R$ 16.636</strong> base I/V BER <em>(~R$ 17.236–18.236 Opção C)</em>; <strong>Lisboa</strong> manteve <strong>Azul em R$ 12.822</strong> c/ malas/assentos (<strong>~R$ 17.908–18.054</strong> final); <strong>Berlim TAP</strong> segue em <strong>R$ 21.079 – R$ 22.279</strong>; e <strong>Amsterdã (<code>AMS</code>)</strong> saltou <strong>+18,5%</strong> para <strong>R$ 21.533</strong>.
+            🔔 O monitoramento automático roda <strong>2x/dia (10h e 22h)</strong> e envia uma <strong>notificação de resumo via Home Assistant</strong> ao final de cada rodada!
           </p>
         </div>
-        <button class="btn" onclick="switchTab('decisoes')">Ver refinamentos para decidir →</button>
+        <button class="btn" onclick="switchTab('logistica')">Ver detalhe Madri &amp; voos →</button>
       </div>
 
       <!-- STEPPER -->
@@ -933,9 +1035,9 @@
             <div class="step-desc"><strong>Opção C escolhida!</strong> Origem CNF, prova 26/09 e Hotel Berlim mantido (R$ 5.701,40).</div>
           </div>
           <div class="step current">
-            <div class="step-num"><span>Fase 2</span><span class="badge b-now">Gargalo Atual</span></div>
-            <div class="step-title">Passagens (&lt; R$ 12k)</div>
-            <div class="step-desc">Monitor <strong>2x/dia (10h e 22h)</strong> em <strong>9 hubs</strong> (<code>LIS/FRA/DUS/BER/AMS/MAD/ORY/MUC/ARN</code>) com flexibilidade &gt; ±2 dias.</div>
+            <div class="step-num"><span>Fase 2</span><span class="badge b-warn">Aguardando Meta</span></div>
+            <div class="step-title">Passagens (&lt; R$ 12k Final)</div>
+            <div class="step-desc"><strong>0 rotas na meta <code>CNF→BER</code> ainda!</strong> Madri viável 100% GRU <strong>R$ 15,2k voos (~R$ 16,5k real)</strong> · FRA+ICE ~R$ 15,8–16,6k · Azul LIS R$ 12.822 (~R$ 17,9k).</div>
           </div>
           <div class="step">
             <div class="step-num"><span>Fase 3</span><span class="badge b-warn">Refinando</span></div>
@@ -957,14 +1059,14 @@
 
       <!-- KPIs RÁPIDOS -->
       <div class="grid-3">
-        <div class="kpi kpi-primary">
-          <div class="kpi-label">🎯 Nova Meta de Passagens (Monitor 2x/dia · 10h e 22h)</div>
-          <div class="kpi-value">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929)</span></div>
+        <div class="kpi kpi-warn">
+          <div class="kpi-label">🎯 Menor Valor Viável CNF → Berlim (Meta: &lt; R$ 12.000)</div>
+          <div class="kpi-value">R$ 15.154 – 15.257 <span class="eur">(€ 2.436–2.453 · ~R$ 16,5k real!)</span></div>
           <div class="kpi-sub">
-            2 adultos c/ malas · Hoje está <strong>R$ 17.750–18.400</strong> até Berlim — atingir a meta economiza <strong>~R$ 6.000+!</strong>
+            <strong>0 rotas na meta ainda!</strong> Madri manchete (R$ 10.791, 23/09) <strong>perde Expo!</strong> Na versão viável 100% GRU (21/09): <strong>R$ 15.257</strong> só voos / <strong>~R$ 16.500</strong> real c/ hotel Barajas + assentos (<strong>+R$ 4.500 da meta</strong>) · <strong>FRA+ICE</strong> ~R$ 15,8–16,6k base · <strong>Azul LIS</strong> R$ 12.822 (~R$ 17,9–18,1k) · <strong>TAP BER</strong> R$ 21,1–22,3k.
           </div>
         </div>
-        <div class="kpi kpi-success">
+        <div class="kpi kpi-primary">
           <div class="kpi-label">🏨 Hotel Berlim Mantido (Valor Exato)</div>
           <div class="kpi-value">R$ 5.701,40 <span class="eur">(€ 907,52)</span></div>
           <div class="kpi-sub">
@@ -975,7 +1077,7 @@
           <div class="kpi-label">💰 Orçamento Estimado Opção C1 (Casal)</div>
           <div class="kpi-value">R$ 43,0k – 53,7k <span class="eur">(€ 6.915–8.635)</span></div>
           <div class="kpi-sub">
-            Atingindo a meta de voos &lt; R$ 12k (<strong>~R$ 21,5k–26,8k/pessoa</strong>) · Com voos atuais: R$ 49,0k–60,1k.
+            Atingindo a meta final <code>CNF→BER</code> &lt; R$ 12k (<strong>~R$ 21,5k–26,8k/pessoa</strong>) · Com Madri viável hoje (~R$ 16,5k real): ~R$ 47,5k–58,2k · Com TAP BER (~R$ 18–19k): R$ 49,0k–60,1k.
           </div>
         </div>
       </div>
@@ -988,15 +1090,15 @@
             <li><span class="icon-dot">🇸🇪</span><div><strong>Destino fechado — Opção C:</strong> Berlim (Maratona) + <strong>Estocolmo</strong> + <strong>Trem Noturno SJ</strong> + <strong>Abisko</strong> (<em>Blue Hole</em>) + <strong>Trem Panorâmico <em>Ofotbanen</em> até Narvik</strong> — maior chance climática de Aurora e melhor custo-benefício!</div></li>
             <li><span class="icon-dot">🏁</span><div><strong>Data-âncora da Maratona:</strong> Domingo, <strong>26/09/2027</strong> (ambos correm!). Retirada de kit preferencial na sexta 24/09.</div></li>
             <li><span class="icon-dot">🏨</span><div><strong>Hotel Berlim MANTIDO:</strong> <em>Leonardo Smart Hotel Berlin Alexanderplatz</em> (23–27/09, 4 noites, banheiro privativo) por <strong>R$ 5.701,40</strong> <em>(€ 907,52 = R$ 5.303,40 diárias + R$ 398,00 taxas)</em>. Só trocar por proposta irrecusável (equivalente a pé da largada pelo mesmo preço ou muito mais barato).</div></li>
-            <li><span class="icon-dot">✈️</span><div><strong>Estratégia de Passagens:</strong> aguardar queda para <strong>&lt; R$ 12.000</strong> (2 adultos c/ malas), com <strong>ampla flexibilidade de datas (&gt; ±2 dias)</strong> e abertura para a porta de entrada mais barata na Europa (preferência por bilhete único protegido).</div></li>
-            <li><span class="icon-dot">🤖</span><div><strong>Monitoramento automático atualizado (2x/dia — 10:00 e 22:00):</strong> alerta <strong>&lt; R$ 12.000</strong> (meta realista em set–out nos grandes hubs/Azul) em <strong>9 portas de entrada</strong> (<code>LIS</code>, <code>FRA</code>, <code>DUS</code>, <code>BER</code>, <code>AMS</code>, <code>MAD</code>, <code>ORY/CDG</code>, <code>MUC</code> e <code>ARN</code>), aproveitando <strong>FRA/DUS + trem ICE (~R$ 500–900 I/V)</strong> como grande trunfo!</div></li>
+            <li><span class="icon-dot">🎯</span><div><strong>Meta de Passagens (&lt; R$ 12.000 no valor final <code>CNF → Berlim</code>):</strong> total ida e volta para 2 adultos com 2 malas saindo de Belo Horizonte (<code>CNF</code>) até chegar/sair de Berlim (<code>BER</code>), já somando eventual trecho <code>CNF↔GRU</code> e <code>Hub↔BER</code> (trem ICE ou voo curto), com ampla flexibilidade (&gt; ±2 dias).</div></li>
+            <li><span class="icon-dot">🔔</span><div><strong>Monitoramento automático (2x/dia — 10h e 22h) + Home Assistant:</strong> varredura multi-fonte em <strong>9 hubs europeus</strong> (<code>BER</code>, <code>FRA</code>, <code>DUS</code>, <code>MUC</code>, <code>AMS</code>, <code>CDG/ORY</code>, <code>LIS</code>, <code>MAD</code> e <code>ARN</code>) + alternativa via <code>GRU</code>, enviando <strong>notificação de resumo via Home Assistant</strong> ao final de cada rodada!</div></li>
           </ul>
         </div>
 
         <div class="card">
           <h2>⏳ Próximos Passos &amp; Pendências (por ordem)</h2>
           <ul class="clean">
-            <li><span class="icon-dot">🔴</span><div><strong>1. Aguardar emissão das passagens (&lt; R$ 12k):</strong> melhor janela histórica costuma ser <strong>jan–mai/2027</strong>; acompanhar alertas do robô e checar oportunidades com pontos Azul.</div></li>
+            <li><span class="icon-dot">🔴</span><div><strong>1. Aguardar queda até &lt; R$ 12.000 no valor final <code>CNF → Berlim</code> (0 rotas na meta hoje · 12/12 11h):</strong> em <strong>Madri (<code>MAD</code>)</strong>, o manchete <strong>R$ 10.791</strong> (23/09) <strong>não serve p/ a Maratona</strong> (perde a Expo!), e a <strong>Variante C viável 100% GRU</strong> (<strong>R$ 11.412</strong>, 21/09) fecha em <strong>R$ 15.154–15.257</strong> só voos e <strong>~R$ 16.500 real porta a porta</strong> (c/ hotel Barajas + assentos) — economia pequena demais p/ 3 bilhetes desprotegidos; <strong>FRA + Trem ICE</strong> manteve <strong>R$ 12.536 base</strong> inclusive em 20/09–04/10 (<strong>~R$ 15,8–16,6k</strong> base I/V BER · maior potencial em bilhete único!); Lisboa manteve <strong>Azul em R$ 12.822</strong> (~R$ 17,9–18,1k final); TAP BER segue em <strong>R$ 21,1–22,3k</strong> e <code>AMS</code> subiu <strong>+18,5%</strong> para R$ 21.533. Acompanhar resumos no <strong>Home Assistant</strong> mirando <strong>jan–mai/2027</strong>!</div></li>
             <li><span class="icon-dot">🟡</span><div><strong>2. Escolher a variação da Opção C (C1, C2 ou C3):</strong> <strong>C1</strong> Clássica 14d (4n Abisko + bate-volta Narvik) vs. <strong>C2</strong> 15d c/ pernoite em Narvik + <code>EVE→ARN</code> vs. <strong>C3</strong> Estendida 16–17d c/ Copenhague de trem.</div></li>
             <li><span class="icon-dot">🟡</span><div><strong>3. Definir 4 ou 5 noites em Berlim:</strong> voar <code>BER→ARN</code> na noite de segunda 27/09 (mantendo 4n) ou dormir mais uma noite em Berlim e ir na terça 28/09.</div></li>
             <li><span class="icon-dot">⚠️</span><div><strong>4. Prioridade #1 logo após emitir voos — Hotel em Abisko:</strong> oferta minúscula de quartos com <strong>banheiro privativo</strong>! Reservar no Booking com cancelamento grátis imediatamente após fechar datas.</div></li>
@@ -1023,8 +1125,8 @@
               Leonardo Smart Alexanderplatz (<strong>R$ 5.701,40</strong> / € 907,52) — só trocar por oferta irrecusável perto da largada.
             </div>
             <div class="decided-item">
-              <strong>✈️ Passagens: Aguardar &lt; R$ 12k</strong>
-              Flexibilidade ampla (&gt; ±2 dias), entrada mais barata na Europa, preferência por bilhete único protegido.
+              <strong>🎯 Passagens: Aguardar &lt; R$ 12k Final (CNF→BER)</strong>
+              Valor final completo saindo de <code>CNF</code> até Berlim (c/ conexões). Monitor 2x/dia + <strong>resumo no Home Assistant</strong>!
             </div>
           </div>
         </div>
@@ -1041,11 +1143,48 @@
         </div>
       </div>
 
+      <!-- DECISÃO 0 (ATUALIZADA — 12/12/2026): META FINAL < R$ 12.000 CNF→BERLIM -->
+      <article class="decision-card" data-decision="estrategia-voo-madri">
+        <div class="decision-head">
+          <div>
+            <span class="badge b-warn">⏳ Decisão Tática (12/12/2026 · 11h) #1 · 0 rotas na meta ainda</span>
+            <h3 style="margin-top:6px;">Passagens <code>CNF → Berlim</code> (Meta &lt; R$ 12.000 final): manter espera em jan–mai/2027 ou definir gatilho intermediário?</h3>
+          </div>
+          <span class="small">Distância real p/ meta: +R$ 3.154 a +R$ 4.500 (Madri viável 100% GRU) · +R$ 3.836+ (FRA+ICE) · +R$ 5.908+ (Azul/GOL LIS) · +R$ 9.079+ (TAP BER)</span>
+        </div>
+        <div class="decision-why">
+          <strong>Regra clara da meta (12/12/2026 · 11h · Fontes MCP 100% OK):</strong> os <strong>&lt; R$ 12.000</strong> valem exclusivamente para o <strong>valor final saindo de Confins (<code>CNF</code>) até chegar/sair de Berlim (<code>BER</code>)</strong>, já somando eventual trecho <code>CNF↔GRU</code> e o deslocamento <code>Hub↔BER</code> (trem ICE ou voo europeu). <strong>Nenhuma rota bateu a meta ainda:</strong>
+          <strong>Madri (<code>MAD</code>)</strong> — o preço-manchete (<strong>R$ 10.791</strong>, 23/09) <strong>NÃO serve para a Maratona</strong> (perde a Expo e 2 noites do hotel!), e a <strong>Variante C viável 100% GRU</strong> (<strong>R$ 11.412</strong>, 21/09) soma <strong>R$ 15.154 – R$ 15.257</strong> só voos e <strong>~R$ 16.500 real porta a porta</strong> (c/ hotel Barajas + assentos em 3 bilhetes desprotegidos);
+          <strong>Frankfurt (<code>FRA</code>) + Trem ICE</strong> manteve <strong>R$ 12.536 base</strong> inclusive em <strong>20/09–04/10 (-11,7%)</strong>, fechando em <strong>~R$ 15.836 – R$ 16.636</strong> base I/V BER (~R$ 17.236–18.236 Opção C) — caminho mais promissor para bater &lt; R$ 12k final em bilhete protegido;
+          <strong>Lisboa (Azul / GOL)</strong> manteve <strong>Azul em R$ 12.822</strong> c/ malas/assentos (<strong>~R$ 17.908–18.054</strong> final) e GOL em R$ 10.511 base (<strong>~R$ 18.200–18.743</strong> final);
+          <strong>Berlim TAP direto</strong> segue em <strong>R$ 21.079 – R$ 22.279</strong> e <strong>Amsterdã (<code>AMS</code>)</strong> subiu <strong>+18,5%</strong> para <strong>R$ 21.533</strong> no Kiwi.
+          🔔 Os resumos automáticos já chegam via <strong>Home Assistant</strong> às <strong>10h e 22h</strong>!
+        </div>
+        <div class="choice-grid">
+          <div class="choice-opt" data-value="Manter disciplina total e aguardar < R$ 12.000 no valor final CNF→Berlim em jan–mai/2027 (foco FRA/DUS + ICE ou promo direta CNF↔BER)">
+            <strong>Manter Espera Firme pela Meta &lt; R$ 12.000 Final ⭐ Recomendado</strong>
+            <span>Seguir acompanhando os resumos 2x/dia no <strong>Home Assistant</strong> mirando super promoções em <strong>jan–mai/2027</strong> (especialmente <code>FRA/DUS</code> + Trem ICE ou promo direta <code>CNF↔BER</code>).</span>
+            <div class="choice-price">Gatilho: &lt; R$ 12.000 final CNF→BER (c/ malas)</div>
+          </div>
+          <div class="choice-opt" data-value="Definir teto secundário (~R$ 13.000–14.500 final CNF→BER) APENAS para bilhete único protegido ou FRA/DUS + ICE">
+            <strong>Aceitar Teto Intermediário só se for Bilhete Único / FRA+ICE</strong>
+            <span>Se surgir <code>FRA/DUS</code> + ICE ou <code>CNF↔BER</code> direto em bilhete protegido por <strong>R$ 13k–14,5k final</strong>, avaliar emissão mesmo pouco acima dos R$ 12k.</span>
+            <div class="choice-price">Hoje: FRA+ICE ~R$ 15,8–16,6k (+R$ 3,8k+ da meta)</div>
+          </div>
+          <div class="choice-opt" data-value="Descartar 3 bilhetes separados via Madri (~R$ 16.500 real porta a porta) e considerar pontos Azul em CNF↔LIS se cair">
+            <strong>Descartar 3 Bilhetes Separados (Madri ~R$ 16,5k real) / Olhar Pontos Azul</strong>
+            <span>Evita 3 bilhetes desprotegidos + 4 despachos de mala + hotel Barajas (economia mínima vs. <code>FRA</code>+ICE) e mantém pontos Azul em <code>CNF↔LIS</code> no radar.</span>
+            <div class="choice-price">Hoje: Madri viável ~R$ 16,5k real · Azul LIS R$ 12.822 (~R$ 17,9k final)</div>
+          </div>
+        </div>
+        <input class="note-input" type="text" placeholder="Anotação sobre a meta < R$ 12.000 final CNF→Berlim, pontos Azul ou tolerância a bilhetes separados..." />
+      </article>
+
       <!-- DECISÃO 1: VARIAÇÃO C1 / C2 / C3 -->
       <article class="decision-card" data-decision="variacao-opcao-c">
         <div class="decision-head">
           <div>
-            <span class="badge b-warn">🟡 Importante #1</span>
+            <span class="badge b-warn">🟡 Importante #2</span>
             <h3 style="margin-top:6px;">Qual variação da Opção C encaixa melhor no ritmo do casal?</h3>
           </div>
           <span class="small">Impacta: duração (14 a 17 dias), volta por KRN vs. EVE e hotéis do Norte</span>
@@ -1056,13 +1195,13 @@
         <div class="choice-grid">
           <div class="choice-opt" data-value="C1 — Clássica Equilibrada (14d): 4n Abisko + bate-volta Narvik | +R$ 5.700–7.800 transporte | Total meta: R$ 43k–53,7k">
             <strong>C1 · Clássica Equilibrada (14d) ⭐ Recomendada</strong>
-            <span><strong>4 noites seguidas em Abisko</strong> (máxima chance no <em>Blue Hole</em> sem trocar de hotel!) + bate-volta de trem a Narvik + volta via <code>KRN → ARN</code>.</span>
+            <span><strong>4 noites seguidas em Abisko</strong> (máxima chance no <em>Blue Hole</em> sem trocar de hotel!) + bate-volta de trem a Narvik + volta via <code>KRN → ARN</code> (<strong>R$ 1.650–1.884</strong>).</span>
             <div class="choice-price">Transporte Norte: +R$ 5.700 – R$ 7.800 (€ 915–1.255)</div>
             <span class="small">Hotel Norte (prelim.): R$ 6.000 – R$ 8.200 (€ 965–1.320) · Total na meta: R$ 43,0k–53,7k</span>
           </div>
           <div class="choice-opt" data-value="C2 — Sem Zigue-Zague c/ Pernoite em Narvik (15d): 3n Abisko + 1–2n Narvik + EVE→ARN | +R$ 5.950–8.000 transporte | Total meta: R$ 44,3k–55,3k">
             <strong>C2 · Sem Zigue-Zague + Pernoite em Narvik (15d)</strong>
-            <span>3n Abisko + 1–2n em Narvik (aurora sobre o fiorde + teleférico <em>Narvikfjellet</em>) + volta direto <code>EVE → OSL → ARN</code> (SAS <strong>R$ 1.988</strong> c/ 2 malas!).</span>
+            <span>3n Abisko + 1–2n em Narvik (aurora sobre o fiorde + teleférico <em>Narvikfjellet</em>) + volta direto <code>EVE → OSL → ARN</code> (SAS <strong>R$ 1.985–1.992</strong> c/ 2 malas!).</span>
             <div class="choice-price">Transporte Norte: +R$ 5.950 – R$ 8.000 (€ 955–1.285)</div>
             <span class="small">Hotel Norte (prelim.): R$ 6.500 – R$ 8.800 (€ 1.045–1.415) · Total na meta: R$ 44,3k–55,3k</span>
           </div>
@@ -1080,7 +1219,7 @@
       <article class="decision-card" data-decision="noites-berlim">
         <div class="decision-head">
           <div>
-            <span class="badge b-warn">🟡 Importante #2</span>
+            <span class="badge b-warn">🟡 Importante #3</span>
             <h3 style="margin-top:6px;">Noites em Berlim: manter 4 noites (até seg 27/09) ou adicionar a 5ª noite?</h3>
           </div>
           <span class="small">Pré-reserva atual: 23 a 27/09 (4 noites · R$ 5.701,40)</span>
@@ -1109,7 +1248,7 @@
       <article class="decision-card prio-alert" data-decision="hotel-abisko">
         <div class="decision-head">
           <div>
-            <span class="badge b-now">⚠️ Próximo Passo Crítico (Logo após os Voos) #3</span>
+            <span class="badge b-now">⚠️ Próximo Passo Crítico (Logo após os Voos) #4</span>
             <h3 style="margin-top:6px;">Hotel em Abisko (Banheiro Privativo Obrigatório): qual estratégia adotar?</h3>
           </div>
           <span class="small">Oferta minúscula de banheiro privativo · 1ª reserva assim que saírem os voos!</span>
@@ -1174,7 +1313,7 @@
                 <td><strong>C2 — Sem Zigue-Zague (Narvik)</strong><br><span class="badge b-info" style="margin-top:3px;">Fiorde à noite</span></td>
                 <td class="num">15 dias</td>
                 <td>Berlim (4–5n) · Estocolmo (2n) · Trem SJ (1n) · Abisko (3n) · <strong>Narvik (1–2n)</strong></td>
-                <td>Aurora no fiorde + teleférico <em>Narvikfjellet</em> sem voltar a Kiruna (<code>EVE→ARN</code> <strong>R$ 1.988</strong>!)</td>
+                <td>Aurora no fiorde + teleférico <em>Narvikfjellet</em> sem voltar a Kiruna (<code>EVE→ARN</code> <strong>R$ 1.985–1.992</strong>!)</td>
                 <td class="num">+R$ 5.950 – R$ 8.000<br><span class="eur">(€ 955 – € 1.285)</span></td>
                 <td class="num" style="color:var(--muted);">R$ 6.500 – R$ 8.800<br><span class="eur">(€ 1.045 – € 1.415)</span></td>
               </tr>
@@ -1232,7 +1371,7 @@
             <div class="cost-box-label"><span>✈️🚂 Acréscimo Transporte Norte (Casal)</span><span class="badge b-done">Menor custo</span></div>
             <div class="cost-box-val">+R$ 5.700 – R$ 7.800 <span class="eur">(€ 915 – € 1.255)</span></div>
             <div class="cost-box-sub">
-              <code>BER→ARN</code> (R$ 1.224–1.392) · Trem noturno SJ 1ª classe c/ banheiro (~R$ 2.000–2.800) · Trem panorâmico <code>Abisko↔Narvik</code> I/V (~R$ 225–350) · Transfer Kiruna (~R$ 250) · <code>KRN→ARN</code> (R$ 1.653–2.119) · Ajuste retorno via <code>ARN</code> (+R$ 265 Hub Azul ou +R$ 1.200 Open-Jaw).
+              <code>BER→ARN</code> (R$ 1.202–1.275) · Trem noturno SJ 1ª classe c/ banheiro (~R$ 2.000–2.800) · Trem panorâmico <code>Abisko↔Narvik</code> I/V (~R$ 225–350) · Transfer Kiruna (~R$ 250) · <code>KRN→ARN</code> (R$ 1.650–1.884) · Ajuste retorno via <code>ARN</code> (<code>ARN→BER</code> R$ 974 · <code>ARN→MAD</code> R$ 1.818–1.921 · <code>ARN→LIS</code> R$ 2.688).
             </div>
           </div>
           <div class="cost-box secondary">
@@ -1257,7 +1396,7 @@
             <div class="cost-box-label"><span>✈️🚂 Acréscimo Transporte Norte (Casal)</span><span class="badge b-info">+R$ 250 vs. C1</span></div>
             <div class="cost-box-val">+R$ 5.950 – R$ 8.000 <span class="eur">(€ 955 – € 1.285)</span></div>
             <div class="cost-box-sub">
-              <code>BER→ARN</code> (R$ 1.224–1.392) · Trem noturno SJ 1ª classe (~R$ 2.000–2.800) · Trem <code>Abisko→Narvik</code> só ida (~R$ 140–200) · Transfer Narvik→<code>EVE</code> (~R$ 300) · Voo <code>EVE→OSL→ARN</code> (<strong>SAS R$ 1.988</strong> / € 320 c/ 2 malas!) · Ajuste retorno via <code>ARN</code>.
+              <code>BER→ARN</code> (R$ 1.202–1.275) · Trem noturno SJ 1ª classe (~R$ 2.000–2.800) · Trem <code>Abisko→Narvik</code> só ida (~R$ 140–200) · Transfer Narvik→<code>EVE</code> (~R$ 300) · Voo <code>EVE→OSL→ARN</code> (<strong>SAS R$ 1.985–1.992</strong> / € 319–320 c/ 2 malas!) · Ajuste retorno via <code>ARN</code>.
             </div>
           </div>
           <div class="cost-box secondary">
@@ -1303,7 +1442,7 @@
       <div class="card">
         <h2>🗓️ Roteiro Detalhado Dia a Dia — Base Opção C (C1 / C2 · 14 a 15 dias)</h2>
         <p class="small" style="margin-top:-6px; margin-bottom:10px;">
-          Datas de referência ao redor da prova fixa <strong>26/09/2027 (domingo)</strong> — ajustáveis em ±2 a ±4 dias conforme a melhor tarifa &lt; R$ 12.000.
+          Datas de referência ao redor da prova fixa <strong>26/09/2027 (domingo)</strong> — ajustáveis em ±2 a ±4 dias conforme a melhor tarifa &lt; R$ 12.000 final <code>CNF→BER</code>.
           <em>(Na <strong>C3</strong>, inserem-se 2 noites em Copenhague + trem X2000 de 5h15 entre o Dia 6 e o Dia 7.)</em>
         </p>
 
@@ -1474,18 +1613,18 @@
               <span class="badge b-info">Margem de segurança</span>
             </div>
             <div class="day-slots">
-              <div class="slot"><strong class="slot-lbl">🇸🇪 Se C1 (via Kiruna)</strong>Transfer <code>Abisko → Kiruna</code> (~1h15) + visita opcional ao <strong>Icehotel 365</strong> (aberto o ano todo!) + voo direto <code>KRN → ARN</code> (1h35).</div>
-              <div class="slot"><strong class="slot-lbl">🇳🇴 Se C2 (via Narvik)</strong>Transfer <code>Narvik → EVE</code> (~1h) + voo <code>EVE → OSL → ARN</code> (SAS, 4h00, <strong>R$ 1.988</strong> c/ 2 malas!).</div>
+              <div class="slot"><strong class="slot-lbl">🇸🇪 Se C1 (via Kiruna)</strong>Transfer <code>Abisko → Kiruna</code> (~1h15) + visita opcional ao <strong>Icehotel 365</strong> (aberto o ano todo!) + voo direto <code>KRN → ARN</code> (1h35, <strong>R$ 1.650–1.884</strong> c/ 2 malas).</div>
+              <div class="slot"><strong class="slot-lbl">🇳🇴 Se C2 (via Narvik)</strong>Transfer <code>Narvik → EVE</code> (~1h) + voo <code>EVE → OSL → ARN</code> (SAS, 4h00, <strong>R$ 1.985–1.992</strong> c/ 2 malas!).</div>
             </div>
           </div>
 
           <div class="day-card">
             <div class="day-head">
               <span class="day-title">Dia 14/15 — ~05/10 a 06/10: Retorno Europa → Brasil (CNF)</span>
-              <span class="badge b-warn">Conforme voo &lt; R$ 12k</span>
+              <span class="badge b-warn">Conforme voo &lt; R$ 12k final</span>
             </div>
             <div class="day-slots">
-              <div class="slot"><strong class="slot-lbl">🛫 Volta a BH</strong>Retorno <code>ARN → LIS → CNF</code> (Open-Jaw ou Hub Azul) ou via hub europeu escolhido na janela promocional &lt; R$ 12.000.</div>
+              <div class="slot"><strong class="slot-lbl">🛫 Volta a BH</strong>Retorno <code>ARN → LIS → CNF</code> (Open-Jaw ou Hub Azul) ou via hub europeu escolhido na janela promocional &lt; R$ 12.000 final <code>CNF→BER</code>.</div>
             </div>
           </div>
         </div>
@@ -1496,195 +1635,470 @@
     <!-- ==================== ABA 4: VOOS, TRENS & HOTÉIS ==================== -->
     <section id="tab-logistica" class="tab-panel stack">
 
-      <div class="callout info">
+      <div class="callout">
         <div>
-          <p class="callout-title">🎯 Monitoramento Ativo 2x/Dia (10:00 e 22:00) · Meta &lt; R$ 12.000 em 9 Portas de Entrada</p>
+          <p class="callout-title">🎯 Varredura 12/12/2026 (11h · Fontes MCP 100% OK): Meta &lt; R$ 12.000 Final <code>CNF → Berlim</code> · Nenhuma Rota na Meta Ainda!</p>
           <p>
-            Decisão do casal: <strong>aguardar tarifas promocionais</strong> na janela esperada de <strong>jan–mai/2027</strong>, usando a <strong>flexibilidade ampla (&gt; ±2 dias)</strong> e monitorando <strong>9 hubs europeus</strong> (<code>LIS</code>, <code>FRA</code>, <code>DUS</code>, <code>BER</code>, <code>AMS</code>, <code>MAD</code>, <code>ORY/CDG</code>, <code>MUC</code> e <code>ARN</code>), com preferência por <strong>bilhete único protegido</strong> quando o preço compensar.
+            A meta <strong>&lt; R$ 12.000</strong> (2 adultos c/ 2 malas) vale exclusivamente para o <strong>valor final saindo de <code>CNF</code> até chegar/sair de Berlim (<code>BER</code>)</strong>, já somando <code>CNF↔GRU</code> e <code>Hub↔BER</code> (trem ICE ou voo europeu).
+            Hoje (12/12 11h), <strong>0 rotas atingiram a meta</strong>: na auditoria completa de <strong>Madri (<code>MAD</code>)</strong> (veja bloco abaixo!), o manchete <strong>R$ 10.791</strong> (23/09) <strong>não serve para a Maratona</strong> (chega com a Expo fechada!), e na <strong>Variante C viável 100% GRU</strong> (<strong>R$ 11.412</strong>, 21/09) soma <strong>R$ 15.154–15.257</strong> só voos e <strong>~R$ 16.500 real porta a porta</strong> (c/ hotel Barajas + assentos); <strong>Frankfurt + Trem ICE</strong> manteve <strong>R$ 12.536 base</strong> inclusive em <strong>20/09–04/10 (-11,7%)</strong> → <strong>~R$ 15.836 – R$ 16.636</strong> base I/V BER (~R$ 17.236–18.236 Opção C); <strong>Lisboa</strong> manteve <strong>Azul em R$ 12.822</strong> c/ malas/assentos (<strong>~R$ 17.908–18.054</strong> final) e GOL em R$ 10.511 base; <strong>Berlim TAP</strong> segue em <strong>R$ 21.079 – R$ 22.279</strong>; e <strong>Amsterdã (<code>AMS</code>)</strong> saltou <strong>+18,5%</strong> para <strong>R$ 21.533</strong>.
+            🔔 O monitor automático roda <strong>2x/dia (10h e 22h)</strong> com <strong>resumo via Home Assistant</strong> ao final de cada rodada!
           </p>
         </div>
       </div>
 
-      <!-- VALIDAÇÃO DA META < R$ 12.000 -->
-      <div class="callout success">
-        <div>
-          <p class="callout-title">✅ Validação Histórica: A Meta &lt; R$ 12.000 (R$ 6.000/pessoa c/ mala) é Realista em Set–Out?</p>
-          <p>
-            <strong>SIM!</strong> Em setembro–outubro (meia-estação europeia), campanhas entre <strong>jan–mai/2027</strong> costumam entregar <strong>&lt; R$ 12.000</strong> <em>(&lt; € 1.929)</em> em <strong>grandes hubs competitivos</strong> (<code>LIS</code>, <code>MAD</code>, <code>FRA</code>, <code>DUS</code>, <code>AMS</code>, <code>ORY/CDG</code>) e na <strong>Azul</strong> (onde a categoria superior zera mala e assento — ontem <code>CNF↔LIS</code> já bateu R$ 12.664 a 10 meses da viagem!).
-            Já um <strong>bilhete único direto até Berlim (<code>BER</code>)</strong> c/ malas normalmente fica entre <strong>R$ 11.500 – R$ 13.500</strong> <em>(€ 1.850–2.170)</em> salvo super promoções — por isso abrir para <strong>Frankfurt (<code>FRA</code>) ou Düsseldorf (<code>DUS</code>) + trem ICE direto de dentro do aeroporto (~R$ 500–900 I/V p/ 2 / € 80–145)</strong> é o grande trunfo para fechar tudo abaixo de R$ 12.000!
-          </p>
-        </div>
-      </div>
-
-      <!-- TABELA DAS 9 PORTAS DE ENTRADA MONITORADAS 2X/DIA -->
+      <!-- PAINEL DE MONITORAMENTO & FLIGHTCLAW -->
       <div class="card">
-        <h2>🌍 9 Portas de Entrada Monitoradas 2x/Dia (10h e 22h) + Conexão até Berlim</h2>
-        <p class="small" style="margin-top:-6px; margin-bottom:12px;">Cotação de referência <strong>10/12/2026</strong> · 2 adultos com 2 malas despachadas · 1 EUR ≈ R$ 6,22.</p>
+        <h2>📡 Monitoramento Automático (Home Assistant) &amp; Validação da Meta (12/12/2026 · 11h)</h2>
+        <div class="cost-strip" style="margin-top:4px; margin-bottom:10px;">
+          <div class="cost-box" style="border-color:var(--warn-border); background:var(--warn-soft);">
+            <div class="cost-box-label" style="color:var(--warn);"><span>🎯 Meta Final CNF → Berlim</span><span class="badge b-warn">0 rotas na meta ainda</span></div>
+            <div class="cost-box-val">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929 · 2x c/ 2 malas)</span></div>
+            <div class="cost-box-sub">Valor final completo saindo de <code>CNF</code> até chegar/sair de <code>BER</code> (já somando <code>CNF↔GRU</code> e <code>Hub↔BER</code>). Menor viável hoje: Madri 100% GRU <strong>R$ 15.154–15.257</strong> só voos (<strong>~R$ 16.500</strong> real c/ hotel Barajas + assentos).</div>
+          </div>
+          <div class="cost-box savings">
+            <div class="cost-box-label"><span>🔔 Monitor Automático + Home Assistant</span><span class="badge b-done">Fontes 100% OK · 2x/dia</span></div>
+            <div class="cost-box-val">Resumo via Home Assistant <span class="small">(10h e 22h!)</span></div>
+            <div class="cost-box-sub">Varredura em 9 hubs (<code>BER</code>, <code>FRA</code>, <code>DUS</code>, <code>MUC</code>, <code>AMS</code>, <code>CDG/ORY</code>, <code>LIS</code>, <code>MAD</code>, <code>ARN</code>) + <code>GRU</code>, com notificação automática no <strong>Home Assistant</strong> às 10h e 22h.</div>
+          </div>
+          <div class="cost-box secondary">
+            <div class="cost-box-label"><span>🦉 Tracker FlightClaw (<code>tracked.json</code>)</span><span class="badge b-wait">0 rotas cadastradas</span></div>
+            <div class="cost-box-val">0 alertas locais ativos <span class="small">(<code>list_tracked</code> OK)</span></div>
+            <div class="cost-box-sub">A varredura 2x/dia roda multi-fonte via <code>fli</code> + <code>Kiwi</code> + <code>Skiplagged</code>. Podemos cadastrar metas locais no FlightClaw para <code>CNF↔FRA</code>, <code>CNF↔LIS</code> e <code>CNF↔BER</code> se desejarem.</div>
+          </div>
+        </div>
+
+        <div class="insight-box" style="margin-top:10px; margin-bottom:12px;">
+          <strong>🔎 Validação histórica — Como atingir &lt; R$ 12.000 no valor final <code>CNF → Berlim</code> (jan–mai/2027)?</strong><br>
+          É uma meta ambiciosa (R$ 6.000/pessoa ida e volta até Berlim c/ mala), mas historicamente possível em super promoções de meia-estação por 3 caminhos:<br>
+          • <strong>1. Hub alemão (<code>FRA</code> ou <code>DUS</code>) + Trem ICE direto do aeroporto (caminho #1!):</strong> promoção Brasil↔FRA/DUS em ~R$ 10.500–11.400 c/ malas + <strong>Trem ICE (~R$ 500–900 I/V p/ 2)</strong> fecha <strong>&lt; R$ 12.000 final</strong>!<br>
+          • <strong>2. Super promoção direta <code>CNF ↔ BER</code> (TAP / KLM / Lufthansa / Air France):</strong> mais raro, mas campanhas fortes levam <code>CNF↔BER</code> à faixa de R$ 11.500–13.500 c/ malas.<br>
+          • <strong>3. Hub Madri (<code>MAD</code>) ou Lisboa (<code>LIS</code> — Azul):</strong> como exigem voo europeu extra até Berlim (<code>+R$ 3.645</code> via <code>MAD</code> ou <code>+R$ 5.109</code> via <code>LIS</code>), o trecho Brasil↔Hub precisa cair para ~R$ 7.000–8.400 (ou ser emitido com pontos/milhas Azul).
+        </div>
+
+        <div class="small" style="color:var(--muted);">
+          <strong>Status das fontes MCP nesta varredura (12/12/2026 10h — 100% OK):</strong> ✅ <code>travel-assistant-fli</code> (Google Flights <code>BRL</code> — sucesso em <code>LIS</code> <strong>R$ 10.511</strong> GOL / <code>R$ 14.112</code> <code>AD+UA</code>, <code>FRA</code> <strong>R$ 12.536</strong> <code>19–20/09</code>, <code>GRU↔BER</code> <code>R$ 12.264</code> BA; <code>0</code> resultados em <code>CNF↔BER</code> e <code>search_flights</code> <code>CNF↔FRA</code> 20/09) · ✅ <code>travel-assistant-kiwi</code> (<strong>100% dos lotes OK:</strong> <code>BER</code> <code>R$ 21.079</code>, <code>FRA</code> <code>R$ 19.986</code>, <code>LIS</code> Azul <strong>R$ 12.822</strong> / GOL <code>R$ 14.688</code>, <code>MAD</code> único <code>R$ 17.023</code> / auto-transf. <strong>R$ 10.791</strong>, <code>AMS</code> <strong>R$ 21.533</strong> [+18,5%], <code>ORY</code> <code>R$ 22.384</code> [+6,1%]; <code>ARN</code> 0 resultados sem auto-transferência) · ✅ <code>travel-assistant-flightclaw</code> (<code>list_tracked</code> OK — 0 rotas cadastradas) · ✅ <code>travel-assistant-skiplagged</code> (<code>sk_flight_deals</code> OK — 2 ofertas <em>Hidden City</em> <code>PTY</code>/<code>BOS</code> dez–jan descartadas; 0 ofertas Europa set/2027).
+        </div>
+      </div>
+
+      <!-- TABELA DAS PORTAS DE ENTRADA MONITORADAS (VARREDURA 12/12/2026) -->
+      <div class="card">
+        <h2>🌍 Portas de Entrada Monitoradas — Valor Final <code>CNF → Berlim</code> (12/12/2026 · 11h · Meta: &lt; R$ 12.000)</h2>
+        <p class="small" style="margin-top:-6px; margin-bottom:12px;">
+          2 adultos c/ 2 malas · câmbio <strong>1 EUR ≈ R$ 6,22</strong> · <strong>Nenhuma rota bateu &lt; R$ 12.000 final ainda!</strong> Fontes MCP <strong>100% OK</strong> · Monitoramento 2x/dia (10h e 22h) com resumo via <strong>Home Assistant</strong>.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Porta de Entrada</th>
-                <th>Melhor Preço Hoje (2x c/ malas)</th>
-                <th>Conexão até Berlim (I/V p/ 2)</th>
-                <th>Avaliação Estratégica</th>
+                <th>Melhor Preço Brasil ↔ Hub (12/12 · 2 adultos)</th>
+                <th>Conexão Europa (<code>→BER</code> + retorno <code>BER/ARN→hub</code>, c/ 2 malas)</th>
+                <th>Valor Final <code>CNF → Berlim</code> &amp; Distância p/ R$ 12k</th>
+                <th>Observações Estratégicas</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="highlight">
-                <td><strong>🇵🇹 Lisboa (<code>LIS</code>)</strong><br><span class="small">Hub Azul</span></td>
-                <td class="num">R$ 12.664 <span class="eur">(€ 2.036 · Azul)</span><br><span class="small">TAP: R$ 17.873 (€ 2.873)</span></td>
-                <td class="num">+R$ 5.086 – R$ 5.232<br><span class="eur">(€ 818–841 · <code>LIS↔BER</code>)</span></td>
-                <td>Mais perto da meta hoje (categoria Azul zera malas)! Brilha voltando direto <code>ARN→LIS</code> (R$ 2.814) ou em pontos Azul.</td>
+              <tr>
+                <td><strong>🇪🇸 Madri (<code>MAD</code>)</strong><br><span class="badge b-warn" style="margin-top:3px;">Bilhetes Separados</span></td>
+                <td class="num">
+                  <span style="text-decoration:line-through; color:var(--light);">R$ 10.791</span> <span class="eur">(€ 1.735 · 23/09–07/10 — <strong>inviável p/ Expo!</strong>)</span><br>
+                  <strong>Viável 100% GRU: R$ 11.412</strong> <span class="eur">(€ 1.835 · 21/09–07/10 LATAM+Air China c/ 2 malas)</span>
+                </td>
+                <td><code>MAD→BER</code> Iberia dir. <strong>R$ 1.924</strong> <em>(22/09)</em> + <code>ARN→MAD</code> Iberia/Vueling dir. <strong>R$ 1.818–1.921</strong> <em>(05–06/10)</em></td>
+                <td class="num">
+                  <strong>R$ 15.154 – R$ 15.257</strong> <span class="eur">(€ 2.436–2.453 · só voos viáveis)</span><br>
+                  <strong style="color:var(--danger);">~R$ 16.500 real</strong> <span class="eur">(€ 2.653 · c/ hotel Barajas + assentos)</span><br>
+                  <span class="badge b-warn" style="margin-top:4px;">+R$ 3.154 a +R$ 4.500 da meta</span>
+                </td>
+                <td><strong>Menor tarifa-base hoje</strong>, mas a <code>#1</code> (<code>23/09</code>) chega 00h05 de sáb 25/09 (perde Expo!). Na versão viável (<code>21/09</code> 100% GRU) + custos ocultos (hotel MAD 00h05 + assentos), aproxima-se do bilhete único <code>FRA</code>+ICE.</td>
               </tr>
               <tr class="highlight-blue">
-                <td><strong>🇩🇪 Frankfurt (<code>FRA</code>)</strong><br><span class="small">Grande trunfo ICE!</span></td>
-                <td class="num">R$ 17.069<br><span class="eur">(€ 2.744 · TAP 1p)</span></td>
-                <td class="num">~R$ 500 – R$ 900 I/V<br><span class="eur">(€ 80–145 · Trem ICE 4h15)</span></td>
-                <td><span class="badge b-info">Melhor hub alternativo!</span> Estação ICE dentro do aeroporto; já está R$ 793 abaixo de <code>BER</code>.</td>
+                <td><strong>🇩🇪 Frankfurt (<code>FRA</code>)</strong><br><span class="badge b-info" style="margin-top:3px;">Bilhete Único + ICE · 20/09 -11,7%</span></td>
+                <td class="num"><strong>R$ 12.536 base</strong> <span class="eur">(€ 2.015 · fli 19/09–03/10 e 20/09–04/10)</span><br><span class="small">~R$ 15,3–15,7k c/ malas+assentos · Kiwi TAP c/ 2m: R$ 19.986</span></td>
+                <td><strong>Trem ICE do aeroporto</strong> <code>FRA↔BER</code> I/V: <strong>~R$ 500–900</strong><br><span class="small"><em>Opção C:</em> ICE ida ~R$ 300–500 + <code>ARN→FRA</code> ~R$ 1,6–2k</span></td>
+                <td class="num"><strong>~R$ 15.836 – R$ 16.636</strong> <span class="small">(base I/V BER)</span><br><span class="eur">~R$ 17.236 – R$ 18.236 (Opção C)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 3.836 a +R$ 4.636 da meta</span></td>
+                <td><strong>Melhor bilhete único para chegar a Berlim!</strong> Data <code>20/09–04/10</code> caiu <strong>-11,7%</strong> (<code>R$ 14.197 → R$ 12.536</code>) igualando a mínima de 19/09 — <strong>caminho #1 para bater &lt; R$ 12k</strong>.</td>
               </tr>
               <tr>
-                <td><strong>🇩🇪 Berlim (<code>BER</code>)</strong><br><span class="small">Destino direto</span></td>
-                <td class="num">R$ 17.862<br><span class="eur">(€ 2.872 · TAP 1p)</span></td>
-                <td class="num" style="color:var(--success);">R$ 0<br><span class="eur">(chega direto)</span></td>
-                <td>Mais prático em bilhete único protegido; hoje ainda em tarifa cheia de abertura.</td>
+                <td><strong>🇩🇪 Berlim (<code>BER</code>) via <code>GRU</code></strong><br><span class="badge b-wait" style="margin-top:3px;">Bilhetes Separados (BA)</span></td>
+                <td class="num"><strong>R$ 12.264 base</strong> <span class="small"><code>GRU↔BER</code> (fli BA via LHR · 22/09–06/10)</span><br><span class="small">+ R$ 842 base <code>CNF↔GRU</code> → ~R$ 16,4–16,8k c/ malas+assentos</span></td>
+                <td><strong>R$ 0</strong> até <code>BER</code><br><span class="small">(+ <code>ARN→BER</code> Norwegian dir. <strong>R$ 974</strong> na Opção C)</span></td>
+                <td class="num"><strong>~R$ 16.406 – R$ 16.806</strong> <span class="small">(base <code>CNF↔BER</code>)</span><br><span class="eur">~R$ 17.380 – R$ 17.780 (Opção C)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 4.406 a +R$ 4.806 da meta</span></td>
+                <td>Estável (<code>+R$ 21</code> vs. 11/12); requer bilhete separado em <code>GRU</code> e conferir regra de trânsito/UK ETA em Londres (<code>LHR</code>).</td>
               </tr>
               <tr>
-                <td><strong>🇳🇱 Amsterdã (<code>AMS</code>)</strong><br><span class="small">Hub KLM</span></td>
-                <td class="num">R$ 18.161<br><span class="eur">(€ 2.920 · TAP 1p)</span></td>
-                <td class="num">~R$ 950 – R$ 1.350 I/V<br><span class="eur">(€ 153–217 · Trem 6h ou voo)</span></td>
-                <td>Forte potencial de queda nas campanhas KLM/Air France em jan–mai/2027.</td>
+                <td><strong>🇵🇹 Lisboa (<code>LIS</code>)</strong><br><span class="badge b-info" style="margin-top:3px;">Azul manteve R$ 12.822!</span></td>
+                <td class="num"><strong>Azul <code>AD</code>: R$ 12.822</strong> <span class="eur">(€ 2.061 · Kiwi 22/09–05/10 c/ malas+assentos!)</span><br><span class="small"><code>fli AD+UA</code>: R$ 14.112 · <strong>GOL:</strong> R$ 10.511 base (<code>fli</code>) / R$ 14.688 (Kiwi c/ 2m)</span></td>
+                <td><code>LIS→BER</code> LH/Swiss <strong>R$ 2.421–2.439</strong> (ou Ryanair dir. R$ 2.653) + <code>ARN→LIS</code> Norwegian dir. <strong>R$ 2.688</strong><br><span class="small">(I/V <code>LIS↔BER</code>: R$ 5.086–5.232)</span></td>
+                <td class="num"><strong>~R$ 17.908 – R$ 18.054</strong> <span class="small">(Azul)</span><br><span class="eur">~R$ 18.200 – R$ 18.743 (GOL)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 5.908 a +R$ 6.743 da meta</span></td>
+                <td><strong>Azul <code>AD</code> manteve R$ 12.822</strong> no Kiwi (malas+assentos grátis!); GOL oscilou de volta para R$ 10.511 base (<code>+R$ 415</code> vs. 11/12 22h). Conexão <code>LIS↔BER</code> (+R$ 5,1k) afasta de R$ 12k.</td>
               </tr>
               <tr>
-                <td><strong>🇩🇪 Düsseldorf (<code>DUS</code>)</strong><br><span class="small">Hub ferroviário ICE</span></td>
-                <td><span class="badge b-wait">Aguardando abertura 2027</span></td>
-                <td class="num">~R$ 500 – R$ 900 I/V<br><span class="eur">(€ 80–145 · Trem ICE 4h20)</span></td>
-                <td>Excelente alternativa alemã com trem ICE direto do aeroporto quando Lufthansa/KLM/Iberia abrirem tarifas.</td>
+                <td><strong>🇩🇪 Berlim (<code>BER</code>) — Direto</strong><br><span class="badge b-wait" style="margin-top:3px;">Estável no topo (TAP)</span></td>
+                <td class="num"><strong>R$ 21.079</strong> <span class="eur">(€ 3.389 · Kiwi TAP 1p LIS 22/09–07/10)</span><br><span class="small">Já c/ 2 malas desp. + 2 mão (+ ~R$ 1k–1,2k assentos)</span></td>
+                <td><strong>R$ 0</strong> até <code>BER</code><br><span class="small">(+ <code>ARN→BER</code> Norwegian dir. <strong>R$ 974</strong> na Opção C)</span></td>
+                <td class="num"><strong>R$ 21.079 – R$ 22.279</strong> <span class="small">(base <code>CNF↔BER</code>)</span><br><span class="eur">R$ 22.053 – R$ 23.253 (Opção C)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 9.079 a +R$ 10.279 da meta</span></td>
+                <td>Estável após a alta de ontem (<code>+R$ 17</code> vs. 11/12 22h); bilhete único mais prático (14h05/14h50), mas exige aguardar promoções jan–mai/2027.</td>
               </tr>
               <tr>
-                <td><strong>🇪🇸 Madri (<code>MAD</code>)</strong><br><span class="small">Hub Azul / Iberia</span></td>
-                <td class="num">R$ 17.024 <span class="eur">(€ 2.737 · TAP)</span><br><span class="small">Azul: R$ 19.869 (€ 3.194)</span></td>
-                <td class="num">~R$ 2.500 – R$ 4.000 I/V<br><span class="eur">(€ 402–643 · voo <code>MAD↔BER</code>)</span></td>
-                <td>Costuma liderar promoções saindo do Brasil (Azul, Iberia, Air Europa).</td>
+                <td><strong>🇫🇷 Paris (<code>ORY/CDG</code>) &amp; 🇳🇱 Amsterdã (<code>AMS</code>)</strong><br><span class="badge b-now" style="margin-top:3px;">AMS +18,5% · ORY +6,1%</span></td>
+                <td class="num">R$ 15.111 – R$ 15.177 base <span class="small">(fli)</span><br><span class="small">Kiwi c/ 2 malas: <strong>R$ 21.533</strong> (<code>AMS</code>, +18,5%) / <strong>R$ 22.384</strong> (<code>ORY</code>, +6,1%)</span></td>
+                <td>Trem <code>AMS↔BER</code> ~R$ 950–1.350 ou voo/trem <code>PAR↔BER</code> ~R$ 1,8–3,5k</td>
+                <td class="num"><strong>~R$ 22.483 – R$ 27.284</strong><br><span class="eur">(€ 3.615 – € 4.386)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 10.483+ acima da meta</span></td>
+                <td>Ambos subiram no Kiwi hoje (<code>AMS</code> saltou +R$ 3.356 vs. 11/12); manter no radar para promoções Air France/KLM/Azul (<code>ORY</code>).</td>
               </tr>
               <tr>
-                <td><strong>🇫🇷 Paris (<code>ORY</code> / <code>CDG</code>)</strong><br><span class="small">Hub Azul / Air France</span></td>
-                <td class="num">R$ 20.969 – R$ 26.131<br><span class="eur">(€ 3.371–4.201 · TAP/ITA)</span></td>
-                <td class="num">~R$ 1.800 – R$ 3.500 I/V<br><span class="eur">(€ 289–563 · voo ou trem)</span></td>
-                <td>Hub direto da Azul (<code>VCP→ORY</code>) e Air France (<code>CDG</code>) — monitorar promoções de 2027.</td>
-              </tr>
-              <tr>
-                <td><strong>🇩🇪 Munique (<code>MUC</code>)</strong><br><span class="small">⚠️ Oktoberfest 2027</span></td>
-                <td class="num">R$ 21.142<br><span class="eur">(€ 3.399 · TAP)</span></td>
-                <td class="num">~R$ 500 – R$ 900 I/V<br><span class="eur">(€ 80–145 · ICE Sprinter 4h)</span></td>
-                <td><span class="badge b-warn">⚠️ Alerta Oktoberfest!</span> Coincide com a Oktoberfest 2027 (até 03/10), encarecendo voos.</td>
-              </tr>
-              <tr>
-                <td><strong>🇸🇪 Estocolmo (<code>ARN</code>)</strong><br><span class="small">Destino 2ª metade</span></td>
-                <td><span class="badge b-info">Monitorado 2x/dia</span><br><span class="small">Open-Jaw TAP base: R$ 15.647</span></td>
-                <td class="num">~R$ 1.300<br><span class="eur">(€ 209 · <code>BER→ARN</code>)</span></td>
-                <td>Excelente porta de retorno em Open-Jaw (<code>CNF→BER</code> + <code>ARN→CNF</code>) para a Opção C!</td>
+                <td><strong>🇸🇪 Estocolmo (<code>ARN</code>)</strong><br><span class="small">I/V ou Open-Jaw</span></td>
+                <td class="num">Kiwi <code>CNF↔ARN</code> c/ 2m: <em>0 sem auto-transf.</em><br><span class="small">Ref. 10/12: R$ 19,7–20k · Open-Jaw TAP ref. 09/12: ~R$ 19,0–19,6k</span></td>
+                <td><code>BER↔ARN</code>: <strong>R$ 1.202</strong></td>
+                <td class="num"><strong>~R$ 19.000 – R$ 21.000</strong><br><span class="eur">(€ 3.055 – € 3.376)</span><br><span class="badge b-warn" style="margin-top:4px;">+R$ 7.000+ acima da meta</span></td>
+                <td>Open-Jaw TAP empata com <code>CNF↔BER</code> + <code>ARN→BER</code>, mas hoje perde por larga margem para <code>MAD</code> e <code>FRA</code>.</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <div class="insight-box">
+          <strong>🧭 Veredito Proativo (<code>flight-search-strategy</code> · 12/12/2026) — Ida+Volta vs. 2 Trechos Avulsos vs. Open-Jaw:</strong><br>
+          • <strong>Hub Madri (<code>MAD</code>) na prática:</strong> o manchete <code>R$ 10.791</code> (<code>23/09</code>) <strong>não serve para a Maratona</strong> (chega c/ Expo fechada). Na versão viável 100% GRU (<code>21/09–07/10</code>), os 3 voos somam <strong>R$ 15.154 – R$ 15.257</strong> <em>(€ 2.436–2.453)</em> — e com hotel perto de Barajas (chegada 00h05) + assentos sobe para <strong>~R$ 16.500 real porta a porta</strong> <em>(€ 2.653)</em>, ainda <strong>+R$ 4.500 acima da meta</strong>.<br>
+          • <strong>Ida+Volta vence 2 trechos avulsos:</strong> <code>CNF↔BER</code> TAP I/V (ref. 11/12 manhã: <strong>R$ 18.047</strong> c/ 2 malas; 12/12: <strong>R$ 21.079</strong>) + <code>ARN→BER</code> (R$ 974) = <strong>R$ 19.021</strong> <em>(€ 3.058 ref.)</em> vs. 2 Trechos Avulsos (<code>CNF→BER</code> TAP R$ 9.733 + <code>ARN→CNF</code> Turkish+Azul R$ 10.354 = R$ 20.087) → <strong>Ida+Volta economiza R$ 1.066</strong> (na tarifa de referência).<br>
+          • <strong>Recomendação tática:</strong> com a meta de <strong>&lt; R$ 12.000 no valor final <code>CNF → Berlim</code></strong>, <strong>nenhuma rota atingiu a meta ainda</strong> — continuar aguardando a janela promocional (<strong>jan–mai/2027</strong>), acompanhando os resumos 2x/dia no <strong>Home Assistant</strong> com foco especial em quedas em <strong><code>FRA</code>/<code>DUS</code> + Trem ICE</strong>, <strong><code>CNF↔BER</code> direto</strong> ou super promoções em <code>MAD</code>/<code>LIS</code>.
+        </div>
       </div>
 
-      <!-- COMPARATIVO PROTAGONISTA: EUROPA vs BERLIM -->
+      <!-- DETALHAMENTO PRÁTICO DA 1ª OPÇÃO DO RANKING: ENTRADA VIA MADRI (12/12/2026) -->
+      <div class="card" id="detalhe-madri">
+        <h2>🔎 Detalhamento Prático da 1ª Opção do Ranking — Entrada via Madri (<code>MAD</code>, Air China + Iberia/Vueling · 12/12/2026)</h2>
+
+        <!-- ALERTA VERMELHO SOBRE O PREÇO-MANCHETE -->
+        <div class="callout danger" style="margin-bottom:14px;">
+          <div>
+            <p class="callout-title">🚫 Atenção: o preço-manchete (R$ 10.791 / € 1.735 · 23/09–07/10) NÃO serve para a Maratona!</p>
+            <p>
+              O itinerário mais barato (<code>G31321</code> + <code>CA898</code>) exige <strong>troca de aeroporto + pernoite em SP (<code>CGH → GRU</code>)</strong> e pousa em Madri às <strong>00:05 de sábado 25/09/2027</strong> (véspera da prova). No sábado, o voo <code>MAD → BER</code> (Ryanair <code>17:45–20:45</code>) chegaria em Berlim <strong>com a Marathon Expo já fechada</strong>, além de fazer vocês perderem <strong>2 noites</strong> do hotel pré-reservado (<code>23–27/09</code>). <strong>Conclusão: a <code>#1</code> de 23/09 é inviável para correr!</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 VARIANTES VIÁVEIS -->
+        <h3 style="margin-top:6px;">1. Comparação Rápida das 3 Variantes Viáveis (saída <code>20–21/09</code> → volta <code>07/10/2027</code> · pouso em Madri qua <code>22/09</code> às <code>00:05</code>)</h3>
+        <div class="variant-grid">
+          <div class="variant-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>Variante A · 20/09 – 07/10</strong>
+              <span class="badge b-now">Troca CGH↔GRU + Pernoite SP</span>
+            </div>
+            <div class="variant-price">R$ 10.827 <span class="eur">(€ 1.741)</span></div>
+            <div class="muted">GOL <code>CNF↔CGH</code> + Air China <code>GRU↔MAD</code> (c/ 2 malas).</div>
+            <div class="small" style="color:var(--danger);"><strong>Pegadinha:</strong> exige troca <code>CGH↔GRU</code> + pernoite em SP na ida (~R$ 600–850 de hotel + Ubers anulam toda a economia!).</div>
+          </div>
+
+          <div class="variant-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>Variante B · 21/09 – 07/10</strong>
+              <span class="badge b-warn">Troca GRU→CGH na volta</span>
+            </div>
+            <div class="variant-price">R$ 10.936 <span class="eur">(€ 1.758)</span></div>
+            <div class="muted">LATAM <code>CNF→GRU</code> na ida (sem troca) + GOL <code>CGH→CNF</code> na volta.</div>
+            <div class="small" style="color:var(--warn);">Economiza só R$ 476 vs. Variante C, mas obriga a cruzar São Paulo com 2 malas grandes na volta (<code>GRU → CGH</code>).</div>
+          </div>
+
+          <div class="variant-card recommended">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>⭐ Variante C · 21/09 – 07/10</strong>
+              <span class="badge b-done">100% GRU · Sem troca!</span>
+            </div>
+            <div class="variant-price" style="color:var(--primary);">R$ 11.412 <span class="eur">(€ 1.835)</span></div>
+            <div class="muted"><strong>LATAM <code>CNF↔GRU</code> + Air China <code>GRU↔MAD</code></strong> (2 malas despachadas + 2 de mão inclusas na Air China).</div>
+            <div class="small" style="color:var(--primary); font-weight:650;">Recomendada se escolherem Madri: zero troca de aeroporto em SP e chega em Berlim na noite de qua 22/09 com folga total p/ Expo!</div>
+          </div>
+        </div>
+
+        <!-- PASSO A PASSO DAS 3 COMPRAS SEPARADAS (VARIANTE C) -->
+        <h3>2. Passo a Passo das 3 Compras Separadas (Variante C — 100% GRU · 2 adultos c/ 2 malas)</h3>
+        <div class="purchase-steps">
+          <div class="purchase-step">
+            <div class="purchase-step-head">
+              <span class="purchase-step-title">🛒 Compra 1 · <code>CNF ↔ GRU ↔ MAD</code></span>
+              <span class="badge b-info">Auto-transferência</span>
+            </div>
+            <div class="variant-price">R$ 11.412 <span class="eur">(€ 1.835)</span></div>
+            <div class="small" style="color:var(--text);">
+              <strong>Kiwi</strong> (ou emitir separado <strong>Azul</strong> <code>CNF↔GRU</code> c/ mala+assento grátis + <strong>Air China</strong> <code>GRU↔MAD</code>):<br>
+              • <strong>Ida (ter 21/09):</strong> <code>LA4545</code> <code>CNF→GRU</code> <strong>04:00–05:25</strong> (3h00 em GRU) → <code>CA898</code> <code>GRU→MAD</code> <strong>08:25–00:05 (+1, qua 22/09)</strong> · 10h40 direto.<br>
+              • <strong>Volta (qua 06/10 → qui 07/10):</strong> <code>CA897</code> <code>MAD→GRU</code> <strong>23:15–05:00 (+1)</strong> (4h15 em GRU) → <code>LA4650</code> <code>GRU→CNF</code> <strong>09:15–10:30</strong>.<br>
+              • <strong>Bagagem:</strong> 2 malas despachadas + 2 de mão inclusas na Air China.
+            </div>
+          </div>
+
+          <div class="purchase-step">
+            <div class="purchase-step-head">
+              <span class="purchase-step-title">🛒 Compra 2 · <code>MAD → BER</code> (Só ida)</span>
+              <span class="badge b-done">Direto · 3h00</span>
+            </div>
+            <div class="variant-price">R$ 1.924 <span class="eur">(€ 309)</span></div>
+            <div class="small" style="color:var(--text);">
+              • <strong>Data/Horário:</strong> Qua <strong>22/09/2027</strong> · <strong>20:10–23:10</strong> (3h00).<br>
+              • <strong>Voo:</strong> <strong>Iberia <code>IB787</code></strong> (direto).<br>
+              • <strong>Bagagem:</strong> 2 malas despachadas + 2 de mão inclusas!<br>
+              • <em>Nota:</em> permite descansar após o pouso 00:05 em Madri e chegar em Berlim antes do check-in principal (ajustar 1 noite extra em Berlim ou chegar cedo em 23/09).
+            </div>
+          </div>
+
+          <div class="purchase-step">
+            <div class="purchase-step-head">
+              <span class="purchase-step-title">🛒 Compra 3 · <code>ARN → MAD</code> (Só ida)</span>
+              <span class="badge b-done">Direto · 4h05</span>
+            </div>
+            <div class="variant-price">R$ 1.921 <span class="eur">(€ 309)</span></div>
+            <div class="small" style="color:var(--text);">
+              • <strong>Opção no mesmo dia (qua 06/10):</strong> <strong>Iberia <code>IB824</code></strong> <strong>14:50–18:55</strong> (4h05 · margem de <strong>4h20</strong> p/ o <code>CA897</code> das 23:15 · 2 malas desp. + 2 mão).<br>
+              • <strong>Opção mais segura (ter 05/10, 14:50–18:55):</strong> <strong>Vueling <code>VY5129</code> R$ 1.818</strong> <em>(€ 292)</em> ou <strong>Iberia <code>IB824</code> R$ 1.855</strong> <em>(€ 298)</em> — dormindo 1 noite em Madri p/ eliminar risco de atraso na conexão internacional!
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOS OCULTOS OBRIGATÓRIOS + TOTAL REAL PORTA A PORTA -->
+        <div class="hidden-costs-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">🧾 Transparência nos Custos Ocultos Obrigatórios — Total Real Porta a Porta</h3>
+            <span class="badge b-now">3 bilhetes desprotegidos · 4 despachos de mala</span>
+          </div>
+
+          <div class="hidden-costs-list">
+            <div class="parcel-row">
+              <div class="parcel-label">
+                <strong>Subtotal só passagens aéreas (Compras 1 + 2 + 3)</strong>
+                Variante C <code>R$ 11.412</code> + <code>MAD→BER</code> <code>R$ 1.924</code> + <code>ARN→MAD</code> <code>R$ 1.921</code> <em>(ou <code>R$ 15.154</code> c/ Vueling 05/10)</em>
+              </div>
+              <div class="parcel-val">
+                <span class="brl">R$ 15.257</span>
+                <span class="eur">(€ 2.453 · só voos)</span>
+              </div>
+            </div>
+            <div class="parcel-row">
+              <div class="parcel-label">
+                <strong>+ 1 noite de hotel perto de Barajas na ida (obrigatória!)</strong>
+                O voo <code>CA898</code> pousa em Madri às <strong>00:05 de qua 22/09</strong> — precisa dormir perto do aeroporto antes de seguir p/ Berlim
+              </div>
+              <div class="parcel-val">
+                <span class="brl">+~R$ 650</span>
+                <span class="eur">(€ 105)</span>
+              </div>
+            </div>
+            <div class="parcel-row">
+              <div class="parcel-label">
+                <strong>+ Marcação de assentos (casal nos trechos)</strong>
+                Air China + Iberia/Vueling + LATAM (em bilhetes separados sem benefício da categoria Azul)
+              </div>
+              <div class="parcel-val">
+                <span class="brl">+~R$ 600 – R$ 900</span>
+                <span class="eur">(€ 96 – € 145)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="parcel-total">
+            <span class="t-lbl">TOTAL REAL PORTA A PORTA (Variante C)</span>
+            <div class="t-val">
+              <span class="t-brl">~R$ 16.500 <span style="font-size:0.78em; font-weight:600;">(ou ~R$ 17.150 c/ 1 noite na volta)</span></span>
+              <span class="t-eur">(€ 2.653 · € 2.757 c/ pernoite volta) · +R$ 4.500 acima da meta &lt; R$ 12k</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VEREDITO FINAL -->
+        <div class="verdict-banner">
+          <strong>⚖️ Veredito (12/12/2026) — NÃO COMPRAR AGORA (AGUARDAR!):</strong><br>
+          Quando tiramos a oferta inviável de 23/09 e somamos os custos reais obrigatórios (hotel em Barajas pelo pouso 00:05 + assentos), a economia real de Madri (<strong>~R$ 16.500</strong> / <em>€ 2.653</em>) frente a um <strong>bilhete único protegido <code>FRA</code> + Trem ICE</strong> (<strong>~R$ 17.236 – R$ 18.236</strong> na Opção C) fica pequena demais para justificar <strong>3 bilhetes desprotegidos</strong> e <strong>4 despachos de mala</strong> com 9 meses de antecedência. Melhor seguir monitorando para a janela promocional <strong>jan–mai/2027</strong>!
+        </div>
+      </div>
+
+      <!-- COMPARATIVO PROTAGONISTA: 4 PRINCIPAIS ROTAS ATUAIS vs META FINAL R$ 12.000 -->
       <div class="card">
-        <h2>⚖️ Comparativo Base de Passagens: Chegar/Sair da Europa vs. Chegar/Sair de Berlim</h2>
+        <h2>⚖️ Comparativo Direto das 4 Rotas-Chave vs. Meta &lt; R$ 12.000 Final <code>CNF → Berlim</code> (12/12/2026 · 11h)</h2>
         <p class="muted" style="margin-top:-4px; margin-bottom:6px;">
-          Linha de base atual em <strong>09/12/2026</strong> (2 adultos c/ 2 malas + assentos · 1 EUR ≈ R$ 6,22) — separando <strong>Parcela 1 (Brasil ↔ Europa)</strong> e <strong>Parcela 2 (trecho adicional até/de Berlim)</strong>.
+          Todos os valores para <strong>2 adultos com 2 malas despachadas</strong> · Câmbio 1 EUR ≈ R$ 6,22 · <strong>Nenhuma rota bateu a meta ainda!</strong>
         </p>
 
         <div class="strategy-grid">
-          <div class="strategy-card azul">
+          <div class="strategy-card madri">
             <div class="strategy-head">
               <div>
-                <span class="badge b-info">Estratégia 1 · 2 Bilhetes Separados</span>
-                <h3 class="strategy-title" style="margin-top:6px;">🟦 Chegar por Lisboa (Azul)</h3>
+                <span class="badge b-warn">Variante C Viável (100% GRU) · 3 Bilhetes</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🇪🇸 Hub Madri (LATAM + Air China + Iberia)</h3>
               </div>
-              <span class="badge b-warn">Hoje: ~R$ 17,8k até BER</span>
+              <span class="badge b-now">~R$ 16.500 real (+R$ 4,5k meta)</span>
             </div>
 
             <div class="parcel-list">
               <div class="parcel-row">
                 <div class="parcel-label">
-                  <strong>Parcela 1 — Brasil ↔ Europa</strong>
-                  Azul <code>CNF → VCP → LIS</code> (malas + assentos R$ 0 na categoria Azul)
+                  <strong>Compra 1 — Brasil ↔ Madri (<code>CNF↔GRU↔MAD</code>)</strong>
+                  Variante C 100% GRU (<code>21/09–07/10</code> · 2 malas desp. + 2 mão) · <em>Manchete R$ 10.791 (23/09) perde Expo!</em>
                 </div>
                 <div class="parcel-val">
-                  <span class="brl">R$ 12.664</span>
-                  <span class="eur">(€ 2.036)</span>
+                  <span class="brl">R$ 11.412</span>
+                  <span class="eur">(€ 1.835)</span>
                 </div>
               </div>
               <div class="parcel-row">
                 <div class="parcel-label">
-                  <strong>Parcela 2 — Trecho adicional até/de Berlim</strong>
-                  <code>LIS ↔ BER</code> I/V direto c/ 2 malas (Ryanair R$ 5.086 ou TAP R$ 5.232)
+                  <strong>Compras 2 e 3 — Conexões Europa + Custos Ocultos</strong>
+                  <code>MAD→BER</code> Iberia (<strong>R$ 1.924</strong>) + <code>ARN→MAD</code> (<strong>R$ 1.818–1.921</strong>) + hotel Barajas (~R$ 650) + assentos (~R$ 600–900)
                 </div>
                 <div class="parcel-val">
-                  <span class="brl">+R$ 5.086 – R$ 5.232</span>
-                  <span class="eur">(€ 818 – € 841)</span>
+                  <span class="brl">+R$ 3.742 – 5.088</span>
+                  <span class="eur">(€ 601–818)</span>
                 </div>
               </div>
             </div>
 
             <div class="parcel-total">
-              <span class="t-lbl">Total atual chegada/saída Berlim</span>
+              <span class="t-lbl">Total Real Porta a Porta</span>
               <div class="t-val">
-                <span class="t-brl">R$ 17.750 – R$ 17.896</span>
-                <span class="t-eur">(€ 2.854 – € 2.877) · Meta: &lt; R$ 12k!</span>
+                <span class="t-brl">~R$ 16.500 <span style="font-size:0.78em; font-weight:600;">(R$ 15.257 só voos)</span></span>
+                <span class="t-eur">(€ 2.653 real · € 2.453 só voos) · Veredito: Aguardar!</span>
               </div>
             </div>
 
             <div class="small" style="color:var(--muted);">
-              <strong>Vantagem na Opção C:</strong> permite voltar direto de Estocolmo (<code>ARN → LIS</code> por R$ 2.757–2.814) sem Open-Jaw caro — e pode ficar excelente se emitirem <code>CNF↔LIS</code> em <strong>pontos Azul</strong> ou promoção abaixo de R$ 10–12k.
+              <strong>Por que aguardar:</strong> 3 bilhetes desprotegidos + 4 despachos de mala + chegada 00:05 em Madri por economia mínima frente ao bilhete único <code>FRA</code>+ICE.
+            </div>
+          </div>
+
+          <div class="strategy-card fra">
+            <div class="strategy-head">
+              <div>
+                <span class="badge b-info">Melhor Bilhete Único · 20/09 -11,7%!</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🇩🇪 Hub Frankfurt (<code>FRA</code>) + Trem ICE</h3>
+              </div>
+              <span class="badge b-warn">+R$ 3.836 a +R$ 4.636 da meta</span>
+            </div>
+
+            <div class="parcel-list">
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 1 — Brasil ↔ Frankfurt (<code>CNF↔FRA</code>)</strong>
+                  <code>fli</code> <code>19/09–03/10</code> e <code>20/09–04/10</code>: <strong>R$ 12.536 base</strong> → ~R$ 15,3–15,7k c/ malas+assentos
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">~R$ 15.336 – 15.736</span>
+                  <span class="eur">(€ 2.466–2.530 c/ extras)</span>
+                </div>
+              </div>
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 2 — Trem ICE do Aeroporto até Berlim</strong>
+                  <code>FRA↔BER</code> ICE I/V (~R$ 500–900) · <em>Opção C: ICE ida + <code>ARN→FRA</code> (~R$ 1,9–2,5k)</em>
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">+R$ 500 – 900</span>
+                  <span class="eur">(€ 80–145 · I/V BER)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="parcel-total">
+              <span class="t-lbl">Valor Final CNF → Berlim</span>
+              <div class="t-val">
+                <span class="t-brl">~R$ 15.836 – R$ 16.636</span>
+                <span class="t-eur">Base I/V BER (+R$ 3,8k–4,6k) · Opção C: ~R$ 17,2–18,2k</span>
+              </div>
+            </div>
+
+            <div class="small" style="color:var(--muted);">
+              <strong>Caminho #1 para a meta:</strong> data <code>20/09–04/10</code> caiu <strong>-11,7%</strong> igualando a mínima de 19/09; qualquer promo <code>CNF↔FRA</code> em ~R$ 10,5–11,4k c/ malas bate <strong>&lt; R$ 12k final</strong>!
+            </div>
+          </div>
+
+          <div class="strategy-card azul">
+            <div class="strategy-head">
+              <div>
+                <span class="badge b-info">Azul Manteve R$ 12.822 · Hub Azul</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🇵🇹 Hub Lisboa (Azul R$ 12.822 / GOL)</h3>
+              </div>
+              <span class="badge b-warn">+R$ 5.908 a +R$ 6.743 da meta</span>
+            </div>
+
+            <div class="parcel-list">
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 1 — Brasil ↔ Lisboa (<code>CNF↔LIS</code>)</strong>
+                  <strong>Azul <code>AD</code> (Kiwi <code>22/09–05/10</code>): R$ 12.822</strong> c/ malas+assentos! · <em>GOL <code>fli</code>: R$ 10.511 base (~R$ 13,1–13,5k c/ extras)</em>
+                </div>
+                <div class="parcel-val">
+                  <span class="brl" style="color:var(--primary);">R$ 12.822</span>
+                  <span class="eur">(€ 2.061 · Azul c/ tudo)</span>
+                </div>
+              </div>
+              <div class="parcel-row">
+                <div class="parcel-label">
+                  <strong>Parcela 2 — Conexões até Berlim / Opção C</strong>
+                  <code>LIS↔BER</code> I/V R$ 5.086–5.232 · <em>Opção C: <code>LIS→BER</code> (R$ 2.421+) + <code>ARN→LIS</code> (R$ 2.688)</em>
+                </div>
+                <div class="parcel-val">
+                  <span class="brl">+R$ 5.086 – 5.232</span>
+                  <span class="eur">(€ 818–841)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="parcel-total">
+              <span class="t-lbl">Valor Final CNF → Berlim</span>
+              <div class="t-val">
+                <span class="t-brl">~R$ 17.908 – R$ 18.054</span>
+                <span class="t-eur">(€ 2.879–2.903 · Azul) · GOL: ~R$ 18,2–18,7k</span>
+              </div>
+            </div>
+
+            <div class="small" style="color:var(--muted);">
+              <strong>Por que está longe de R$ 12k final:</strong> Azul manteve <strong>R$ 12.822</strong> (excelente com malas e assentos!), mas os trechos <code>LIS↔BER/ARN</code> (+R$ 5,1k) encarecem o total — só bate a meta com pontos Azul ou super queda.
             </div>
           </div>
 
           <div class="strategy-card tap">
             <div class="strategy-head">
               <div>
-                <span class="badge b-aurora">Estratégia 2 · 1 Bilhete Protegido (Preferência)</span>
-                <h3 class="strategy-title" style="margin-top:6px;">🟩 Bilhete Único até Berlim (TAP)</h3>
+                <span class="badge b-wait">Estável no Topo · 1 Bilhete (TAP)</span>
+                <h3 class="strategy-title" style="margin-top:6px;">🇩🇪 Direto até Berlim (TAP / BA)</h3>
               </div>
-              <span class="badge b-info">Conexão protegida</span>
+              <span class="badge b-warn">+R$ 9.079 a +R$ 10.279 da meta</span>
             </div>
 
             <div class="parcel-list">
               <div class="parcel-row">
                 <div class="parcel-label">
-                  <strong>Parcela 1 — Brasil ↔ Berlim (completo)</strong>
-                  TAP <code>CNF → LIS → BER</code> (base R$ 14.436 + malas + assentos; Kiwi c/ 2 malas: R$ 17.862)
+                  <strong>Parcela 1 — Brasil ↔ Berlim (<code>CNF↔BER</code>)</strong>
+                  TAP 1p LIS (Kiwi 12/12: <strong>R$ 21.079</strong> c/ 2 malas + ~R$ 1k–1,2k assentos) · <em>Alt. BA via GRU: ~R$ 16,4–16,8k</em>
                 </div>
                 <div class="parcel-val">
-                  <span class="brl">R$ 17.800 – R$ 18.400</span>
-                  <span class="eur">(€ 2.862 – € 2.958)</span>
+                  <span class="brl">R$ 21.079 – 22.279</span>
+                  <span class="eur">(€ 3.389–3.582 · TAP)</span>
                 </div>
               </div>
               <div class="parcel-row">
                 <div class="parcel-label">
-                  <strong>Parcela 2 — Trecho adicional até/de Berlim</strong>
-                  Não precisa comprar trecho separado até Berlim
+                  <strong>Parcela 2 — Conexão até Berlim / Volta Opção C</strong>
+                  <strong>R$ 0</strong> até <code>BER</code> · <em>(+ <code>ARN→BER</code> Norwegian dir. R$ 974 na Opção C)</em>
                 </div>
                 <div class="parcel-val">
-                  <span class="brl" style="color:var(--success);">R$ 0</span>
-                  <span class="eur">(já incluso)</span>
+                  <span class="brl">R$ 0 <span class="small">(+R$ 974 Op. C)</span></span>
+                  <span class="eur">(€ 0 / € 157)</span>
                 </div>
               </div>
             </div>
 
             <div class="parcel-total">
-              <span class="t-lbl">Total atual chegada/saída Berlim</span>
+              <span class="t-lbl">Valor Final CNF → Berlim</span>
               <div class="t-val">
-                <span class="t-brl">R$ 17.800 – R$ 18.400</span>
-                <span class="t-eur">(€ 2.862 – € 2.958) · Meta: &lt; R$ 12k!</span>
+                <span class="t-brl">R$ 21.079 – R$ 22.279</span>
+                <span class="t-eur">Base CNF↔BER (+R$ 9,1k–10,3k) · Opção C: R$ 22,1–23,3k</span>
               </div>
             </div>
 
             <div class="small" style="color:var(--muted);">
-              <strong>Alvo do monitoramento:</strong> conexão 100% protegida + voo direto <code>CNF ↔ LIS</code> (9h20). Se a TAP (ou parceira/Open-Jaw <code>CNF→BER / ARN→CNF</code>) cair próximo de <strong>R$ 12.000</strong> em jan–mai/2027, vence com folga!
+              <strong>Alvo do monitoramento:</strong> estável após a alta de ontem (<code>+R$ 17</code> vs. 11/12); máxima praticidade em bilhete único protegido, mas exige aguardar promoções em jan–mai/2027!
             </div>
           </div>
         </div>
@@ -1692,7 +2106,7 @@
 
       <!-- VOOS INTRA-EUROPEUS E TRENS DA OPÇÃO C -->
       <div class="card">
-        <h2>🇸🇪🇳🇴 Voos Internos &amp; Trens da Opção C (2 adultos c/ 2 malas · 08–09/12/2026)</h2>
+        <h2>🇸🇪🇳🇴 Voos Internos &amp; Trens da Opção C (2 adultos c/ 2 malas · Atualizado 12/12/2026)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1701,7 +2115,7 @@
                 <th>Modo / Companhia</th>
                 <th>Duração</th>
                 <th>Valor Casal (R$ / Ref. €)</th>
-                <th>Variação / Janela</th>
+                <th>Variação / Uso</th>
               </tr>
             </thead>
             <tbody>
@@ -1709,8 +2123,15 @@
                 <td><code>BER → ARN</code> (Berlim → Estocolmo)</td>
                 <td>✈️ Direto (Norwegian / Eurowings)</td>
                 <td>1h35</td>
-                <td class="num">R$ 1.224 – R$ 1.392<br><span class="eur">(€ 197 – € 224)</span></td>
-                <td><span class="badge b-done">C1 e C2</span></td>
+                <td class="num">R$ 1.202 – R$ 1.275<br><span class="eur">(€ 193 – € 205)</span></td>
+                <td><span class="badge b-done">C1 e C2 · caiu!</span></td>
+              </tr>
+              <tr class="highlight">
+                <td><strong><code>ARN → BER</code> (Estocolmo → Berlim)</strong></td>
+                <td>✈️ Direto (Norwegian)</td>
+                <td>1h35</td>
+                <td class="num" style="color:var(--success);">R$ 974<br><span class="eur">(€ 157 · c/ 2 malas!)</span></td>
+                <td><span class="badge b-done">Se I/V via BER</span></td>
               </tr>
               <tr>
                 <td><code>Estocolmo → Abisko</code> (Trem Noturno)</td>
@@ -1719,12 +2140,12 @@
                 <td class="num">R$ 2.000 – R$ 2.800<br><span class="eur">(€ 320 – € 450 · economiza 1 diária)</span></td>
                 <td><span class="badge b-info">Abre mai–jun/2027</span></td>
               </tr>
-              <tr class="highlight">
-                <td><strong><code>ARN → KRN</code> (Estocolmo → Kiruna)</strong> · <em>Plano B Avião!</em></td>
+              <tr>
+                <td><strong><code>ARN → KRN</code> (Estocolmo → Kiruna)</strong> · <em>Plano B Avião</em></td>
                 <td>✈️ Direto (Norwegian / SAS) + transfer Kiruna</td>
                 <td>1h35 voo + 1h10 transfer</td>
-                <td class="num">R$ 1.618 – R$ 1.812 <span class="eur">(€ 260–291)</span><br><span class="small">c/ transfer (~R$ 250): <strong>R$ 1.868</strong> (+1n hotel)</span></td>
-                <td><span class="badge b-warn">Usar se SJ &gt; R$ 2.800–3.000!</span></td>
+                <td class="num">R$ 1.618 – R$ 1.812 <span class="eur">(€ 260–291 · ref. 08/12)</span><br><span class="small">c/ transfer (~R$ 250): <strong>R$ 1.868</strong> (+1n hotel)</span></td>
+                <td><span class="badge b-warn">Se SJ &gt; R$ 2.800–3.000</span></td>
               </tr>
               <tr>
                 <td><code>Abisko ↔ Narvik</code> (Trem <em>Ofotbanen</em>)</td>
@@ -1737,15 +2158,36 @@
                 <td><code>KRN → ARN</code> (Kiruna → Estocolmo)</td>
                 <td>✈️ Direto (Norwegian / SAS)</td>
                 <td>1h35</td>
-                <td class="num">R$ 1.653 – R$ 2.119<br><span class="eur">(€ 266 – € 341)</span></td>
+                <td class="num">R$ 1.650 – R$ 1.884<br><span class="eur">(€ 265 – € 303)</span></td>
                 <td><span class="badge b-done">Variação C1</span></td>
               </tr>
               <tr class="highlight-blue">
-                <td><strong><code>EVE → OSL → ARN</code> (Narvik → Estocolmo)</strong> ✨ <em>Novo!</em></td>
+                <td><strong><code>EVE → OSL → ARN</code> (Narvik → Estocolmo)</strong></td>
                 <td>✈️ 1 parada OSL (<strong>SAS</strong>)</td>
                 <td>4h00</td>
-                <td class="num">R$ 1.988<br><span class="eur">(€ 320 · c/ 2 malas!)</span></td>
-                <td><span class="badge b-info">Variação C2 (sem voltar a Kiruna!)</span></td>
+                <td class="num">R$ 1.985 – R$ 1.992<br><span class="eur">(€ 319 – € 320 · c/ 2 malas!)</span></td>
+                <td><span class="badge b-info">Variação C2</span></td>
+              </tr>
+              <tr>
+                <td><code>MAD → BER</code> &amp; <code>ARN → MAD</code> <em>(se Hub Madri · 12/12)</em></td>
+                <td>✈️ Direto (Iberia <code>IB787</code>/<code>IB824</code> ou Vueling <code>VY5129</code> · 2 malas desp. + 2 mão)</td>
+                <td>3h00 / 4h05</td>
+                <td class="num">R$ 1.924 + R$ 1.818–1.921<br><span class="eur">(€ 309 + € 292–309 · 22/09 e 05–06/10)</span></td>
+                <td><span class="badge b-warn">Se Hub Madri</span></td>
+              </tr>
+              <tr>
+                <td><code>LIS → BER</code> &amp; <code>ARN → LIS</code> <em>(se Hub Lisboa)</em></td>
+                <td>✈️ Lufthansa/Swiss/Ryanair + Norwegian dir.</td>
+                <td>3h25–5h30 / 4h25</td>
+                <td class="num">R$ 2.421–2.653 + R$ 2.688<br><span class="eur">(€ 389–427 + € 432)</span></td>
+                <td>Se Hub Lisboa</td>
+              </tr>
+              <tr>
+                <td><code>FRA / DUS ↔ Berlim</code> <em>(se Hub Alemão)</em></td>
+                <td>🚂 <strong>DB ICE</strong> direto do aeroporto</td>
+                <td>4h00 – 4h30</td>
+                <td class="num">~R$ 500 – R$ 900 I/V<br><span class="eur">(€ 80 – € 145 · Super Sparpreis)</span></td>
+                <td>Se Hub FRA / DUS</td>
               </tr>
               <tr>
                 <td><code>Copenhague → Estocolmo</code> (Trem X2000)</td>
@@ -1753,20 +2195,6 @@
                 <td>5h15</td>
                 <td class="num">~R$ 600 – R$ 1.000<br><span class="eur">(€ 96 – € 160)</span></td>
                 <td><span class="badge b-nordic">Variação C3</span></td>
-              </tr>
-              <tr>
-                <td><code>ARN → LIS</code> (volta Estocolmo p/ Hub Azul)</td>
-                <td>✈️ Direto (TAP)</td>
-                <td>4h35</td>
-                <td class="num">R$ 2.757 – R$ 2.814<br><span class="eur">(€ 443 – € 452)</span></td>
-                <td>Se usar Hub Azul <code>CNF↔LIS</code></td>
-              </tr>
-              <tr>
-                <td><code>LIS → BER</code> (só ida) · ou <code>LIS ↔ BER</code> (I/V)</td>
-                <td>✈️ Direto (Ryanair / TAP)</td>
-                <td>3h25 – 3h45</td>
-                <td class="num">R$ 2.471–2.699 <span class="eur">(só ida)</span><br><span class="small">I/V: R$ 5.086–5.232 (€ 818–841)</span></td>
-                <td>Se usar Hub Azul <code>CNF↔LIS</code></td>
               </tr>
             </tbody>
           </table>
@@ -1871,11 +2299,12 @@
     <!-- ==================== ABA 5: CUSTOS ESTIMADOS ==================== -->
     <section id="tab-custos" class="tab-panel stack">
 
-      <div class="callout success">
+      <div class="callout">
         <div>
-          <p class="callout-title">💡 Impacto da Nova Meta de Passagens (&lt; R$ 12.000): Economia de ~R$ 6.000+ no Total!</p>
+          <p class="callout-title">🎯 Meta Final &lt; R$ 12.000 <code>CNF → Berlim</code> (12/12/2026 · 11h · Fontes 100% OK): Nenhuma Rota na Meta Ainda — Economia Potencial de ~R$ 6k+!</p>
           <p>
-            Hoje as passagens Brasil ↔ Berlim custam <strong>R$ 17.750–18.400</strong> (cotação 09/12/2026). Como vocês decidiram aguardar tarifas abaixo de <strong>R$ 12.000</strong> com ampla flexibilidade (&gt; ±2 dias), a tabela abaixo compara os <strong>dois cenários lado a lado</strong> (Passagens Atuais vs. Atingindo a Meta!). Câmbio ref.: <strong>1 EUR ≈ R$ 6,22</strong>.
+            Considerando o <strong>valor final saindo de <code>CNF</code> até chegar/sair de Berlim (<code>BER</code>)</strong> (c/ malas + conexões), <strong>nenhuma rota atingiu &lt; R$ 12.000 ainda</strong>: em <strong>Madri</strong>, a oferta manchete (R$ 10.791, 23/09) perde a Expo e a <strong>versão viável 100% GRU</strong> fecha em <strong>R$ 15.154–15.257</strong> só voos e <strong>~R$ 16.500 real porta a porta</strong> (c/ hotel Barajas + assentos · <strong>+R$ 4.500 acima</strong>); Frankfurt + ICE manteve <strong>R$ 12.536 base</strong> inclusive em 20/09–04/10 (-11,7%) → <strong>~R$ 15.836 – R$ 16.636</strong> base I/V BER (~R$ 17.236–18.236 Opção C); Lisboa (Azul <strong>R$ 12.822</strong> c/ malas/assentos / GOL R$ 10.511 base) em <strong>~R$ 17.908 – R$ 18.743</strong>; Berlim TAP segue em <strong>R$ 21.079 – R$ 22.279</strong>; e Amsterdã subiu +18,5% para R$ 21.533.
+            Aguardando a meta final <strong>&lt; R$ 12.000</strong> em jan–mai/2027 (monitorada <strong>2x/dia com resumo via Home Assistant</strong>), o orçamento total da C1 cai para <strong>R$ 43,0k – R$ 53,7k</strong>. Câmbio ref.: <strong>1 EUR ≈ R$ 6,22</strong>.
           </p>
         </div>
       </div>
@@ -1921,37 +2350,52 @@
         </div>
       </div>
 
-      <!-- BASE DE PASSAGENS (SEPARAÇÃO EUROPA vs BERLIM) -->
+      <!-- BASE DE PASSAGENS (VARREDURA 12/12/2026 — VALOR FINAL CNF→BERLIM) -->
       <div class="card">
-        <h2>✈️ Referência de Passagens: Chegar por Lisboa (Azul) vs. Direto até Berlim (TAP)</h2>
+        <h2>✈️ Referência de Passagens — Valor Final <code>CNF → Berlim</code> (12/12/2026 · 11h · Meta: &lt; R$ 12.000)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Etapa da Passagem (2 adultos c/ 2 malas + assentos)</th>
-                <th>Estratégia 1 · Chegar por Lisboa — Azul (2 bilhetes)</th>
-                <th>Estratégia 2 · Bilhete Único até Berlim — TAP (1 bilhete)</th>
+                <th>Etapa (2 adultos c/ 2 malas)</th>
+                <th>🇪🇸 Madri — Viável 100% GRU (3 bilhetes)</th>
+                <th>🇩🇪 Frankfurt — Bilhete Único + ICE</th>
+                <th>🇵🇹 Lisboa — Azul R$ 12.822 / GOL</th>
+                <th>🇩🇪 Berlim — TAP (1 bilhete)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Brasil ↔ Europa (Chegada e saída da Europa)</strong></td>
-                <td class="num">R$ 12.664 <span class="eur">(€ 2.036)</span><br><span class="small">Azul <code>CNF↔LIS</code> (malas/assentos inclusos)</span></td>
-                <td class="num">R$ 17.800 – R$ 18.400 <span class="eur">(€ 2.862 – € 2.958)</span><br><span class="small">TAP <code>CNF→LIS→BER</code> (base R$ 14.436 + extras)</span></td>
+                <td><strong>1. Brasil ↔ Hub</strong></td>
+                <td class="num">R$ 11.412 <span class="eur">(€ 1.835 · 21/09)</span><br><span class="small">LATAM+Air China c/ 2m (<em>R$ 10.791 de 23/09 perde Expo!</em>)</span></td>
+                <td class="num">~R$ 15.336 – 15.736<br><span class="small"><code>fli</code> R$ 12.536 base (19–20/09) + malas/assentos</span></td>
+                <td class="num" style="color:var(--primary);">R$ 12.822 <span class="eur">(Azul c/ tudo)</span><br><span class="small">GOL <code>fli</code> R$ 10.511 base (~R$ 13,1–13,5k c/ extras)</span></td>
+                <td class="num">R$ 21.079 – 22.279<br><span class="small">TAP Kiwi 12/12 c/ 2m (+ ~R$ 1k–1,2k assentos)</span></td>
               </tr>
               <tr>
-                <td><strong>2. Trecho adicional até/de Berlim (<code>LIS ↔ BER</code> I/V)</strong></td>
-                <td class="num">+R$ 5.086 – R$ 5.232 <span class="eur">(€ 818 – € 841)</span><br><span class="small">Ryanair/TAP direto c/ 2 malas</span></td>
-                <td class="num" style="color:var(--success);">R$ 0 <span class="eur">(já incluso)</span></td>
+                <td><strong>2. Conexão até Berlim / Custos Ocultos</strong></td>
+                <td class="num">+R$ 3.742 – 3.845 <span class="small">(voos)</span><br><span class="small">+~R$ 650 hotel Barajas + ~R$ 600–900 assentos</span></td>
+                <td class="num">+R$ 500 – 900 <span class="small">(ICE I/V BER)</span><br><span class="small">Opção C: +R$ 1,9k–2,5k (ICE + <code>ARN→FRA</code>)</span></td>
+                <td class="num">+R$ 5.086 – 5.232<br><span class="small"><code>LIS↔BER</code> ou <code>LIS→BER</code>+<code>ARN→LIS</code></span></td>
+                <td class="num">R$ 0 <span class="small">(até BER)</span><br><span class="small">Opção C: +R$ 974 (<code>ARN→BER</code>)</span></td>
               </tr>
               <tr>
-                <td><strong>TOTAL ATUAL Chegada e Saída de BERLIM</strong></td>
-                <td class="num">R$ 17.750 – R$ 17.896 <span class="eur">(€ 2.854 – € 2.877)</span></td>
-                <td class="num">R$ 17.800 – R$ 18.400 <span class="eur">(€ 2.862 – € 2.958)</span></td>
+                <td><strong>VALOR FINAL <code>CNF → Berlim</code></strong></td>
+                <td class="num"><strong>R$ 15.154 – R$ 15.257</strong> <span class="small">(só voos)</span><br><strong style="color:var(--danger);">~R$ 16.500 real</strong> <span class="eur">(€ 2.653)</span></td>
+                <td class="num"><strong>~R$ 15.836 – R$ 16.636</strong><br><span class="small">Opção C: ~R$ 17.236 – R$ 18.236</span></td>
+                <td class="num"><strong>~R$ 17.908 – R$ 18.054</strong> <span class="small">(Azul)</span><br><span class="eur">GOL: ~R$ 18.200 – R$ 18.743</span></td>
+                <td class="num"><strong>R$ 21.079 – R$ 22.279</strong><br><span class="small">Opção C: R$ 22.053 – R$ 23.253</span></td>
               </tr>
-              <tr class="highlight">
-                <td><strong>🎯 META DE COMPRA DO CASAL (Monitor 2x/dia · 10h e 22h)</strong></td>
-                <td colspan="2" class="num" style="color:var(--success);">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929)</span> · <span class="small" style="color:var(--text);">Flexibilidade ampla (&gt; ±2 dias) em 9 hubs (incl. FRA/DUS + ICE) · Economia alvo de ~R$ 6.000+!</span></td>
+              <tr>
+                <td><strong>Distância p/ Meta (&lt; R$ 12.000)</strong></td>
+                <td class="num"><span class="badge b-warn">+R$ 3.154 a +R$ 4.500</span></td>
+                <td class="num"><span class="badge b-warn">+R$ 3.836 a +R$ 4.636</span></td>
+                <td class="num"><span class="badge b-warn">+R$ 5.908 a +R$ 6.743</span></td>
+                <td class="num"><span class="badge b-now">+R$ 9.079 a +R$ 10.279</span></td>
+              </tr>
+              <tr style="background:var(--warn-soft);">
+                <td><strong>🎯 META FINAL <code>CNF → Berlim</code></strong></td>
+                <td colspan="4" class="num" style="color:var(--warn);">&lt; R$ 12.000 <span class="eur">(&lt; € 1.929)</span> · <span class="small" style="color:var(--text);"><strong>Nenhuma rota bateu a meta ainda!</strong> Fontes MCP <strong>100% OK</strong> (12/12 11h) · Monitoramento automático <strong>2x/dia (10h e 22h)</strong> com <strong>resumo via Home Assistant</strong> visando super promoções em jan–mai/2027 (especialmente <code>FRA/DUS</code> + ICE ou <code>CNF↔BER</code> direto).</span></td>
               </tr>
             </tbody>
           </table>
@@ -1974,11 +2418,11 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Voos Brasil ↔ Europa + chegada/saída Berlim (2x)</strong></td>
-                <td><span class="badge b-info">Cotação 09/12</span></td>
-                <td class="num">R$ 17.750 – R$ 18.400<br><span class="small" style="color:var(--success); font-weight:700;">Meta: &lt; R$ 12.000!</span></td>
-                <td class="eur">(€ 2.854 – € 2.958)<br><span class="small">(&lt; € 1.929 na meta)</span></td>
-                <td>Aguardando queda (monitor 2x/dia 10h e 22h · flexibilidade ampla &gt; ±2 dias em 9 hubs: <code>LIS/FRA/DUS/BER/AMS/MAD/ORY/MUC/ARN</code>)</td>
+                <td><strong>Voos <code>CNF → Berlim</code> (valor final c/ conexões · 2x)</strong></td>
+                <td><span class="badge b-warn">0 rotas na meta ainda</span></td>
+                <td class="num">R$ 15.154 – R$ 22.279<br><span class="small" style="color:var(--warn); font-weight:700;">Madri viável R$ 15,2k (~R$ 16,5k real) · FRA+ICE ~R$ 15,8–16,6k · Azul LIS ~R$ 17,9k · TAP BER R$ 21,1–22,3k · Meta: &lt; R$ 12k!</span></td>
+                <td class="eur">(€ 2.436 – € 3.582)<br><span class="small">(&lt; € 1.929 na meta)</span></td>
+                <td>Valor final saindo de <code>CNF</code> até Berlim (somando <code>CNF↔GRU</code> e <code>Hub↔BER</code>). Fontes MCP 100% OK · Monitor 2x/dia (10h/22h) c/ <strong>resumo via Home Assistant</strong>!</td>
               </tr>
               <tr>
                 <td><strong>Acréscimo Passagens / Trens no Norte (Opção C)</strong></td>
@@ -2131,9 +2575,10 @@
     function copyDecisions() {
       const st = loadState();
       const labels = {
-        'variacao-opcao-c': '1. Variação da Opção C (C1 / C2 / C3)',
-        'noites-berlim': '2. Noites em Berlim (4 ou 5 noites)',
-        'hotel-abisko': '3. Estratégia de Hotel em Abisko (banheiro privativo)'
+        'estrategia-voo-madri': '1. Estratégia de Passagens (Meta < R$ 12k Final CNF→Berlim)',
+        'variacao-opcao-c': '2. Variação da Opção C (C1 / C2 / C3)',
+        'noites-berlim': '3. Noites em Berlim (4 ou 5 noites)',
+        'hotel-abisko': '4. Estratégia de Hotel em Abisko (banheiro privativo)'
       };
       const lines = ['Resumo dos refinamentos — Maratona de Berlim 2027 + Opção C (Estocolmo/Abisko/Narvik):', ''];
       let hasAny = false;
