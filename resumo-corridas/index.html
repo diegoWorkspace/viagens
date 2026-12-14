@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>10 Anos de Corrida (2017–2026) &amp; Projeto Berlim 2027 Sub-3h</title>
-  <meta name="description" content="Retrospectiva completa de 10 anos de treinos de corrida (2017–2026) integrando Strava, Runalyze e Garmin, com análise baseada em dados para a Maratona de Berlim 2027 Sub-3h." />
+  <title>10 Anos de Corrida (2017–2026), 9× Pampulha &amp; Projeto Berlim 2027 Sub-3h</title>
+  <meta name="description" content="Retrospectiva completa de 10 anos de treinos de corrida (2017–2026) integrando Strava, Runalyze, Garmin e os 9 resultados oficiais da Volta Internacional da Pampulha, com análise para a Maratona de Berlim 2027 Sub-3h." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,6 +27,8 @@
       --blue-soft: #dbeafe;
       --amber: #d97706;
       --amber-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
       --radius: 16px;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -65,8 +67,8 @@
     }
     .nav-links { display: flex; gap: 6px; white-space: nowrap; }
     .nav-links a {
-      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 600;
-      padding: 6px 11px; border-radius: 999px; transition: background 0.15s, color 0.15s;
+      color: #cbd5e1; text-decoration: none; font-size: 0.81rem; font-weight: 600;
+      padding: 6px 10px; border-radius: 999px; transition: background 0.15s, color 0.15s;
     }
     .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
     .nav-links a.back-link { background: rgba(255,255,255,0.09); color: #fff; }
@@ -119,7 +121,7 @@
     .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
     .sec-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
     .sec-title { font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
-    .sec-desc { color: var(--ink-muted); max-width: 720px; margin-top: 6px; font-size: 0.96rem; }
+    .sec-desc { color: var(--ink-muted); max-width: 740px; margin-top: 6px; font-size: 0.96rem; }
 
     /* Cards & Grids */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
@@ -127,6 +129,7 @@
     .card-sub { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     .mt-20 { margin-top: 20px; }
 
@@ -145,7 +148,7 @@
     .era-card h3 { font-size: 1.02rem; font-weight: 800; }
     .era-card p { font-size: 0.85rem; color: var(--ink-muted); }
 
-    /* Season Mini Cards (10 years) */
+    /* Season Mini Cards */
     .seasons-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
     .season {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -163,6 +166,35 @@
     .season p { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.45; }
     .season-meta { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.71rem; color: var(--ink-soft); font-family: var(--font-mono); }
 
+    /* Pampulha Feature Section */
+    .pampulha-hero {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #f0fdfa 100%);
+      border: 1px solid #fed7aa;
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .pamp-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .pamp-stat-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 4px; }
+    .pamp-stat-val { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .pamp-stat-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 4px; }
+    .mode-pill-box {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px;
+    }
+    .mode-card {
+      background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .mode-card.m-train { border-left-color: var(--blue); }
+    .mode-card.m-fun { border-left-color: var(--purple); }
+    .mode-card h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
+    .mode-card p { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; }
+
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -178,11 +210,12 @@
     tbody tr.hl { background: #fff7ed; }
     tbody tr.hl:hover { background: #ffedd5; }
 
-    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .b-orange { background: var(--accent-soft); color: #9a3412; }
     .b-teal { background: var(--teal-soft); color: #115e59; }
     .b-blue { background: var(--blue-soft); color: #1e40af; }
     .b-amber { background: var(--amber-soft); color: #92400e; }
+    .b-purple { background: var(--purple-soft); color: #5b21b6; }
     .b-slate { background: #e2e8f0; color: #334155; }
 
     /* Controls */
@@ -268,7 +301,7 @@
       position: fixed; pointer-events: none; z-index: 100;
       background: #0f172a; color: #f8fafc; padding: 10px 13px; border-radius: 10px;
       font-size: 0.78rem; line-height: 1.45; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
-      border: 1px solid rgba(255,255,255,0.12); opacity: 0; transition: opacity 0.12s; max-width: 270px;
+      border: 1px solid rgba(255,255,255,0.12); opacity: 0; transition: opacity 0.12s; max-width: 280px;
     }
     .tooltip strong { color: #fb923c; }
 
@@ -279,21 +312,21 @@
       .seasons-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 960px) {
-      .hero-kpis { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-3, .berlin-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .hero-kpis, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .berlin-grid, .roadmap-grid, .mode-pill-box { grid-template-columns: 1fr; }
       .grid-5 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .hero { padding: 44px 18px 52px; }
       main { padding: 32px 16px 64px; }
-      .card { padding: 18px; }
+      .card, .pampulha-hero { padding: 18px; }
       .berlin-panel { padding: 22px 18px; }
-      .grid-5, .seasons-grid { grid-template-columns: 1fr; }
+      .grid-5, .seasons-grid, .grid-4 { grid-template-columns: 1fr; }
     }
     @media print {
       .topnav, .pills { display: none !important; }
       body { background: #fff; }
-      .card, .era-card, .season, .pr-card { box-shadow: none; break-inside: avoid; }
+      .card, .era-card, .season, .pr-card, .pampulha-hero { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -306,19 +339,20 @@
         <a href="../" class="back-link">&larr; Índice</a>
         <a href="#evolucao">10 Temporadas</a>
         <a href="#mensal">Mapa Mensal</a>
-        <a href="#provas">Recordes &amp; Provas</a>
-        <a href="#eficiencia">Eficiência &amp; Força</a>
-        <a href="#berlim2027">Berlim 2027 Sub-3h</a>
+        <a href="#provas">Provas</a>
+        <a href="#pampulha" style="color:#fdba74;">Pampulha (9×)</a>
+        <a href="#eficiencia">Eficiência</a>
+        <a href="#berlim2027">Berlim 2027</a>
       </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <div class="eyebrow">10 Anos de Dados · Strava + Runalyze + Garmin · Fev/2017 – Dez/2026</div>
+      <div class="eyebrow">10 Anos de Dados · Strava + Runalyze + Garmin + 9× VIP · Fev/2017 – Dez/2026</div>
       <h1>Uma Década de Corrida &amp; o Caminho para <span>Berlim Sub-3h</span></h1>
       <p class="hero-sub">
-        Do primeiro treino registrado em fevereiro de 2017 à primeira ascensão pré-pandemia (Meia de Floripa, Uphill 25K e 1º Sub-20), atravessando a reconstrução pós-2020 até a era de ouro das maratonas, Berlim 2024, recordes em Sydney 2025 e duas maratonas com base de força em 2026.
+        Do primeiro treino registrado em fevereiro de 2017 às 9 edições seguidas da Volta Internacional da Pampulha, atravessando a reconstrução pós-pandemia até a era de ouro das maratonas, Berlim 2024, recordes em Sydney 2025 e duas maratonas com base de força em 2026.
       </p>
       <div class="distance-ribbon">
         <span>✈️ Belo Horizonte → Berlim (linha reta): <strong class="mono">9.763 km</strong></span>
@@ -332,9 +366,9 @@
           <div class="kpi-note">1.735 corridas · 1.412,2 h (+39 esteiras/2020)</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Ano Recorde (Volume)</div>
-          <div class="kpi-val mono">2.683,2 km</div>
-          <div class="kpi-note">2024 · média 51,6 km/sem</div>
+          <div class="kpi-label">Tradição Pampulha</div>
+          <div class="kpi-val mono">9 / 9 edições</div>
+          <div class="kpi-note">19ª à 27ª (2017–2026) · RP 1:17:35 (199º)</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Recordes Pessoais</div>
@@ -387,7 +421,7 @@
 
       <div class="card mt-20">
         <div class="card-title">Volume Anual de Corrida (km) vs. Pace Médio Geral — 2017 a 2026</div>
-        <div class="card-sub">Cores indicam os 3 atos (âmbar: 2017–2019 · cinza: 2020–2022 · laranja/verde/azul: 2023–2026). Passe o mouse em qualquer ano para ver o detalhe completo.</div>
+        <div class="card-sub">Cores indicam os 3 atos (âmbar: 2017–2019 · cinza: 2020–2022 · roxo/laranja/verde/azul: 2023–2026). Passe o mouse em qualquer ano para ver o detalhe completo.</div>
         <div class="chart-box" id="annual-chart"></div>
       </div>
 
@@ -395,7 +429,7 @@
         <article class="season">
           <div class="season-top"><span class="year-pill era1">2017</span><span class="season-km">1.313 km</span></div>
           <h4>O Despertar</h4>
-          <p>Início em 02/02. Foi de 21:54 (jun) para 20:05 nos 5k, 41:59 nos 10k e 19ª Pampulha em 1:31:13.</p>
+          <p>Início em 02/02. Foi de 21:54 (jun) para 20:05 nos 5k, 41:59 nos 10k e 19ª Pampulha em 1:31:17.</p>
           <div class="season-meta">221 sess · 5:36/km · Strava</div>
         </article>
         <article class="season">
@@ -419,25 +453,25 @@
         <article class="season">
           <div class="season-top"><span class="year-pill era2">2021</span><span class="season-km">504 km</span></div>
           <h4>Retomada &amp; Garmin</h4>
-          <p>Zwift/virtual até set, chegada ao Garmin em 21/10 e fim de ano forte: 10k 42:49 e Pampulha 1:30:03.</p>
+          <p>Zwift/virtual até set, chegada ao Garmin em 21/10 e 22ª Pampulha Special Edition em 1:30:08 (440º).</p>
           <div class="season-meta">75 sess · 5:31/km · Híbrido</div>
         </article>
         <article class="season">
           <div class="season-top"><span class="year-pill era2">2022</span><span class="season-km">1.175 km</span></div>
           <h4>Volta ao Hábito</h4>
-          <p>1º ano cheio no Garmin, 5k 20:08, desafio de 32,5 km em Resende Costa (901 m ↑) e Pampulha 1:29:51.</p>
+          <p>1º ano cheio no Garmin, 5k 20:08, desafio de 32,5 km em Resende Costa (901 m ↑) e 23ª VIP Sub-1h30.</p>
           <div class="season-meta">159 sess · 5:51/km · 22,6 km/s</div>
         </article>
         <article class="season">
-          <div class="season-top"><span class="year-pill peak" style="background:#d97706">2023</span><span class="season-km">1.978 km</span></div>
+          <div class="season-top"><span class="year-pill peak" style="background:#7c3aed">2023</span><span class="season-km">1.978 km</span></div>
           <h4>Planilha Estruturada</h4>
-          <p>Salto de +68%, recorde anual batendo 2019, pace -37 s/km e Pampulha cai 8 min (1:21:34).</p>
+          <p>Salto de +68%, recorde anual batendo 2019, pace -37 s/km e 24ª Pampulha cai 8 min (1:21:34).</p>
           <div class="season-meta">178 sess · 5:14/km · 38,0 km/s</div>
         </article>
         <article class="season">
           <div class="season-top"><span class="year-pill peak">2024</span><span class="season-km">2.683 km</span></div>
           <h4>Berlim &amp; Recorde</h4>
-          <p>Pico histórico (342 km em ago), Meia BH 1:29:40, <strong>Berlim 3:08:32 / 3:09:49</strong> e Pampulha 1:17:32.</p>
+          <p>Pico histórico (342 km em ago), Meia BH 1:29:40, <strong>Berlim 3:08:32 / 3:09:49</strong> e 25ª VIP em 1:17:35 (199º).</p>
           <div class="season-meta">200 sess · 5:04/km · 1 Maratona</div>
         </article>
         <article class="season">
@@ -449,7 +483,7 @@
         <article class="season">
           <div class="season-top"><span class="year-pill curr">2026</span><span class="season-km">2.344 km*</span></div>
           <h4>2 Maratonas &amp; Força</h4>
-          <p>Até 14/12: superou 2025, 2 maratonas em 6 sem (3:29 e 3:16), Z1+Z2 dobrada e <strong>67 treinos de força</strong>.</p>
+          <p>Até 14/12: superou 2025, 2 maratonas em 6 sem (3:29 e 3:16), 27ª VIP em modo longão e <strong>67 força</strong>.</p>
           <div class="season-meta">192 sess · 5:16/km · 2 Maratonas</div>
         </article>
       </div>
@@ -500,7 +534,7 @@
           <div class="sec-kicker">03 · Performance em Prova (2017–2026)</div>
           <h2 class="sec-title">Progressão de Recordes e Calendário Histórico</h2>
           <p class="sec-desc">
-            Sua série na <strong>Volta Internacional da Pampulha</strong> atravessa quase uma década (19ª à 27ª edição): de <strong>1:31:13</strong> em 2017 para <strong>1:17:32</strong> em 2024 — quase 14 minutos de evolução no mesmo percurso clássico de BH.
+            Dos primeiros 5 km em 21:54 (2017) aos recordes de 2025 em Sydney (18:26 nos 5k e 38:50 nos 10k) e Meia em BH (1:27:52), passando por Berlim 2024 (3:09:49) e duas maratonas em BH em 2026.
           </p>
         </div>
       </div>
@@ -531,15 +565,15 @@
           </div>
         </div>
         <div class="pr-card">
-          <div class="pr-dist">Pampulha (~18,5k)</div>
-          <div class="pr-best">1:17:32</div>
-          <div class="pr-when">08/12/2024 · 26ª VIP (4:11/km)</div>
+          <div class="pr-dist">Pampulha (Oficial)</div>
+          <div class="pr-best">1:17:35</div>
+          <div class="pr-when">08/12/2024 · 25ª VIP (199º)</div>
           <div class="pr-hist">
-            2017: 1:31:13 · 2018: 1:31:41<br/>
-            2019: 1:54:37 (Noturna 1:15:35)<br/>
-            2021: 1:30:03 · 2022: 1:29:51<br/>
-            2023: 1:21:34 · <strong>2024: 1:17:32</strong><br/>
-            2025: 1:24:00 (27ª VIP)
+            2017: 1:31:17 · 2018: 1:31:59<br/>
+            2019: 1:54:46 (curtição)<br/>
+            2021: 1:30:08 · 2022: 1:29:58<br/>
+            2023: 1:21:34 · <strong>2024: 1:17:35</strong><br/>
+            2025: 1:24:39 · 2026: 1:32:16
           </div>
         </div>
         <div class="pr-card">
@@ -603,11 +637,96 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 4: EFICIÊNCIA, ZONAS & CROSS-TRAINING -->
+    <!-- SEÇÃO 4: ESPECIAL VOLTA INTERNACIONAL DA PAMPULHA (9 EDIÇÕES) -->
+    <section id="pampulha">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 · Tradição Anual em Belo Horizonte</div>
+          <h2 class="sec-title">Volta Internacional da Pampulha — 9 de 9 Edições (2017–2026)</h2>
+          <p class="sec-desc">
+            Presença garantida em <strong>todas as edições realizadas desde 2017</strong> (19ª à 27ª — em 2020 não houve prova). Mais do que um teste de cronômetro, a Pampulha virou um ritual de dezembro: em alguns anos o objetivo foi acelerar para RP e Top 200; em outros, rodar como longão controlado ou simplesmente curtir a festa na lagoa.
+          </p>
+        </div>
+      </div>
+
+      <div class="pampulha-hero">
+        <div class="grid-4">
+          <div class="pamp-stat">
+            <div class="pamp-stat-label">Sequência Invicta</div>
+            <div class="pamp-stat-val">9 / 9 edições</div>
+            <div class="pamp-stat-sub">19ª (2017) à 27ª (2026) · 100% de presença</div>
+          </div>
+          <div class="pamp-stat">
+            <div class="pamp-stat-label">Recorde Oficial (Líquido)</div>
+            <div class="pamp-stat-val" style="color:var(--accent)">1:17:35</div>
+            <div class="pamp-stat-sub">25ª VIP (2024) · -13min42s vs. estreia</div>
+          </div>
+          <div class="pamp-stat">
+            <div class="pamp-stat-label">Melhor Colocação</div>
+            <div class="pamp-stat-val" style="color:var(--teal)">199º Geral</div>
+            <div class="pamp-stat-sub">52º na M3539 (2024) · Top 200!</div>
+          </div>
+          <div class="pamp-stat">
+            <div class="pamp-stat-label">Voltas Oficiais na Lagoa</div>
+            <div class="pamp-stat-val">161,6 km</div>
+            <div class="pamp-stat-sub">9 largadas oficiais (~166 km no GPS)</div>
+          </div>
+        </div>
+
+        <div class="mode-pill-box">
+          <div class="mode-card">
+            <h4>🔥 Modo Competitivo / Tempo (7 edições)</h4>
+            <p>De <strong>1:31:17</strong> (2017) até o primeiro <strong>Sub-1h30</strong> em 2022 (1:29:58), o salto de -8min24s em 2023 (<strong>1:21:34</strong>) e o auge em 2024: <strong>1:17:35 · 199º Geral</strong>. Em 2025, mais um sólido <strong>1:24:39</strong> (Top 6,3% entre 10.288 homens).</p>
+          </div>
+          <div class="mode-card m-train">
+            <h4>🧭 Modo Longão Controlado (2026)</h4>
+            <p>Na <strong>27ª VIP (06/12/2026)</strong>, completou em <strong>1:32:16</strong> com <strong>FC média de apenas 160 bpm</strong> (máx. 172) — a menor frequência cardíaca registrada entre todas as edições monitoradas, mantendo a tradição em ritmo confortável.</p>
+          </div>
+          <div class="mode-card m-fun">
+            <h4>🎉 Modo Festa / Curtição (2019)</h4>
+            <p>Na <strong>21ª VIP (08/12/2019)</strong>, o cronômetro ficou em segundo plano (<strong>1:54:46</strong> · 6:23/km) — tanto que, apenas <strong>6 dias depois</strong>, você voou na mesma lagoa pela Volta Noturna em <strong>1:15:35</strong> (4:11/km)!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-title">Evolução do Tempo Líquido Oficial &amp; Frequência Cardíaca (19ª à 27ª VIP)</div>
+        <div class="card-sub">
+          Barras mais baixas = tempo mais rápido. As cores separam o propósito de cada edição (laranja/esmeralda: competitivo/RP · azul: modo longão · roxo: modo curtição), e a linha rosa mostra a FC média no relógio (evidenciando o esforço controlado de 2026).
+        </div>
+        <div class="chart-box" id="pampulha-chart"></div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-title">Tabela Oficial Consolidada — Certificados da Volta Internacional da Pampulha</div>
+        <div class="card-sub">Dados extraídos diretamente dos 9 PDFs oficiais (Yescom, Open Results e ChipTiming) cruzados com a FC registrada no Strava/Garmin.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Edição</th>
+                <th>Data</th>
+                <th class="num">Líquido</th>
+                <th class="num">Bruto</th>
+                <th class="num">Pace Ofic.</th>
+                <th class="num">Geral</th>
+                <th>Faixa Etária</th>
+                <th class="num">FC (Relógio)</th>
+                <th>Equipe</th>
+                <th>Perfil da Edição</th>
+              </tr>
+            </thead>
+            <tbody id="pampulha-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: EFICIÊNCIA, ZONAS & CROSS-TRAINING -->
     <section id="eficiencia">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">04 · Fisiologia, Biomecânica &amp; Suporte</div>
+          <div class="sec-kicker">05 · Fisiologia, Biomecânica &amp; Suporte</div>
           <h2 class="sec-title">Eficiência Aeróbica, Zonas de FC e Cross-Training (10 Anos)</h2>
           <p class="sec-desc">
             Olhando a década inteira, o grande diferencial da fase 2024–2026 em relação a 2017–2019 não foi só correr mais — foi correr com <strong>FC muito mais baixa</strong> (rodagens caíram 11,6 bpm de 2023 para 2024) e incorporar <strong>musculação regular</strong> (67 sessões em 2026).
@@ -715,11 +834,11 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 5: PROJETO BERLIM 2027 SUB-3H -->
+    <!-- SEÇÃO 6: PROJETO BERLIM 2027 SUB-3H -->
     <section id="berlim2027">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">05 · Projeção Baseada em 10 Anos de Dados</div>
+          <div class="sec-kicker">06 · Projeção Baseada em 10 Anos de Dados</div>
           <h2 class="sec-title">Projeto Maratona de Berlim 2027: É Possível Sub-3h?</h2>
           <p class="sec-desc">
             A visão de 10 anos deixa o diagnóstico ainda mais sólido: você chega para Berlim 2027 com <strong>quase 16.000 km de lastro aeróbico acumulado</strong>, durabilidade articular comprovada, recordes de velocidade já compatíveis com 2:57–2:59 e uma prova cabal nas parciais de Berlim 2024.
@@ -781,7 +900,7 @@
   <footer>
     <div class="container">
       <div>
-        <strong>Fontes &amp; Integração (02/02/2017 a 14/12/2026):</strong> 2017–2018 via backup Strava (`export_19685965.zip`); 2019–2020 via Strava + sessões exclusivas do Runalyze (`runalyze-activities.csv`); 2021 via Strava + Runalyze (jan–12 out) + Garmin Connect (21 out–dez, sem sobreposição); 2022–2026 via Garmin Connect (1.735 corridas com distância + 39 sessões de esteira sem distância em 2020).
+        <strong>Fontes &amp; Integração (02/02/2017 a 14/12/2026):</strong> 2017–2018 via Strava; 2019–2020 via Strava + Runalyze; 2021 via Strava + Runalyze (jan–12 out) + Garmin (21 out–dez); 2022–2026 via Garmin Connect; resultados oficiais da Volta Internacional da Pampulha via os 9 certificados PDF (Yescom, Open Results e ChipTiming).
       </div>
       <div>
         Ruídos pontuais de GPS (2017, 2018, 2024–2026), barômetro (30/09/2026) e passada (25/09/2022) foram filtrados nas médias e recordes.
@@ -792,7 +911,7 @@
   <div class="tooltip" id="tooltip"></div>
 
   <script>
-    const DATA = {"summary": {"totals": {"sessions": 1735, "km": 15895.9, "hours": 1412.2, "longs20": 67, "marathons": 3, "indoor2020Sess": 39, "indoor2020Hours": 28.6}, "annual": [{"year": 2017, "source": "Strava", "sessions": 221, "km": 1313.2, "hours": 122.5, "paceSec": 335.7, "pace": "5:36/km", "avgDist": 5.94, "weeklyKm": 27.7, "avgHR": 159.1, "cadence": null, "ascentM": 17612, "maxWeekKm": 53.9, "maxWeekDate": "2017-10-30", "wks50": 1, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2018, "source": "Strava", "sessions": 191, "km": 1465.3, "hours": 130.5, "paceSec": 320.6, "pace": "5:21/km", "avgDist": 7.67, "weeklyKm": 28.2, "avgHR": 165.1, "cadence": null, "ascentM": 17118, "maxWeekKm": 61.0, "maxWeekDate": "2018-08-13", "wks50": 1, "wks60": 1, "longs20": 4, "longs30": 0, "marathons": 0}, {"year": 2019, "source": "Strava+Runalyze", "sessions": 260, "km": 1790.4, "hours": 165.2, "paceSec": 332.1, "pace": "5:32/km", "avgDist": 6.89, "weeklyKm": 34.4, "avgHR": 149.9, "cadence": 166.3, "ascentM": 19174, "maxWeekKm": 60.1, "maxWeekDate": "2019-11-18", "wks50": 7, "wks60": 1, "longs20": 9, "longs30": 1, "marathons": 0}, {"year": 2020, "source": "Strava+Runalyze", "sessions": 63, "km": 376.0, "hours": 33.8, "paceSec": 323.3, "pace": "5:23/km", "avgDist": 5.97, "weeklyKm": 7.2, "avgHR": 160.8, "cadence": 166.8, "ascentM": 4558, "maxWeekKm": 47.1, "maxWeekDate": "2020-03-09", "wks50": 0, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2021, "source": "Strava+Runalyze+Garmin", "sessions": 75, "km": 503.7, "hours": 46.3, "paceSec": 331.1, "pace": "5:31/km", "avgDist": 6.72, "weeklyKm": 9.7, "avgHR": 156.0, "cadence": 167.4, "ascentM": 2869, "maxWeekKm": 37.7, "maxWeekDate": "2021-05-10", "wks50": 0, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2022, "source": "Garmin", "sessions": 159, "km": 1174.5, "hours": 114.5, "paceSec": 351.0, "pace": "5:51/km", "avgDist": 7.39, "weeklyKm": 22.6, "avgHR": 146.9, "cadence": 157.0, "ascentM": 13551, "maxWeekKm": 49.1, "maxWeekDate": "2022-09-19", "wks50": 0, "wks60": 0, "longs20": 2, "longs30": 1, "marathons": 0}, {"year": 2023, "source": "Garmin", "sessions": 178, "km": 1977.6, "hours": 172.3, "paceSec": 313.6, "pace": "5:14/km", "avgDist": 11.11, "weeklyKm": 38.0, "avgHR": 154.1, "cadence": 171.2, "ascentM": 16453, "maxWeekKm": 79.1, "maxWeekDate": "2023-05-22", "wks50": 13, "wks60": 4, "longs20": 5, "longs30": 0, "marathons": 0}, {"year": 2024, "source": "Garmin", "sessions": 200, "km": 2683.2, "hours": 226.6, "paceSec": 304.0, "pace": "5:04/km", "avgDist": 13.42, "weeklyKm": 51.6, "avgHR": 148.8, "cadence": 173.6, "ascentM": 21467, "maxWeekKm": 86.6, "maxWeekDate": "2024-09-02", "wks50": 26, "wks60": 16, "longs20": 22, "longs30": 3, "marathons": 1}, {"year": 2025, "source": "Garmin", "sessions": 196, "km": 2268.0, "hours": 194.9, "paceSec": 309.3, "pace": "5:09/km", "avgDist": 11.57, "weeklyKm": 43.6, "avgHR": 147.7, "cadence": 170.3, "ascentM": 19652, "maxWeekKm": 72.2, "maxWeekDate": "2025-03-03", "wks50": 19, "wks60": 2, "longs20": 9, "longs30": 0, "marathons": 0}, {"year": 2026, "source": "Garmin", "sessions": 192, "km": 2344.0, "hours": 205.6, "paceSec": 315.8, "pace": "5:16/km", "avgDist": 12.21, "weeklyKm": 47.2, "avgHR": 148.6, "cadence": 167.4, "ascentM": 20045, "maxWeekKm": 78.2, "maxWeekDate": "2026-06-15", "wks50": 28, "wks60": 14, "longs20": 16, "longs30": 2, "marathons": 2}], "monthly": {"2017": [{"m": 1, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 2, "km": 83.1, "sess": 15, "hours": 7.8, "pace": "5:38/km"}, {"m": 3, "km": 86.6, "sess": 14, "hours": 8.0, "pace": "5:31/km"}, {"m": 4, "km": 100.8, "sess": 19, "hours": 10.3, "pace": "6:08/km"}, {"m": 5, "km": 93.1, "sess": 16, "hours": 8.9, "pace": "5:45/km"}, {"m": 6, "km": 113.5, "sess": 21, "hours": 11.1, "pace": "5:52/km"}, {"m": 7, "km": 131.5, "sess": 26, "hours": 12.9, "pace": "5:52/km"}, {"m": 8, "km": 146.1, "sess": 28, "hours": 14.2, "pace": "5:50/km"}, {"m": 9, "km": 161.0, "sess": 28, "hours": 14.4, "pace": "5:21/km"}, {"m": 10, "km": 157.4, "sess": 17, "hours": 13.4, "pace": "5:07/km"}, {"m": 11, "km": 154.2, "sess": 24, "hours": 13.7, "pace": "5:19/km"}, {"m": 12, "km": 85.9, "sess": 13, "hours": 7.8, "pace": "5:28/km"}], "2018": [{"m": 1, "km": 115.5, "sess": 21, "hours": 11.2, "pace": "5:48/km"}, {"m": 2, "km": 128.7, "sess": 17, "hours": 10.8, "pace": "5:01/km"}, {"m": 3, "km": 159.9, "sess": 22, "hours": 14.1, "pace": "5:17/km"}, {"m": 4, "km": 87.9, "sess": 11, "hours": 7.6, "pace": "5:11/km"}, {"m": 5, "km": 172.3, "sess": 22, "hours": 15.7, "pace": "5:29/km"}, {"m": 6, "km": 162.7, "sess": 19, "hours": 13.7, "pace": "5:03/km"}, {"m": 7, "km": 129.1, "sess": 21, "hours": 10.9, "pace": "5:04/km"}, {"m": 8, "km": 171.5, "sess": 17, "hours": 14.3, "pace": "5:00/km"}, {"m": 9, "km": 110.9, "sess": 14, "hours": 11.4, "pace": "6:09/km"}, {"m": 10, "km": 70.1, "sess": 12, "hours": 6.4, "pace": "5:27/km"}, {"m": 11, "km": 76.6, "sess": 8, "hours": 7.2, "pace": "5:40/km"}, {"m": 12, "km": 79.9, "sess": 7, "hours": 7.3, "pace": "5:28/km"}], "2019": [{"m": 1, "km": 117.0, "sess": 20, "hours": 12.8, "pace": "6:33/km"}, {"m": 2, "km": 136.1, "sess": 22, "hours": 12.7, "pace": "5:37/km"}, {"m": 3, "km": 180.0, "sess": 24, "hours": 16.2, "pace": "5:24/km"}, {"m": 4, "km": 209.1, "sess": 23, "hours": 18.9, "pace": "5:25/km"}, {"m": 5, "km": 138.0, "sess": 19, "hours": 12.7, "pace": "5:32/km"}, {"m": 6, "km": 141.9, "sess": 22, "hours": 12.6, "pace": "5:20/km"}, {"m": 7, "km": 175.0, "sess": 30, "hours": 16.4, "pace": "5:38/km"}, {"m": 8, "km": 190.7, "sess": 27, "hours": 18.4, "pace": "5:48/km"}, {"m": 9, "km": 136.2, "sess": 18, "hours": 12.5, "pace": "5:29/km"}, {"m": 10, "km": 136.1, "sess": 21, "hours": 11.7, "pace": "5:09/km"}, {"m": 11, "km": 152.2, "sess": 24, "hours": 13.4, "pace": "5:16/km"}, {"m": 12, "km": 78.0, "sess": 10, "hours": 6.8, "pace": "5:16/km"}], "2020": [{"m": 1, "km": 78.4, "sess": 14, "hours": 7.1, "pace": "5:27/km"}, {"m": 2, "km": 67.0, "sess": 11, "hours": 6.0, "pace": "5:21/km"}, {"m": 3, "km": 72.1, "sess": 12, "hours": 6.4, "pace": "5:19/km"}, {"m": 4, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 5, "km": 20.7, "sess": 5, "hours": 2.1, "pace": "6:11/km"}, {"m": 6, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 7, "km": 31.8, "sess": 5, "hours": 3.0, "pace": "5:35/km"}, {"m": 8, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 9, "km": 14.1, "sess": 3, "hours": 1.3, "pace": "5:25/km"}, {"m": 10, "km": 8.2, "sess": 1, "hours": 0.8, "pace": "5:54/km"}, {"m": 11, "km": 60.3, "sess": 9, "hours": 5.0, "pace": "4:58/km"}, {"m": 12, "km": 23.3, "sess": 3, "hours": 2.1, "pace": "5:25/km"}], "2021": [{"m": 1, "km": 42.2, "sess": 5, "hours": 4.0, "pace": "5:41/km"}, {"m": 2, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 3, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 4, "km": 38.5, "sess": 6, "hours": 3.6, "pace": "5:32/km"}, {"m": 5, "km": 84.4, "sess": 10, "hours": 7.7, "pace": "5:28/km"}, {"m": 6, "km": 58.9, "sess": 9, "hours": 5.4, "pace": "5:29/km"}, {"m": 7, "km": 33.4, "sess": 6, "hours": 3.0, "pace": "5:19/km"}, {"m": 8, "km": 24.4, "sess": 4, "hours": 2.1, "pace": "5:05/km"}, {"m": 9, "km": 39.2, "sess": 7, "hours": 3.6, "pace": "5:29/km"}, {"m": 10, "km": 42.7, "sess": 7, "hours": 3.7, "pace": "5:10/km"}, {"m": 11, "km": 82.6, "sess": 13, "hours": 8.0, "pace": "5:50/km"}, {"m": 12, "km": 57.3, "sess": 8, "hours": 5.4, "pace": "5:38/km"}], "2022": [{"m": 1, "km": 58.1, "sess": 12, "hours": 6.4, "pace": "6:37/km"}, {"m": 2, "km": 111.0, "sess": 18, "hours": 10.6, "pace": "5:43/km"}, {"m": 3, "km": 149.0, "sess": 24, "hours": 14.5, "pace": "5:50/km"}, {"m": 4, "km": 48.6, "sess": 9, "hours": 4.7, "pace": "5:51/km"}, {"m": 5, "km": 63.4, "sess": 7, "hours": 5.8, "pace": "5:30/km"}, {"m": 6, "km": 127.6, "sess": 16, "hours": 13.4, "pace": "6:17/km"}, {"m": 7, "km": 41.6, "sess": 7, "hours": 4.1, "pace": "5:56/km"}, {"m": 8, "km": 124.5, "sess": 18, "hours": 12.2, "pace": "5:53/km"}, {"m": 9, "km": 101.8, "sess": 11, "hours": 9.1, "pace": "5:23/km"}, {"m": 10, "km": 153.5, "sess": 16, "hours": 14.5, "pace": "5:41/km"}, {"m": 11, "km": 125.6, "sess": 13, "hours": 11.3, "pace": "5:24/km"}, {"m": 12, "km": 69.9, "sess": 8, "hours": 7.8, "pace": "6:42/km"}], "2023": [{"m": 1, "km": 120.9, "sess": 13, "hours": 10.5, "pace": "5:13/km"}, {"m": 2, "km": 133.6, "sess": 12, "hours": 11.7, "pace": "5:17/km"}, {"m": 3, "km": 198.4, "sess": 17, "hours": 17.0, "pace": "5:08/km"}, {"m": 4, "km": 204.5, "sess": 18, "hours": 17.5, "pace": "5:08/km"}, {"m": 5, "km": 237.8, "sess": 17, "hours": 20.3, "pace": "5:08/km"}, {"m": 6, "km": 166.4, "sess": 13, "hours": 14.1, "pace": "5:05/km"}, {"m": 7, "km": 10.1, "sess": 1, "hours": 1.0, "pace": "5:55/km"}, {"m": 8, "km": 152.5, "sess": 17, "hours": 13.6, "pace": "5:22/km"}, {"m": 9, "km": 185.7, "sess": 19, "hours": 16.1, "pace": "5:12/km"}, {"m": 10, "km": 237.6, "sess": 19, "hours": 21.2, "pace": "5:21/km"}, {"m": 11, "km": 184.4, "sess": 20, "hours": 16.2, "pace": "5:15/km"}, {"m": 12, "km": 145.7, "sess": 12, "hours": 13.1, "pace": "5:24/km"}], "2024": [{"m": 1, "km": 190.9, "sess": 17, "hours": 16.9, "pace": "5:20/km"}, {"m": 2, "km": 210.0, "sess": 17, "hours": 18.6, "pace": "5:19/km"}, {"m": 3, "km": 214.9, "sess": 17, "hours": 18.4, "pace": "5:09/km"}, {"m": 4, "km": 225.0, "sess": 18, "hours": 19.1, "pace": "5:06/km"}, {"m": 5, "km": 246.1, "sess": 17, "hours": 20.8, "pace": "5:04/km"}, {"m": 6, "km": 253.5, "sess": 19, "hours": 21.1, "pace": "4:59/km"}, {"m": 7, "km": 284.6, "sess": 17, "hours": 23.0, "pace": "4:51/km"}, {"m": 8, "km": 341.7, "sess": 18, "hours": 28.2, "pace": "4:57/km"}, {"m": 9, "km": 283.4, "sess": 17, "hours": 23.1, "pace": "4:54/km"}, {"m": 10, "km": 118.6, "sess": 12, "hours": 10.3, "pace": "5:13/km"}, {"m": 11, "km": 156.2, "sess": 16, "hours": 13.6, "pace": "5:14/km"}, {"m": 12, "km": 158.2, "sess": 15, "hours": 13.3, "pace": "5:03/km"}], "2025": [{"m": 1, "km": 237.2, "sess": 20, "hours": 20.1, "pace": "5:05/km"}, {"m": 2, "km": 201.8, "sess": 19, "hours": 17.1, "pace": "5:05/km"}, {"m": 3, "km": 168.8, "sess": 15, "hours": 14.6, "pace": "5:12/km"}, {"m": 4, "km": 198.5, "sess": 18, "hours": 16.7, "pace": "5:03/km"}, {"m": 5, "km": 182.0, "sess": 14, "hours": 15.4, "pace": "5:05/km"}, {"m": 6, "km": 198.1, "sess": 17, "hours": 17.0, "pace": "5:09/km"}, {"m": 7, "km": 202.6, "sess": 16, "hours": 17.3, "pace": "5:07/km"}, {"m": 8, "km": 203.2, "sess": 19, "hours": 17.7, "pace": "5:13/km"}, {"m": 9, "km": 163.0, "sess": 13, "hours": 14.4, "pace": "5:18/km"}, {"m": 10, "km": 207.2, "sess": 17, "hours": 18.1, "pace": "5:14/km"}, {"m": 11, "km": 154.8, "sess": 14, "hours": 13.7, "pace": "5:19/km"}, {"m": 12, "km": 150.8, "sess": 14, "hours": 12.8, "pace": "5:05/km"}], "2026": [{"m": 1, "km": 175.3, "sess": 16, "hours": 16.0, "pace": "5:28/km"}, {"m": 2, "km": 235.6, "sess": 19, "hours": 21.1, "pace": "5:22/km"}, {"m": 3, "km": 272.1, "sess": 20, "hours": 24.4, "pace": "5:23/km"}, {"m": 4, "km": 193.6, "sess": 19, "hours": 17.1, "pace": "5:19/km"}, {"m": 5, "km": 245.1, "sess": 18, "hours": 21.1, "pace": "5:10/km"}, {"m": 6, "km": 300.4, "sess": 20, "hours": 25.5, "pace": "5:05/km"}, {"m": 7, "km": 117.4, "sess": 12, "hours": 10.1, "pace": "5:09/km"}, {"m": 8, "km": 227.8, "sess": 18, "hours": 19.8, "pace": "5:14/km"}, {"m": 9, "km": 134.6, "sess": 14, "hours": 11.3, "pace": "5:02/km"}, {"m": 10, "km": 205.0, "sess": 15, "hours": 17.8, "pace": "5:13/km"}, {"m": 11, "km": 131.0, "sess": 11, "hours": 11.8, "pace": "5:25/km"}, {"m": 12, "km": 106.0, "sess": 10, "hours": 9.5, "pace": "5:24/km"}]}}, "berlinLaps": [[1, 279, 136], [2, 275, 148], [3, 274, 149], [4, 268, 151], [5, 266, 152], [6, 260, 154], [7, 266, 153], [8, 264, 156], [9, 265, 155], [10, 269, 155], [11, 260, 156], [12, 267, 155], [13, 268, 155], [14, 266, 154], [15, 271, 154], [16, 266, 158], [17, 268, 157], [18, 267, 156], [19, 269, 158], [20, 268, 159], [21, 274, 156], [22, 262, 157], [23, 274, 159], [24, 268, 158], [25, 269, 164], [26, 335, 148], [27, 265, 160], [28, 266, 166], [29, 270, 165], [30, 271, 166], [31, 270, 161], [32, 269, 159], [33, 266, 162], [34, 256, 164], [35, 259, 168], [36, 259, 169], [37, 255, 171], [38, 252, 170], [39, 258, 169], [40, 256, 169], [41, 256, 171], [42, 255, 171], [43, 239, 171]], "multisport": [{"year": 2017, "totalHours": 129.4, "runHours": 122.5, "bikeHours": 0.7, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 6.2, "activeDays": 176, "src": "Strava"}, {"year": 2018, "totalHours": 211.0, "runHours": 130.5, "bikeHours": 72.0, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 8.5, "activeDays": 195, "src": "Strava"}, {"year": 2019, "totalHours": 200.3, "runHours": 165.2, "bikeHours": 33.4, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 1.7, "activeDays": 208, "src": "Strava+Runalyze"}, {"year": 2020, "totalHours": 107.2, "runHours": 62.4, "bikeHours": 44.1, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 0.7, "activeDays": 117, "src": "Strava+Runalyze*"}, {"year": 2021, "totalHours": 75.7, "runHours": 46.3, "bikeHours": 28.2, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 1.2, "activeDays": 74, "src": "Strava+Garmin"}, {"year": 2022, "totalHours": 132.4, "runHours": 115.1, "bikeHours": 9.3, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 8.0, "activeDays": 159, "src": "Garmin"}, {"year": 2023, "totalHours": 188.0, "runHours": 172.3, "bikeHours": 0.0, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 15.7, "activeDays": 176, "src": "Garmin"}, {"year": 2024, "totalHours": 331.4, "runHours": 226.6, "bikeHours": 84.6, "strengthHours": 0.8, "strengthSess": 2, "otherHours": 19.5, "activeDays": 302, "src": "Garmin"}, {"year": 2025, "totalHours": 328.3, "runHours": 194.9, "bikeHours": 75.9, "strengthHours": 44.0, "strengthSess": 44, "otherHours": 13.5, "activeDays": 291, "src": "Garmin"}, {"year": 2026, "totalHours": 365.5, "runHours": 205.6, "bikeHours": 69.2, "strengthHours": 67.0, "strengthSess": 67, "otherHours": 23.6, "activeDays": 286, "src": "Garmin (até 14/12)"}], "races": [{"date": "25/06/2017", "year": 2017, "group": "2017-2019", "name": "Circuito das Estações (5 km)", "dist": "5,02 km", "time": "21:54", "pace": "4:22/km", "hr": "187 / 196", "asc": "32 m", "tag": "5k"}, {"date": "12/11/2017", "year": 2017, "group": "2017-2019", "name": "10 km (BH)", "dist": "10,03 km", "time": "41:59", "pace": "4:11/km", "hr": "181 / 189", "asc": "139 m", "tag": "10k"}, {"date": "15/11/2017", "year": 2017, "group": "2017-2019", "name": "5 km (BH)", "dist": "4,97 km", "time": "20:05", "pace": "4:03/km", "hr": "183 / 194", "asc": "33 m", "tag": "5k"}, {"date": "03/12/2017", "year": 2017, "group": "2017-2019", "name": "19ª Volta Internacional da Pampulha", "dist": "17,96 km", "time": "1:31:13", "pace": "5:05/km", "hr": "176 / —", "asc": "—", "tag": "18k"}, {"date": "08/04/2018", "year": 2018, "group": "2017-2019", "name": "Corrida Miami (10 km)", "dist": "10,26 km", "time": "43:32", "pace": "4:15/km", "hr": "181 / 192", "asc": "61 m", "tag": "10k"}, {"date": "21/04/2018", "year": 2018, "group": "2017-2019", "name": "Volta Noturna da Lagoa (18 km)", "dist": "18,05 km", "time": "1:20:31", "pace": "4:28/km", "hr": "181 / 205", "asc": "154 m", "tag": "18k"}, {"date": "06/05/2018", "year": 2018, "group": "2017-2019", "name": "Wings for Life 2018", "dist": "28,51 km", "time": "2:19:51", "pace": "4:54/km", "hr": "177 / 188", "asc": "324 m", "tag": "longo"}, {"date": "03/06/2018", "year": 2018, "group": "2017-2019", "name": "Meia de Floripa (RP da 1ª Era)", "dist": "21,25 km", "time": "1:32:31", "pace": "4:21/km", "hr": "178 / —", "asc": "198 m", "tag": "21k", "highlight": true}, {"date": "24/06/2018", "year": 2018, "group": "2017-2019", "name": "Meia Internacional de BH", "dist": "21,13 km", "time": "1:36:19", "pace": "4:34/km", "hr": "171 / —", "asc": "226 m", "tag": "21k"}, {"date": "30/07/2018", "year": 2018, "group": "2017-2019", "name": "RP 5 km — 1º Sub-20 oficial", "dist": "5,01 km", "time": "19:47", "pace": "3:57/km", "hr": "182 / 191", "asc": "41 m", "tag": "5k"}, {"date": "26/08/2018", "year": 2018, "group": "2017-2019", "name": "21K ASICS", "dist": "21,24 km", "time": "1:36:41", "pace": "4:33/km", "hr": "—", "asc": "168 m", "tag": "21k"}, {"date": "09/12/2018", "year": 2018, "group": "2017-2019", "name": "20ª Volta Internacional da Pampulha", "dist": "18,53 km", "time": "1:31:41", "pace": "4:57/km", "hr": "—", "asc": "127 m", "tag": "18k"}, {"date": "05/05/2019", "year": 2019, "group": "2017-2019", "name": "Wings for Life 2019", "dist": "25,66 km", "time": "2:07:30", "pace": "4:58/km", "hr": "— / 190", "asc": "64 m", "tag": "longo"}, {"date": "02/06/2019", "year": 2019, "group": "2017-2019", "name": "Meia de BH", "dist": "21,13 km", "time": "1:39:35", "pace": "4:43/km", "hr": "— / 191", "asc": "90 m", "tag": "21k"}, {"date": "31/08/2019", "year": 2019, "group": "2017-2019", "name": "Uphill Challenger 25K (Serra do Rio do Rastro)", "dist": "25,38 km", "time": "2:41:40", "pace": "6:22/km", "hr": "— / 193", "asc": "1.353 m", "tag": "longo", "highlight": true}, {"date": "02/10/2019", "year": 2019, "group": "2017-2019", "name": "5 km forte (BH)", "dist": "5,04 km", "time": "19:36", "pace": "3:53/km", "hr": "— / 192", "asc": "8 m", "tag": "5k"}, {"date": "06/10/2019", "year": 2019, "group": "2017-2019", "name": "Corrida do Cruzeiro (10 km)", "dist": "10,01 km", "time": "41:06", "pace": "4:06/km", "hr": "— / 190", "asc": "25 m", "tag": "10k"}, {"date": "12/10/2019", "year": 2019, "group": "2017-2019", "name": "Corrida do Doze (12 km)", "dist": "11,96 km", "time": "48:06", "pace": "4:01/km", "hr": "170 / 189", "asc": "90 m", "tag": "outros"}, {"date": "08/12/2019", "year": 2019, "group": "2017-2019", "name": "21ª Volta Internacional da Pampulha", "dist": "18,50 km", "time": "1:54:37", "pace": "6:12/km", "hr": "— / 183", "asc": "110 m", "tag": "18k"}, {"date": "14/12/2019", "year": 2019, "group": "2017-2019", "name": "Volta Noturna na Lagoa (18,1 km)", "dist": "18,06 km", "time": "1:15:35", "pace": "4:11/km", "hr": "— / 203", "asc": "71 m", "tag": "18k", "highlight": true}, {"date": "05/12/2021", "year": 2021, "group": "2020-2023", "name": "Prova 10 km (BH)", "dist": "10,01 km", "time": "42:49", "pace": "4:17/km", "hr": "176 / 195", "asc": "64 m", "tag": "10k"}, {"date": "12/12/2021", "year": 2021, "group": "2020-2023", "name": "23ª Volta Internacional da Pampulha", "dist": "18,51 km", "time": "1:30:03", "pace": "4:52/km", "hr": "184 / 199", "asc": "147 m", "tag": "18k"}, {"date": "10/04/2022", "year": 2022, "group": "2020-2023", "name": "Prova 5 km (Nova Lima)", "dist": "5,11 km", "time": "20:08", "pace": "3:56/km", "hr": "180 / 191", "asc": "67 m", "tag": "5k"}, {"date": "25/09/2022", "year": 2022, "group": "2020-2023", "name": "Desafio 32,5 km (Resende Costa)", "dist": "32,45 km", "time": "2:44:49", "pace": "5:05/km", "hr": "154 / —", "asc": "901 m", "tag": "longo"}, {"date": "11/12/2022", "year": 2022, "group": "2020-2023", "name": "24ª Volta Internacional da Pampulha", "dist": "18,59 km", "time": "1:29:51", "pace": "4:50/km", "hr": "170 / 193", "asc": "146 m", "tag": "18k"}, {"date": "16/04/2023", "year": 2023, "group": "2020-2023", "name": "Cat's Run (5 km Sub-20)", "dist": "5,05 km", "time": "19:56", "pace": "3:57/km", "hr": "183 / 192", "asc": "56 m", "tag": "5k"}, {"date": "21/04/2023", "year": 2023, "group": "2020-2023", "name": "Volta Oficial da Contorno", "dist": "11,88 km", "time": "57:49", "pace": "4:52/km", "hr": "166 / 182", "asc": "248 m", "tag": "outros"}, {"date": "25/06/2023", "year": 2023, "group": "2020-2023", "name": "Meia Maratona (BH)", "dist": "21,12 km", "time": "1:41:34", "pace": "4:49/km", "hr": "162 / —", "asc": "226 m", "tag": "21k"}, {"date": "01/10/2023", "year": 2023, "group": "2020-2023", "name": "Prova 10 km (BH)", "dist": "10,06 km", "time": "41:51", "pace": "4:10/km", "hr": "173 / 188", "asc": "104 m", "tag": "10k"}, {"date": "10/12/2023", "year": 2023, "group": "2020-2023", "name": "25ª Volta Internacional da Pampulha", "dist": "18,52 km", "time": "1:21:34", "pace": "4:24/km", "hr": "167 / 184", "asc": "149 m", "tag": "18k"}, {"date": "13/04/2024", "year": 2024, "group": "2024", "name": "Prova 5 km (BH)", "dist": "5,04 km", "time": "19:14", "pace": "3:49/km", "hr": "187 / 197", "asc": "63 m", "tag": "5k"}, {"date": "30/06/2024", "year": 2024, "group": "2024", "name": "Meia Maratona de BH — 1º Sub-1h30", "dist": "21,18 km", "time": "1:29:40", "pace": "4:14/km", "hr": "164 / 176", "asc": "189 m", "tag": "21k"}, {"date": "29/09/2024", "year": 2024, "group": "2024", "name": "Berlin Marathon 2024 — RP Maratona", "dist": "42,69 km", "time": "3:08:32 (3:09:49)", "pace": "4:25/km", "hr": "159 / 177", "asc": "197 m", "tag": "42k", "highlight": true}, {"date": "01/12/2024", "year": 2024, "group": "2024", "name": "Prova ~10 km (BH)", "dist": "9,85 km", "time": "40:58", "pace": "4:10/km", "hr": "178 / 199", "asc": "191 m", "tag": "10k"}, {"date": "08/12/2024", "year": 2024, "group": "2024", "name": "26ª Volta Internacional da Pampulha — RP", "dist": "18,54 km", "time": "1:17:32", "pace": "4:11/km", "hr": "172 / 183", "asc": "116 m", "tag": "18k", "highlight": true}, {"date": "09/02/2025", "year": 2025, "group": "2025", "name": "Prova 21 km (BH)", "dist": "21,08 km", "time": "1:29:50", "pace": "4:16/km", "hr": "167 / 182", "asc": "137 m", "tag": "21k"}, {"date": "30/03/2025", "year": 2025, "group": "2025", "name": "Prova 10 km (BH) — 1º Sub-40", "dist": "10,06 km", "time": "39:36", "pace": "3:56/km", "hr": "182 / 192", "asc": "78 m", "tag": "10k"}, {"date": "01/06/2025", "year": 2025, "group": "2025", "name": "Prova 21 km (BH) — RP Meia Maratona", "dist": "21,16 km", "time": "1:27:52 (1:28:03)", "pace": "4:09/km", "hr": "172 / 188", "asc": "205 m", "tag": "21k", "highlight": true}, {"date": "30/08/2025", "year": 2025, "group": "2025", "name": "Sydney 5 km — RP 5k", "dist": "5,10 km", "time": "19:01 (5k: 18:26)", "pace": "3:44/km", "hr": "171 / 185", "asc": "142 m", "tag": "5k", "highlight": true}, {"date": "31/08/2025", "year": 2025, "group": "2025", "name": "Sydney 10 km — RP 10k (dia seguinte!)", "dist": "10,06 km", "time": "38:56 (10k: 38:50)", "pace": "3:52/km", "hr": "163 / 177", "asc": "254 m", "tag": "10k", "highlight": true}, {"date": "07/12/2025", "year": 2025, "group": "2025", "name": "27ª Volta Internacional da Pampulha", "dist": "18,63 km", "time": "1:24:00", "pace": "4:31/km", "hr": "171 / 182", "asc": "137 m", "tag": "18k"}, {"date": "31/12/2025", "year": 2025, "group": "2025", "name": "São Silvestre 100 (São Paulo)", "dist": "15,32 km", "time": "1:11:52", "pace": "4:41/km", "hr": "174 / 185", "asc": "395 m", "tag": "outros"}, {"date": "17/05/2026", "year": 2026, "group": "2026", "name": "Maratona Oficial de Belo Horizonte", "dist": "42,36 km", "time": "3:29:37 (3:28:51)", "pace": "4:57/km", "hr": "161 / 184", "asc": "280 m", "tag": "42k"}, {"date": "28/06/2026", "year": 2026, "group": "2026", "name": "Maratona / Prova 42 km (BH) — 42 dias depois", "dist": "42,25 km", "time": "3:16:26 (3:16:16)", "pace": "4:39/km", "hr": "165 / 185", "asc": "329 m", "tag": "42k", "highlight": true}, {"date": "12/07/2026", "year": 2026, "group": "2026", "name": "Prova 10 km (BH)", "dist": "10,07 km", "time": "42:47 (10k: 42:37)", "pace": "4:15/km", "hr": "174 / 189", "asc": "89 m", "tag": "10k"}, {"date": "26/09/2026", "year": 2026, "group": "2026", "name": "Prova 5 km (BH)", "dist": "5,22 km", "time": "20:15 (5k: 19:31)", "pace": "3:53/km", "hr": "174 / 188", "asc": "30 m", "tag": "5k"}, {"date": "27/09/2026", "year": 2026, "group": "2026", "name": "Prova ~10 km (BH) — dobradinha", "dist": "9,76 km", "time": "42:46", "pace": "4:23/km", "hr": "168 / 184", "asc": "99 m", "tag": "10k"}, {"date": "13/12/2026", "year": 2026, "group": "2026", "name": "Prova ~10 km (BH)", "dist": "9,71 km", "time": "42:02", "pace": "4:20/km", "hr": "180 / 195", "asc": "191 m", "tag": "10k"}]};
+    const DATA = {"summary": {"totals": {"sessions": 1735, "km": 15895.9, "hours": 1412.2, "longs20": 67, "marathons": 3, "indoor2020Sess": 39, "indoor2020Hours": 28.6}, "annual": [{"year": 2017, "source": "Strava", "sessions": 221, "km": 1313.2, "hours": 122.5, "paceSec": 335.7, "pace": "5:36/km", "avgDist": 5.94, "weeklyKm": 27.7, "avgHR": 159.1, "cadence": null, "ascentM": 17612, "maxWeekKm": 53.9, "maxWeekDate": "2017-10-30", "wks50": 1, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2018, "source": "Strava", "sessions": 191, "km": 1465.3, "hours": 130.5, "paceSec": 320.6, "pace": "5:21/km", "avgDist": 7.67, "weeklyKm": 28.2, "avgHR": 165.1, "cadence": null, "ascentM": 17118, "maxWeekKm": 61.0, "maxWeekDate": "2018-08-13", "wks50": 1, "wks60": 1, "longs20": 4, "longs30": 0, "marathons": 0}, {"year": 2019, "source": "Strava+Runalyze", "sessions": 260, "km": 1790.4, "hours": 165.2, "paceSec": 332.1, "pace": "5:32/km", "avgDist": 6.89, "weeklyKm": 34.4, "avgHR": 149.9, "cadence": 166.3, "ascentM": 19174, "maxWeekKm": 60.1, "maxWeekDate": "2019-11-18", "wks50": 7, "wks60": 1, "longs20": 9, "longs30": 1, "marathons": 0}, {"year": 2020, "source": "Strava+Runalyze", "sessions": 63, "km": 376.0, "hours": 33.8, "paceSec": 323.3, "pace": "5:23/km", "avgDist": 5.97, "weeklyKm": 7.2, "avgHR": 160.8, "cadence": 166.8, "ascentM": 4558, "maxWeekKm": 47.1, "maxWeekDate": "2020-03-09", "wks50": 0, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2021, "source": "Strava+Runalyze+Garmin", "sessions": 75, "km": 503.7, "hours": 46.3, "paceSec": 331.1, "pace": "5:31/km", "avgDist": 6.72, "weeklyKm": 9.7, "avgHR": 156.0, "cadence": 167.4, "ascentM": 2869, "maxWeekKm": 37.7, "maxWeekDate": "2021-05-10", "wks50": 0, "wks60": 0, "longs20": 0, "longs30": 0, "marathons": 0}, {"year": 2022, "source": "Garmin", "sessions": 159, "km": 1174.5, "hours": 114.5, "paceSec": 351.0, "pace": "5:51/km", "avgDist": 7.39, "weeklyKm": 22.6, "avgHR": 146.9, "cadence": 157.0, "ascentM": 13551, "maxWeekKm": 49.1, "maxWeekDate": "2022-09-19", "wks50": 0, "wks60": 0, "longs20": 2, "longs30": 1, "marathons": 0}, {"year": 2023, "source": "Garmin", "sessions": 178, "km": 1977.6, "hours": 172.3, "paceSec": 313.6, "pace": "5:14/km", "avgDist": 11.11, "weeklyKm": 38.0, "avgHR": 154.1, "cadence": 171.2, "ascentM": 16453, "maxWeekKm": 79.1, "maxWeekDate": "2023-05-22", "wks50": 13, "wks60": 4, "longs20": 5, "longs30": 0, "marathons": 0}, {"year": 2024, "source": "Garmin", "sessions": 200, "km": 2683.2, "hours": 226.6, "paceSec": 304.0, "pace": "5:04/km", "avgDist": 13.42, "weeklyKm": 51.6, "avgHR": 148.8, "cadence": 173.6, "ascentM": 21467, "maxWeekKm": 86.6, "maxWeekDate": "2024-09-02", "wks50": 26, "wks60": 16, "longs20": 22, "longs30": 3, "marathons": 1}, {"year": 2025, "source": "Garmin", "sessions": 196, "km": 2268.0, "hours": 194.9, "paceSec": 309.3, "pace": "5:09/km", "avgDist": 11.57, "weeklyKm": 43.6, "avgHR": 147.7, "cadence": 170.3, "ascentM": 19652, "maxWeekKm": 72.2, "maxWeekDate": "2025-03-03", "wks50": 19, "wks60": 2, "longs20": 9, "longs30": 0, "marathons": 0}, {"year": 2026, "source": "Garmin", "sessions": 192, "km": 2344.0, "hours": 205.6, "paceSec": 315.8, "pace": "5:16/km", "avgDist": 12.21, "weeklyKm": 47.2, "avgHR": 148.6, "cadence": 167.4, "ascentM": 20045, "maxWeekKm": 78.2, "maxWeekDate": "2026-06-15", "wks50": 28, "wks60": 14, "longs20": 16, "longs30": 2, "marathons": 2}], "monthly": {"2017": [{"m": 1, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 2, "km": 83.1, "sess": 15, "hours": 7.8, "pace": "5:38/km"}, {"m": 3, "km": 86.6, "sess": 14, "hours": 8.0, "pace": "5:31/km"}, {"m": 4, "km": 100.8, "sess": 19, "hours": 10.3, "pace": "6:08/km"}, {"m": 5, "km": 93.1, "sess": 16, "hours": 8.9, "pace": "5:45/km"}, {"m": 6, "km": 113.5, "sess": 21, "hours": 11.1, "pace": "5:52/km"}, {"m": 7, "km": 131.5, "sess": 26, "hours": 12.9, "pace": "5:52/km"}, {"m": 8, "km": 146.1, "sess": 28, "hours": 14.2, "pace": "5:50/km"}, {"m": 9, "km": 161.0, "sess": 28, "hours": 14.4, "pace": "5:21/km"}, {"m": 10, "km": 157.4, "sess": 17, "hours": 13.4, "pace": "5:07/km"}, {"m": 11, "km": 154.2, "sess": 24, "hours": 13.7, "pace": "5:19/km"}, {"m": 12, "km": 85.9, "sess": 13, "hours": 7.8, "pace": "5:28/km"}], "2018": [{"m": 1, "km": 115.5, "sess": 21, "hours": 11.2, "pace": "5:48/km"}, {"m": 2, "km": 128.7, "sess": 17, "hours": 10.8, "pace": "5:01/km"}, {"m": 3, "km": 159.9, "sess": 22, "hours": 14.1, "pace": "5:17/km"}, {"m": 4, "km": 87.9, "sess": 11, "hours": 7.6, "pace": "5:11/km"}, {"m": 5, "km": 172.3, "sess": 22, "hours": 15.7, "pace": "5:29/km"}, {"m": 6, "km": 162.7, "sess": 19, "hours": 13.7, "pace": "5:03/km"}, {"m": 7, "km": 129.1, "sess": 21, "hours": 10.9, "pace": "5:04/km"}, {"m": 8, "km": 171.5, "sess": 17, "hours": 14.3, "pace": "5:00/km"}, {"m": 9, "km": 110.9, "sess": 14, "hours": 11.4, "pace": "6:09/km"}, {"m": 10, "km": 70.1, "sess": 12, "hours": 6.4, "pace": "5:27/km"}, {"m": 11, "km": 76.6, "sess": 8, "hours": 7.2, "pace": "5:40/km"}, {"m": 12, "km": 79.9, "sess": 7, "hours": 7.3, "pace": "5:28/km"}], "2019": [{"m": 1, "km": 117.0, "sess": 20, "hours": 12.8, "pace": "6:33/km"}, {"m": 2, "km": 136.1, "sess": 22, "hours": 12.7, "pace": "5:37/km"}, {"m": 3, "km": 180.0, "sess": 24, "hours": 16.2, "pace": "5:24/km"}, {"m": 4, "km": 209.1, "sess": 23, "hours": 18.9, "pace": "5:25/km"}, {"m": 5, "km": 138.0, "sess": 19, "hours": 12.7, "pace": "5:32/km"}, {"m": 6, "km": 141.9, "sess": 22, "hours": 12.6, "pace": "5:20/km"}, {"m": 7, "km": 175.0, "sess": 30, "hours": 16.4, "pace": "5:38/km"}, {"m": 8, "km": 190.7, "sess": 27, "hours": 18.4, "pace": "5:48/km"}, {"m": 9, "km": 136.2, "sess": 18, "hours": 12.5, "pace": "5:29/km"}, {"m": 10, "km": 136.1, "sess": 21, "hours": 11.7, "pace": "5:09/km"}, {"m": 11, "km": 152.2, "sess": 24, "hours": 13.4, "pace": "5:16/km"}, {"m": 12, "km": 78.0, "sess": 10, "hours": 6.8, "pace": "5:16/km"}], "2020": [{"m": 1, "km": 78.4, "sess": 14, "hours": 7.1, "pace": "5:27/km"}, {"m": 2, "km": 67.0, "sess": 11, "hours": 6.0, "pace": "5:21/km"}, {"m": 3, "km": 72.1, "sess": 12, "hours": 6.4, "pace": "5:19/km"}, {"m": 4, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 5, "km": 20.7, "sess": 5, "hours": 2.1, "pace": "6:11/km"}, {"m": 6, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 7, "km": 31.8, "sess": 5, "hours": 3.0, "pace": "5:35/km"}, {"m": 8, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 9, "km": 14.1, "sess": 3, "hours": 1.3, "pace": "5:25/km"}, {"m": 10, "km": 8.2, "sess": 1, "hours": 0.8, "pace": "5:54/km"}, {"m": 11, "km": 60.3, "sess": 9, "hours": 5.0, "pace": "4:58/km"}, {"m": 12, "km": 23.3, "sess": 3, "hours": 2.1, "pace": "5:25/km"}], "2021": [{"m": 1, "km": 42.2, "sess": 5, "hours": 4.0, "pace": "5:41/km"}, {"m": 2, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 3, "km": 0, "sess": 0, "hours": 0.0, "pace": "-"}, {"m": 4, "km": 38.5, "sess": 6, "hours": 3.6, "pace": "5:32/km"}, {"m": 5, "km": 84.4, "sess": 10, "hours": 7.7, "pace": "5:28/km"}, {"m": 6, "km": 58.9, "sess": 9, "hours": 5.4, "pace": "5:29/km"}, {"m": 7, "km": 33.4, "sess": 6, "hours": 3.0, "pace": "5:19/km"}, {"m": 8, "km": 24.4, "sess": 4, "hours": 2.1, "pace": "5:05/km"}, {"m": 9, "km": 39.2, "sess": 7, "hours": 3.6, "pace": "5:29/km"}, {"m": 10, "km": 42.7, "sess": 7, "hours": 3.7, "pace": "5:10/km"}, {"m": 11, "km": 82.6, "sess": 13, "hours": 8.0, "pace": "5:50/km"}, {"m": 12, "km": 57.3, "sess": 8, "hours": 5.4, "pace": "5:38/km"}], "2022": [{"m": 1, "km": 58.1, "sess": 12, "hours": 6.4, "pace": "6:37/km"}, {"m": 2, "km": 111.0, "sess": 18, "hours": 10.6, "pace": "5:43/km"}, {"m": 3, "km": 149.0, "sess": 24, "hours": 14.5, "pace": "5:50/km"}, {"m": 4, "km": 48.6, "sess": 9, "hours": 4.7, "pace": "5:51/km"}, {"m": 5, "km": 63.4, "sess": 7, "hours": 5.8, "pace": "5:30/km"}, {"m": 6, "km": 127.6, "sess": 16, "hours": 13.4, "pace": "6:17/km"}, {"m": 7, "km": 41.6, "sess": 7, "hours": 4.1, "pace": "5:56/km"}, {"m": 8, "km": 124.5, "sess": 18, "hours": 12.2, "pace": "5:53/km"}, {"m": 9, "km": 101.8, "sess": 11, "hours": 9.1, "pace": "5:23/km"}, {"m": 10, "km": 153.5, "sess": 16, "hours": 14.5, "pace": "5:41/km"}, {"m": 11, "km": 125.6, "sess": 13, "hours": 11.3, "pace": "5:24/km"}, {"m": 12, "km": 69.9, "sess": 8, "hours": 7.8, "pace": "6:42/km"}], "2023": [{"m": 1, "km": 120.9, "sess": 13, "hours": 10.5, "pace": "5:13/km"}, {"m": 2, "km": 133.6, "sess": 12, "hours": 11.7, "pace": "5:17/km"}, {"m": 3, "km": 198.4, "sess": 17, "hours": 17.0, "pace": "5:08/km"}, {"m": 4, "km": 204.5, "sess": 18, "hours": 17.5, "pace": "5:08/km"}, {"m": 5, "km": 237.8, "sess": 17, "hours": 20.3, "pace": "5:08/km"}, {"m": 6, "km": 166.4, "sess": 13, "hours": 14.1, "pace": "5:05/km"}, {"m": 7, "km": 10.1, "sess": 1, "hours": 1.0, "pace": "5:55/km"}, {"m": 8, "km": 152.5, "sess": 17, "hours": 13.6, "pace": "5:22/km"}, {"m": 9, "km": 185.7, "sess": 19, "hours": 16.1, "pace": "5:12/km"}, {"m": 10, "km": 237.6, "sess": 19, "hours": 21.2, "pace": "5:21/km"}, {"m": 11, "km": 184.4, "sess": 20, "hours": 16.2, "pace": "5:15/km"}, {"m": 12, "km": 145.7, "sess": 12, "hours": 13.1, "pace": "5:24/km"}], "2024": [{"m": 1, "km": 190.9, "sess": 17, "hours": 16.9, "pace": "5:20/km"}, {"m": 2, "km": 210.0, "sess": 17, "hours": 18.6, "pace": "5:19/km"}, {"m": 3, "km": 214.9, "sess": 17, "hours": 18.4, "pace": "5:09/km"}, {"m": 4, "km": 225.0, "sess": 18, "hours": 19.1, "pace": "5:06/km"}, {"m": 5, "km": 246.1, "sess": 17, "hours": 20.8, "pace": "5:04/km"}, {"m": 6, "km": 253.5, "sess": 19, "hours": 21.1, "pace": "4:59/km"}, {"m": 7, "km": 284.6, "sess": 17, "hours": 23.0, "pace": "4:51/km"}, {"m": 8, "km": 341.7, "sess": 18, "hours": 28.2, "pace": "4:57/km"}, {"m": 9, "km": 283.4, "sess": 17, "hours": 23.1, "pace": "4:54/km"}, {"m": 10, "km": 118.6, "sess": 12, "hours": 10.3, "pace": "5:13/km"}, {"m": 11, "km": 156.2, "sess": 16, "hours": 13.6, "pace": "5:14/km"}, {"m": 12, "km": 158.2, "sess": 15, "hours": 13.3, "pace": "5:03/km"}], "2025": [{"m": 1, "km": 237.2, "sess": 20, "hours": 20.1, "pace": "5:05/km"}, {"m": 2, "km": 201.8, "sess": 19, "hours": 17.1, "pace": "5:05/km"}, {"m": 3, "km": 168.8, "sess": 15, "hours": 14.6, "pace": "5:12/km"}, {"m": 4, "km": 198.5, "sess": 18, "hours": 16.7, "pace": "5:03/km"}, {"m": 5, "km": 182.0, "sess": 14, "hours": 15.4, "pace": "5:05/km"}, {"m": 6, "km": 198.1, "sess": 17, "hours": 17.0, "pace": "5:09/km"}, {"m": 7, "km": 202.6, "sess": 16, "hours": 17.3, "pace": "5:07/km"}, {"m": 8, "km": 203.2, "sess": 19, "hours": 17.7, "pace": "5:13/km"}, {"m": 9, "km": 163.0, "sess": 13, "hours": 14.4, "pace": "5:18/km"}, {"m": 10, "km": 207.2, "sess": 17, "hours": 18.1, "pace": "5:14/km"}, {"m": 11, "km": 154.8, "sess": 14, "hours": 13.7, "pace": "5:19/km"}, {"m": 12, "km": 150.8, "sess": 14, "hours": 12.8, "pace": "5:05/km"}], "2026": [{"m": 1, "km": 175.3, "sess": 16, "hours": 16.0, "pace": "5:28/km"}, {"m": 2, "km": 235.6, "sess": 19, "hours": 21.1, "pace": "5:22/km"}, {"m": 3, "km": 272.1, "sess": 20, "hours": 24.4, "pace": "5:23/km"}, {"m": 4, "km": 193.6, "sess": 19, "hours": 17.1, "pace": "5:19/km"}, {"m": 5, "km": 245.1, "sess": 18, "hours": 21.1, "pace": "5:10/km"}, {"m": 6, "km": 300.4, "sess": 20, "hours": 25.5, "pace": "5:05/km"}, {"m": 7, "km": 117.4, "sess": 12, "hours": 10.1, "pace": "5:09/km"}, {"m": 8, "km": 227.8, "sess": 18, "hours": 19.8, "pace": "5:14/km"}, {"m": 9, "km": 134.6, "sess": 14, "hours": 11.3, "pace": "5:02/km"}, {"m": 10, "km": 205.0, "sess": 15, "hours": 17.8, "pace": "5:13/km"}, {"m": 11, "km": 131.0, "sess": 11, "hours": 11.8, "pace": "5:25/km"}, {"m": 12, "km": 106.0, "sess": 10, "hours": 9.5, "pace": "5:24/km"}]}}, "berlinLaps": [[1, 279, 136], [2, 275, 148], [3, 274, 149], [4, 268, 151], [5, 266, 152], [6, 260, 154], [7, 266, 153], [8, 264, 156], [9, 265, 155], [10, 269, 155], [11, 260, 156], [12, 267, 155], [13, 268, 155], [14, 266, 154], [15, 271, 154], [16, 266, 158], [17, 268, 157], [18, 267, 156], [19, 269, 158], [20, 268, 159], [21, 274, 156], [22, 262, 157], [23, 274, 159], [24, 268, 158], [25, 269, 164], [26, 335, 148], [27, 265, 160], [28, 266, 166], [29, 270, 165], [30, 271, 166], [31, 270, 161], [32, 269, 159], [33, 266, 162], [34, 256, 164], [35, 259, 168], [36, 259, 169], [37, 255, 171], [38, 252, 170], [39, 258, 169], [40, 256, 169], [41, 256, 171], [42, 255, 171], [43, 239, 171]], "pampulha": [{"ed": "19ª", "year": 2017, "date": "03/12/2017", "dist": "17,8 km", "net": "1:31:17", "netSec": 5477, "gross": "1:34:07", "pace": "5:08/km", "rank": 1432, "cat": "227º M3034", "age": 30, "bib": "7805", "team": "PACE", "avgHR": 176, "maxHR": null, "mode": "comp", "modeLabel": "Estreia firme", "note": "Primeiro ano de corrida — já fechou em 5:08/km oficial."}, {"ed": "20ª", "year": 2018, "date": "09/12/2018", "dist": "17,8 km", "net": "1:31:59", "netSec": 5519, "gross": "1:45:17", "pace": "5:10/km", "rank": 1431, "cat": "229º M3034", "age": 31, "bib": "2594", "team": "PACE", "avgHR": null, "maxHR": null, "mode": "comp", "modeLabel": "Consistência", "note": "Curiosidade: terminou exatamente 1 posição à frente de 2017 (1431º vs. 1432º)."}, {"ed": "21ª", "year": 2019, "date": "08/12/2019", "dist": "18,0 km", "net": "1:54:46", "netSec": 6886, "gross": "1:58:47", "pace": "6:23/km", "rank": 4952, "cat": "747º M3034", "age": 32, "bib": "7489", "team": "AVULSO", "avgHR": null, "maxHR": 183, "mode": "fun", "modeLabel": "Curtição / Festa", "note": "Prova feita sem foco em tempo — apenas 6 dias depois correu a mesma lagoa (Volta Noturna) em 1:15:35!"}, {"ed": "22ª*", "year": 2021, "date": "12/12/2021", "dist": "18,0 km", "net": "1:30:08", "netSec": 5408, "gross": "1:35:34", "pace": "5:00/km", "rank": 440, "cat": "68º M3034", "age": 34, "bib": "2717", "team": "PACE", "avgHR": 184, "maxHR": 199, "mode": "comp", "modeLabel": "Special Edition", "note": "Retorno pós-pandemia (2020 não ocorreu): entrega máxima (FC 184 bpm) e Top 450 geral."}, {"ed": "23ª", "year": 2022, "date": "11/12/2022", "dist": "18,0 km", "net": "1:29:58", "netSec": 5398, "gross": "1:45:34", "pace": "5:00/km", "rank": 930, "cat": "208º M3539", "age": 35, "bib": "14257", "team": "AVULSO", "avgHR": 170, "maxHR": 193, "mode": "comp", "modeLabel": "1º Sub-1h30", "note": "Quebrou 1h30 oficial por 2 segundos com 14 bpm a menos do que em 2021."}, {"ed": "24ª", "year": 2023, "date": "10/12/2023", "dist": "18,0 km", "net": "1:21:34", "netSec": 4894, "gross": "1:29:15", "pace": "4:32/km", "rank": 368, "cat": "92º M3539", "age": 36, "bib": "8535", "team": "BV RUN TRI", "avgHR": 167, "maxHR": 184, "mode": "comp", "modeLabel": "Salto -8min24s", "note": "Primeiro ano de planilha estruturada: derrubou 8min24s e entrou no Top 100 da faixa etária."}, {"ed": "25ª", "year": 2024, "date": "08/12/2024", "dist": "18,0 km", "net": "1:17:35", "netSec": 4655, "gross": "1:25:24", "pace": "4:19/km", "rank": 199, "cat": "52º M3539", "age": 37, "bib": "1263", "team": "BV RUN TRI", "avgHR": 172, "maxHR": 183, "mode": "pr", "modeLabel": "RP · Top 200!", "note": "Recorde absoluto na VIP (4:11/km no GPS de 18,54 km), 199º Geral e 52º da faixa pós-Berlim."}, {"ed": "26ª", "year": 2025, "date": "07/12/2025", "dist": "18,0 km", "net": "1:24:39", "netSec": 5079, "gross": "—", "pace": "4:42/km", "rank": 643, "cat": "M3539", "age": 38, "bib": "3943", "team": "BV RUN TRI", "avgHR": 171, "maxHR": 182, "mode": "comp", "modeLabel": "Firme (Top 6%)", "note": "643º masculino entre 10.288 homens (18.371 concluintes totais no Open Results)."}, {"ed": "27ª", "year": 2026, "date": "06/12/2026", "dist": "18,0 km", "net": "1:32:16", "netSec": 5536, "gross": "1:38:12", "pace": "5:06/km", "rank": 1224, "cat": "271º M3539", "age": 39, "bib": "1068", "team": "—", "avgHR": 160, "maxHR": 172, "mode": "train", "modeLabel": "Modo Longão", "note": "Correu como longão controlado (menor FC de todas as 9 edições: 160 bpm) mantendo a tradição viva."}], "multisport": [{"year": 2017, "totalHours": 129.4, "runHours": 122.5, "bikeHours": 0.7, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 6.2, "activeDays": 176, "src": "Strava"}, {"year": 2018, "totalHours": 211.0, "runHours": 130.5, "bikeHours": 72.0, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 8.5, "activeDays": 195, "src": "Strava"}, {"year": 2019, "totalHours": 200.3, "runHours": 165.2, "bikeHours": 33.4, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 1.7, "activeDays": 208, "src": "Strava+Runalyze"}, {"year": 2020, "totalHours": 107.2, "runHours": 62.4, "bikeHours": 44.1, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 0.7, "activeDays": 117, "src": "Strava+Runalyze*"}, {"year": 2021, "totalHours": 75.7, "runHours": 46.3, "bikeHours": 28.2, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 1.2, "activeDays": 74, "src": "Strava+Garmin"}, {"year": 2022, "totalHours": 132.4, "runHours": 115.1, "bikeHours": 9.3, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 8.0, "activeDays": 159, "src": "Garmin"}, {"year": 2023, "totalHours": 188.0, "runHours": 172.3, "bikeHours": 0.0, "strengthHours": 0.0, "strengthSess": 0, "otherHours": 15.7, "activeDays": 176, "src": "Garmin"}, {"year": 2024, "totalHours": 331.4, "runHours": 226.6, "bikeHours": 84.6, "strengthHours": 0.8, "strengthSess": 2, "otherHours": 19.5, "activeDays": 302, "src": "Garmin"}, {"year": 2025, "totalHours": 328.3, "runHours": 194.9, "bikeHours": 75.9, "strengthHours": 44.0, "strengthSess": 44, "otherHours": 13.5, "activeDays": 291, "src": "Garmin"}, {"year": 2026, "totalHours": 365.5, "runHours": 205.6, "bikeHours": 69.2, "strengthHours": 67.0, "strengthSess": 67, "otherHours": 23.6, "activeDays": 286, "src": "Garmin (até 14/12)"}], "races": [{"date": "25/06/2017", "year": 2017, "group": "2017-2019", "name": "Circuito das Estações (5 km)", "dist": "5,02 km", "time": "21:54", "pace": "4:22/km", "hr": "187 / 196", "asc": "32 m", "tag": "5k"}, {"date": "12/11/2017", "year": 2017, "group": "2017-2019", "name": "10 km (BH)", "dist": "10,03 km", "time": "41:59", "pace": "4:11/km", "hr": "181 / 189", "asc": "139 m", "tag": "10k"}, {"date": "15/11/2017", "year": 2017, "group": "2017-2019", "name": "5 km (BH)", "dist": "4,97 km", "time": "20:05", "pace": "4:03/km", "hr": "183 / 194", "asc": "33 m", "tag": "5k"}, {"date": "03/12/2017", "year": 2017, "group": "2017-2019", "name": "19ª Volta Internacional da Pampulha", "dist": "17,8 km", "time": "1:31:17", "pace": "5:08/km", "hr": "176 / —", "asc": "—", "tag": "18k"}, {"date": "08/04/2018", "year": 2018, "group": "2017-2019", "name": "Corrida Miami (10 km)", "dist": "10,26 km", "time": "43:32", "pace": "4:15/km", "hr": "181 / 192", "asc": "61 m", "tag": "10k"}, {"date": "21/04/2018", "year": 2018, "group": "2017-2019", "name": "Volta Noturna da Lagoa (18 km)", "dist": "18,05 km", "time": "1:20:31", "pace": "4:28/km", "hr": "181 / 205", "asc": "154 m", "tag": "18k"}, {"date": "06/05/2018", "year": 2018, "group": "2017-2019", "name": "Wings for Life 2018", "dist": "28,51 km", "time": "2:19:51", "pace": "4:54/km", "hr": "177 / 188", "asc": "324 m", "tag": "longo"}, {"date": "03/06/2018", "year": 2018, "group": "2017-2019", "name": "Meia de Floripa (RP da 1ª Era)", "dist": "21,25 km", "time": "1:32:31", "pace": "4:21/km", "hr": "178 / —", "asc": "198 m", "tag": "21k", "highlight": true}, {"date": "24/06/2018", "year": 2018, "group": "2017-2019", "name": "Meia Internacional de BH", "dist": "21,13 km", "time": "1:36:19", "pace": "4:34/km", "hr": "171 / —", "asc": "226 m", "tag": "21k"}, {"date": "30/07/2018", "year": 2018, "group": "2017-2019", "name": "RP 5 km — 1º Sub-20 oficial", "dist": "5,01 km", "time": "19:47", "pace": "3:57/km", "hr": "182 / 191", "asc": "41 m", "tag": "5k"}, {"date": "26/08/2018", "year": 2018, "group": "2017-2019", "name": "21K ASICS", "dist": "21,24 km", "time": "1:36:41", "pace": "4:33/km", "hr": "—", "asc": "168 m", "tag": "21k"}, {"date": "09/12/2018", "year": 2018, "group": "2017-2019", "name": "20ª Volta Internacional da Pampulha", "dist": "17,8 km", "time": "1:31:59", "pace": "5:10/km", "hr": "—", "asc": "127 m", "tag": "18k"}, {"date": "05/05/2019", "year": 2019, "group": "2017-2019", "name": "Wings for Life 2019", "dist": "25,66 km", "time": "2:07:30", "pace": "4:58/km", "hr": "— / 190", "asc": "64 m", "tag": "longo"}, {"date": "02/06/2019", "year": 2019, "group": "2017-2019", "name": "Meia de BH", "dist": "21,13 km", "time": "1:39:35", "pace": "4:43/km", "hr": "— / 191", "asc": "90 m", "tag": "21k"}, {"date": "31/08/2019", "year": 2019, "group": "2017-2019", "name": "Uphill Challenger 25K (Serra do Rio do Rastro)", "dist": "25,38 km", "time": "2:41:40", "pace": "6:22/km", "hr": "— / 193", "asc": "1.353 m", "tag": "longo", "highlight": true}, {"date": "02/10/2019", "year": 2019, "group": "2017-2019", "name": "5 km forte (BH)", "dist": "5,04 km", "time": "19:36", "pace": "3:53/km", "hr": "— / 192", "asc": "8 m", "tag": "5k"}, {"date": "06/10/2019", "year": 2019, "group": "2017-2019", "name": "Corrida do Cruzeiro (10 km)", "dist": "10,01 km", "time": "41:06", "pace": "4:06/km", "hr": "— / 190", "asc": "25 m", "tag": "10k"}, {"date": "12/10/2019", "year": 2019, "group": "2017-2019", "name": "Corrida do Doze (12 km)", "dist": "11,96 km", "time": "48:06", "pace": "4:01/km", "hr": "170 / 189", "asc": "90 m", "tag": "outros"}, {"date": "08/12/2019", "year": 2019, "group": "2017-2019", "name": "21ª Volta Internacional da Pampulha (curtição)", "dist": "18,0 km", "time": "1:54:46", "pace": "6:23/km", "hr": "— / 183", "asc": "110 m", "tag": "18k"}, {"date": "14/12/2019", "year": 2019, "group": "2017-2019", "name": "Volta Noturna na Lagoa (18,1 km)", "dist": "18,06 km", "time": "1:15:35", "pace": "4:11/km", "hr": "— / 203", "asc": "71 m", "tag": "18k", "highlight": true}, {"date": "05/12/2021", "year": 2021, "group": "2020-2023", "name": "Prova 10 km (BH)", "dist": "10,01 km", "time": "42:49", "pace": "4:17/km", "hr": "176 / 195", "asc": "64 m", "tag": "10k"}, {"date": "12/12/2021", "year": 2021, "group": "2020-2023", "name": "22ª Volta da Pampulha — Special Edition", "dist": "18,0 km", "time": "1:30:08", "pace": "5:00/km", "hr": "184 / 199", "asc": "147 m", "tag": "18k"}, {"date": "10/04/2022", "year": 2022, "group": "2020-2023", "name": "Prova 5 km (Nova Lima)", "dist": "5,11 km", "time": "20:08", "pace": "3:56/km", "hr": "180 / 191", "asc": "67 m", "tag": "5k"}, {"date": "25/09/2022", "year": 2022, "group": "2020-2023", "name": "Desafio 32,5 km (Resende Costa)", "dist": "32,45 km", "time": "2:44:49", "pace": "5:05/km", "hr": "154 / —", "asc": "901 m", "tag": "longo"}, {"date": "11/12/2022", "year": 2022, "group": "2020-2023", "name": "23ª Volta Internacional da Pampulha (1º Sub-1h30)", "dist": "18,0 km", "time": "1:29:58", "pace": "5:00/km", "hr": "170 / 193", "asc": "146 m", "tag": "18k"}, {"date": "16/04/2023", "year": 2023, "group": "2020-2023", "name": "Cat's Run (5 km Sub-20)", "dist": "5,05 km", "time": "19:56", "pace": "3:57/km", "hr": "183 / 192", "asc": "56 m", "tag": "5k"}, {"date": "21/04/2023", "year": 2023, "group": "2020-2023", "name": "Volta Oficial da Contorno", "dist": "11,88 km", "time": "57:49", "pace": "4:52/km", "hr": "166 / 182", "asc": "248 m", "tag": "outros"}, {"date": "25/06/2023", "year": 2023, "group": "2020-2023", "name": "Meia Maratona (BH)", "dist": "21,12 km", "time": "1:41:34", "pace": "4:49/km", "hr": "162 / —", "asc": "226 m", "tag": "21k"}, {"date": "01/10/2023", "year": 2023, "group": "2020-2023", "name": "Prova 10 km (BH)", "dist": "10,06 km", "time": "41:51", "pace": "4:10/km", "hr": "173 / 188", "asc": "104 m", "tag": "10k"}, {"date": "10/12/2023", "year": 2023, "group": "2020-2023", "name": "24ª Volta Internacional da Pampulha", "dist": "18,0 km", "time": "1:21:34", "pace": "4:32/km", "hr": "167 / 184", "asc": "149 m", "tag": "18k"}, {"date": "13/04/2024", "year": 2024, "group": "2024", "name": "Prova 5 km (BH)", "dist": "5,04 km", "time": "19:14", "pace": "3:49/km", "hr": "187 / 197", "asc": "63 m", "tag": "5k"}, {"date": "30/06/2024", "year": 2024, "group": "2024", "name": "Meia Maratona de BH — 1º Sub-1h30", "dist": "21,18 km", "time": "1:29:40", "pace": "4:14/km", "hr": "164 / 176", "asc": "189 m", "tag": "21k"}, {"date": "29/09/2024", "year": 2024, "group": "2024", "name": "Berlin Marathon 2024 — RP Maratona", "dist": "42,69 km", "time": "3:08:32 (3:09:49)", "pace": "4:25/km", "hr": "159 / 177", "asc": "197 m", "tag": "42k", "highlight": true}, {"date": "01/12/2024", "year": 2024, "group": "2024", "name": "Prova ~10 km (BH)", "dist": "9,85 km", "time": "40:58", "pace": "4:10/km", "hr": "178 / 199", "asc": "191 m", "tag": "10k"}, {"date": "08/12/2024", "year": 2024, "group": "2024", "name": "25ª Volta Internacional da Pampulha — RP (199º Geral)", "dist": "18,0 km", "time": "1:17:35", "pace": "4:19/km", "hr": "172 / 183", "asc": "116 m", "tag": "18k", "highlight": true}, {"date": "09/02/2025", "year": 2025, "group": "2025", "name": "Prova 21 km (BH)", "dist": "21,08 km", "time": "1:29:50", "pace": "4:16/km", "hr": "167 / 182", "asc": "137 m", "tag": "21k"}, {"date": "30/03/2025", "year": 2025, "group": "2025", "name": "Prova 10 km (BH) — 1º Sub-40", "dist": "10,06 km", "time": "39:36", "pace": "3:56/km", "hr": "182 / 192", "asc": "78 m", "tag": "10k"}, {"date": "01/06/2025", "year": 2025, "group": "2025", "name": "Prova 21 km (BH) — RP Meia Maratona", "dist": "21,16 km", "time": "1:27:52 (1:28:03)", "pace": "4:09/km", "hr": "172 / 188", "asc": "205 m", "tag": "21k", "highlight": true}, {"date": "30/08/2025", "year": 2025, "group": "2025", "name": "Sydney 5 km — RP 5k", "dist": "5,10 km", "time": "19:01 (5k: 18:26)", "pace": "3:44/km", "hr": "171 / 185", "asc": "142 m", "tag": "5k", "highlight": true}, {"date": "31/08/2025", "year": 2025, "group": "2025", "name": "Sydney 10 km — RP 10k (dia seguinte!)", "dist": "10,06 km", "time": "38:56 (10k: 38:50)", "pace": "3:52/km", "hr": "163 / 177", "asc": "254 m", "tag": "10k", "highlight": true}, {"date": "07/12/2025", "year": 2025, "group": "2025", "name": "26ª Volta Internacional da Pampulha", "dist": "18,0 km", "time": "1:24:39", "pace": "4:42/km", "hr": "171 / 182", "asc": "137 m", "tag": "18k"}, {"date": "31/12/2025", "year": 2025, "group": "2025", "name": "São Silvestre 100 (São Paulo)", "dist": "15,32 km", "time": "1:11:52", "pace": "4:41/km", "hr": "174 / 185", "asc": "395 m", "tag": "outros"}, {"date": "17/05/2026", "year": 2026, "group": "2026", "name": "Maratona Oficial de Belo Horizonte", "dist": "42,36 km", "time": "3:29:37 (3:28:51)", "pace": "4:57/km", "hr": "161 / 184", "asc": "280 m", "tag": "42k"}, {"date": "28/06/2026", "year": 2026, "group": "2026", "name": "Maratona / Prova 42 km (BH) — 42 dias depois", "dist": "42,25 km", "time": "3:16:26 (3:16:16)", "pace": "4:39/km", "hr": "165 / 185", "asc": "329 m", "tag": "42k", "highlight": true}, {"date": "12/07/2026", "year": 2026, "group": "2026", "name": "Prova 10 km (BH)", "dist": "10,07 km", "time": "42:47 (10k: 42:37)", "pace": "4:15/km", "hr": "174 / 189", "asc": "89 m", "tag": "10k"}, {"date": "26/09/2026", "year": 2026, "group": "2026", "name": "Prova 5 km (BH)", "dist": "5,22 km", "time": "20:15 (5k: 19:31)", "pace": "3:53/km", "hr": "174 / 188", "asc": "30 m", "tag": "5k"}, {"date": "27/09/2026", "year": 2026, "group": "2026", "name": "Prova ~10 km (BH) — dobradinha", "dist": "9,76 km", "time": "42:46", "pace": "4:23/km", "hr": "168 / 184", "asc": "99 m", "tag": "10k"}, {"date": "06/12/2026", "year": 2026, "group": "2026", "name": "27ª Volta Internacional da Pampulha (modo longão)", "dist": "18,0 km", "time": "1:32:16", "pace": "5:06/km", "hr": "160 / 172", "asc": "164 m", "tag": "18k"}, {"date": "13/12/2026", "year": 2026, "group": "2026", "name": "Prova ~10 km (BH)", "dist": "9,71 km", "time": "42:02", "pace": "4:20/km", "hr": "180 / 195", "asc": "191 m", "tag": "10k"}]};
     const MONTHS_PT = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
     const YEAR_COLORS = {
       2017: "#b45309", 2018: "#d97706", 2019: "#f59e0b",
@@ -849,9 +968,7 @@
       const pts = [];
       rows.forEach((r, i) => {
         const cx = ml + xStep * i + xStep / 2;
-        const x = cx - barW / 2;
-        const y = yKm(r.km);
-        const h = mt + ph - y;
+        const x = cx - barW / 2, y = yKm(r.km), h = mt + ph - y;
         let col = "#94a3b8";
         if (r.year <= 2019) col = "#f59e0b";
         else if (r.year === 2023) col = "#8b5cf6";
@@ -878,8 +995,7 @@
 
     // 2. 10-Year Table
     (function renderAnnualTable() {
-      const rows = DATA.summary.annual;
-      const tot = DATA.summary.totals;
+      const rows = DATA.summary.annual, tot = DATA.summary.totals;
       let html = `<thead><tr>
         <th>Ano</th><th>Fonte</th><th class="num">Sessões</th><th class="num">Volume (km)</th><th class="num">Horas</th>
         <th class="num">km/sem</th><th class="num">Pace médio</th><th class="num">FC média</th>
@@ -949,7 +1065,7 @@
       document.getElementById("heatmap-container").innerHTML = html;
     })();
 
-    // 4. Interactive Monthly Line Chart (10 years)
+    // 4. Interactive Monthly Line Chart
     const activeYears = new Set([2019, 2024, 2025, 2026]);
     function renderMonthlyLines() {
       const mData = DATA.summary.monthly;
@@ -971,8 +1087,7 @@
 
       for (let y = 2017; y <= 2026; y++) {
         if (!activeYears.has(y)) continue;
-        const arr = mData[String(y)];
-        const col = YEAR_COLORS[y];
+        const arr = mData[String(y)], col = YEAR_COLORS[y];
         const valid = arr.filter(c => !(y === 2017 && c.m === 1));
         const d = valid.map((c, idx) => `${idx===0?'M':'L'}${xPos(c.m-1).toFixed(1)},${yPos(c.km).toFixed(1)}`).join(" ");
         svg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${y>=2024||y===2019?2.7:2.0}" stroke-linejoin="round" opacity="0.92"/>`;
@@ -1033,7 +1148,89 @@
     });
     renderRaces("all");
 
-    // 6. 10-Year Multisport Stacked Hours Chart
+    // 6. Dedicated Pampulha Chart + Table
+    (function renderPampulha() {
+      const rows = DATA.pampulha;
+      const W = 960, H = 315, ml = 62, mr = 58, mt = 32, mb = 50;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const minSec = 4200, maxSec = 7200; // 1:10:00 to 2:00:00 (bars grow from 1:10 base upward -> taller = slower, shorter = faster!)
+      const minHR = 150, maxHR = 195;
+      const xStep = pw / rows.length;
+      const barW = Math.min(58, xStep * 0.54);
+      const yTime = s => mt + ph - ((s - minSec) / (maxSec - minSec)) * ph;
+      const yHR = h => mt + ph - ((h - minHR) / (maxHR - minHR)) * ph;
+
+      let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+      const ticks = [
+        { s: 4200, lbl: "1:10" }, { s: 4800, lbl: "1:20" }, { s: 5400, lbl: "1:30" },
+        { s: 6000, lbl: "1:40" }, { s: 6600, lbl: "1:50" }, { s: 7200, lbl: "2:00" }
+      ];
+      ticks.forEach(t => {
+        const y = yTime(t.s);
+        const is130 = t.s === 5400;
+        svg += `<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="${is130?'#0d9488':'#e2e0d8'}" stroke-width="${is130?1.4:1}" stroke-dasharray="${t.s===4200?'':'4,4'}"/>`;
+        svg += `<text x="${ml-9}" y="${y+4}" text-anchor="end" font-size="11" fill="${is130?'#0d9488':'#64748b'}" font-weight="${is130?700:500}" font-family="JetBrains Mono">${t.lbl}</text>`;
+      });
+      [155, 165, 175, 185].forEach(h => {
+        const y = yHR(h);
+        svg += `<text x="${W-mr+9}" y="${y+4}" text-anchor="start" font-size="10.5" fill="#e11d48" font-family="JetBrains Mono">${h}</text>`;
+      });
+      svg += `<text x="${ml}" y="15" font-size="11" font-weight="700" fill="#475569">Tempo líquido oficial (menor barra = mais rápido)</text>`;
+      svg += `<text x="${W-mr}" y="15" text-anchor="end" font-size="11" font-weight="700" fill="#e11d48">FC média bpm (linha rosa)</text>`;
+
+      const hrPts = [];
+      rows.forEach((r, i) => {
+        const cx = ml + xStep * i + xStep / 2;
+        const x = cx - barW / 2;
+        const y = yTime(r.netSec);
+        const h = mt + ph - y;
+        const col = r.mode === "pr" ? "#0d9488" : (r.mode === "fun" ? "#8b5cf6" : (r.mode === "train" ? "#2563eb" : "#ea580c"));
+        const tip = `<strong>${r.ed} VIP (${r.year}) · ${r.modeLabel}</strong><br/>Tempo líquido: <b>${r.net}</b> (${r.pace})<br/>Colocação: <b>${r.rank}º Geral</b> · ${r.cat}<br/>${r.avgHR ? `FC média: <b>${r.avgHR} bpm</b>${r.maxHR ? ' (máx '+r.maxHR+')' : ''}<br/>` : ''}<em>${r.note}</em>`;
+        svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${col}" opacity="0.88" class="tip-el" data-tip="${encodeURIComponent(tip)}" style="cursor:pointer"/>`;
+        svg += `<text x="${cx}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" font-family="JetBrains Mono">${r.net}</text>`;
+        svg += `<text x="${cx}" y="${H-24}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" font-family="JetBrains Mono">${r.year}</text>`;
+        svg += `<text x="${cx}" y="${H-9}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b" font-family="JetBrains Mono">${r.ed} · ${r.rank}º</text>`;
+        if (r.avgHR) hrPts.push([cx, yHR(r.avgHR), r, tip]);
+      });
+
+      // HR polyline (connecting available points)
+      if (hrPts.length > 1) {
+        const d = hrPts.map((p, idx) => `${idx===0?'M':'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        svg += `<path d="${d}" fill="none" stroke="#e11d48" stroke-width="2.3" stroke-dasharray="5,3"/>`;
+        hrPts.forEach(([cx, cy, r, tip]) => {
+          svg += `<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#e11d48" stroke-width="2.4" class="tip-el" data-tip="${encodeURIComponent(tip)}" style="cursor:pointer"/>`;
+          svg += `<text x="${cx}" y="${cy-9}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e11d48" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" font-family="JetBrains Mono">${r.avgHR}</text>`;
+        });
+      }
+      svg += `</svg>`;
+      svg += `<div class="legend">
+        <span class="legend-item"><i class="swatch" style="background:#0d9488"></i>Recorde Pessoal (2024 · 1:17:35)</span>
+        <span class="legend-item"><i class="swatch" style="background:#ea580c"></i>Modo Competitivo</span>
+        <span class="legend-item"><i class="swatch" style="background:#2563eb"></i>Modo Longão Controlado (2026 · 160 bpm)</span>
+        <span class="legend-item"><i class="swatch" style="background:#8b5cf6"></i>Modo Festa / Curtição (2019)</span>
+        <span class="legend-item"><i class="swatch" style="background:#e11d48"></i>FC média (bpm)</span>
+      </div>`;
+      document.getElementById("pampulha-chart").innerHTML = svg;
+
+      // Table
+      const modeBadge = m => m === "pr" ? "b-teal" : (m === "fun" ? "b-purple" : (m === "train" ? "b-blue" : "b-orange"));
+      document.getElementById("pampulha-tbody").innerHTML = rows.map(r => `
+        <tr class="${r.mode==='pr'?'hl':''}">
+          <td class="mono"><strong>${r.ed} VIP</strong></td>
+          <td class="mono">${r.date}</td>
+          <td class="num mono"><strong>${r.net}</strong></td>
+          <td class="num mono" style="color:var(--ink-soft)">${r.gross}</td>
+          <td class="num mono">${r.pace}</td>
+          <td class="num mono"><strong>${r.rank.toLocaleString('pt-BR')}º</strong></td>
+          <td class="mono">${r.cat}</td>
+          <td class="num mono">${r.avgHR ? r.avgHR + (r.maxHR ? ' / ' + r.maxHR : '') : (r.maxHR ? '— / ' + r.maxHR : '—')}</td>
+          <td>${r.team}</td>
+          <td><span class="badge ${modeBadge(r.mode)}">${r.modeLabel}</span></td>
+        </tr>
+      `).join("");
+    })();
+
+    // 7. 10-Year Multisport Stacked Hours Chart
     (function renderMultisport() {
       const rows = DATA.multisport;
       const W = 980, H = 260, ml = 50, mr = 20, mt = 24, mb = 44;
@@ -1051,8 +1248,7 @@
       });
 
       rows.forEach((r, i) => {
-        const cx = ml + xStep * i + xStep / 2;
-        const x = cx - barW / 2;
+        const cx = ml + xStep * i + xStep / 2, x = cx - barW / 2;
         const segs = [
           { val: r.runHours, col: "#ea580c" },
           { val: r.bikeHours, col: "#0d9488" },
@@ -1083,7 +1279,7 @@
       document.getElementById("multisport-chart").innerHTML = svg;
     })();
 
-    // 7. Berlin 2024 43-Lap Pace & HR Chart
+    // 8. Berlin 2024 43-Lap Pace & HR Chart
     (function renderBerlinLaps() {
       const laps = DATA.berlinLaps;
       const W = 680, H = 235, ml = 46, mr = 42, mt = 18, mb = 32;
@@ -1096,8 +1292,7 @@
 
       let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
       [240, 255, 270, 300, 330].forEach(p => {
-        const y = yPace(p);
-        const isSub3 = p === 255;
+        const y = yPace(p), isSub3 = p === 255;
         svg += `<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="${isSub3?'#34d399':'rgba(255,255,255,0.1)'}" stroke-width="${isSub3?1.6:1}" stroke-dasharray="${isSub3?'5,4':'3,3'}"/>`;
         svg += `<text x="${ml-7}" y="${y+3.5}" text-anchor="end" font-size="10" fill="${isSub3?'#34d399':'#94a3b8'}" font-family="JetBrains Mono">${fmtPace(p).replace('/km','')}</text>`;
       });
