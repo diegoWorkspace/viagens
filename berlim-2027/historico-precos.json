@@ -249,6 +249,19 @@
         "ber_tap": 21238
       },
       "nota": "GRU↔MAD Air China direto R$ 9.869 c/ 2 malas (+CNF↔GRU ~R$ 1.350 + MAD→BER R$ 2.225 + ARN→MAD R$ 1.817 = R$ 15.261); FRA TAP Kiwi R$ 17.637; GRU↔BER +7,0% (TAP R$ 13.408)"
+    },
+    {
+      "timestamp": "2026-12-16T20:07:05-03:00",
+      "label": "16/12 20h",
+      "precos": {
+        "mad_sep": 15197,
+        "fra_ice": 18137,
+        "gru_ber": 17550,
+        "lis_hub": 17150,
+        "par_hub": 18598,
+        "ber_tap": 21238
+      },
+      "nota": "MAD R$15.2k (-0.4%) | LIS novo mín R$17.15k (-6.2%) | Azul LIS R$18.1k"
     }
   ]
 }
