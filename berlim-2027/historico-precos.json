@@ -236,6 +236,19 @@
         "ber_tap": 21314
       },
       "nota": "FRA Kiwi TAP -12,1% (R$ 17.650 c/ 2 malas); GRU↔BER BA -6,7% (R$ 12.252 base); MAD 100% GRU R$ 11.567-11.569"
+    },
+    {
+      "timestamp": "2026-12-16T14:00:00-03:00",
+      "label": "16/12 14h",
+      "precos": {
+        "mad_sep": 15261,
+        "fra_ice": 15932,
+        "gru_ber": 17614,
+        "lis_hub": 18274,
+        "par_hub": 18598,
+        "ber_tap": 21238
+      },
+      "nota": "GRU↔MAD Air China direto R$ 9.869 c/ 2 malas (+CNF↔GRU ~R$ 1.350 + MAD→BER R$ 2.225 + ARN→MAD R$ 1.817 = R$ 15.261); FRA TAP Kiwi R$ 17.637; GRU↔BER +7,0% (TAP R$ 13.408)"
     }
   ]
 }
