@@ -1,0 +1,228 @@
+{
+  "viagem": "2027-09-maratona-berlim",
+  "meta_brl": 12000,
+  "cambio_eur_brl": 6.22,
+  "unidade": "Valor final estimado CNF -> Berlim (I/V para 2 adultos com 2 malas despachadas, em BRL)",
+  "series": [
+    {
+      "id": "mad_sep",
+      "nome": "Madri (MAD) via GRU",
+      "tipo": "Bilhetes Separados (Air China + IB/VY)",
+      "cor": "#ef4444"
+    },
+    {
+      "id": "fra_ice",
+      "nome": "Frankfurt (FRA) + ICE",
+      "tipo": "Bilhete Único + Trem ICE (fli+extras)",
+      "cor": "#10b981"
+    },
+    {
+      "id": "gru_ber",
+      "nome": "Berlim via GRU",
+      "tipo": "Bilhetes Separados (BA / KLM+AF + GOL)",
+      "cor": "#f59e0b"
+    },
+    {
+      "id": "lis_hub",
+      "nome": "Lisboa (LIS) Hub",
+      "tipo": "Bilhete Único GOL/Azul + LIS↔BER",
+      "cor": "#3b82f6"
+    },
+    {
+      "id": "par_hub",
+      "nome": "Paris (CDG/ORY)",
+      "tipo": "Bilhete Único G3+AF + PAR↔BER",
+      "cor": "#8b5cf6"
+    },
+    {
+      "id": "ber_tap",
+      "nome": "Berlim (BER) Direto TAP",
+      "tipo": "Bilhete Único Protegido (Kiwi c/ 2 malas)",
+      "cor": "#0ea5e9"
+    }
+  ],
+  "rodadas": [
+    {
+      "timestamp": "2026-12-08T22:00:00-03:00",
+      "label": "08/12",
+      "precos": {
+        "mad_sep": null,
+        "fra_ice": null,
+        "gru_ber": null,
+        "lis_hub": 19573,
+        "par_hub": null,
+        "ber_tap": 18231
+      },
+      "nota": "1ª varredura base: BER TAP R$ 18.231; LIS Azul R$ 14.273 (+R$ 5,3k)"
+    },
+    {
+      "timestamp": "2026-12-09T22:00:00-03:00",
+      "label": "09/12",
+      "precos": {
+        "mad_sep": null,
+        "fra_ice": null,
+        "gru_ber": null,
+        "lis_hub": 17750,
+        "par_hub": null,
+        "ber_tap": 17862
+      },
+      "nota": "Queda Azul LIS (R$ 12.664) e BER TAP R$ 17.862"
+    },
+    {
+      "timestamp": "2026-12-10T10:00:00-03:00",
+      "label": "10/12 10h",
+      "precos": {
+        "mad_sep": 15213,
+        "fra_ice": 16600,
+        "gru_ber": 16230,
+        "lis_hub": 18016,
+        "par_hub": null,
+        "ber_tap": 17896
+      },
+      "nota": "Entrada de MAD Air China (R$ 11.568), FRA+ICE e GRU↔BER BA"
+    },
+    {
+      "timestamp": "2026-12-10T22:00:00-03:00",
+      "label": "10/12 22h",
+      "precos": {
+        "mad_sep": 15213,
+        "fra_ice": 16504,
+        "gru_ber": 16230,
+        "lis_hub": 17908,
+        "par_hub": null,
+        "ber_tap": 17896
+      },
+      "nota": "Azul LIS caiu -20,3% (R$ 12.822); FRA base R$ 13.204"
+    },
+    {
+      "timestamp": "2026-12-11T10:00:00-03:00",
+      "label": "11/12 10h",
+      "precos": {
+        "mad_sep": 14470,
+        "fra_ice": 15821,
+        "gru_ber": 16230,
+        "lis_hub": 18183,
+        "par_hub": null,
+        "ber_tap": 18047
+      },
+      "nota": "Queda forte MAD (R$ 10.825) e FRA base (R$ 12.521)"
+    },
+    {
+      "timestamp": "2026-12-11T22:00:00-03:00",
+      "label": "11/12 22h",
+      "precos": {
+        "mad_sep": 14470,
+        "fra_ice": 15821,
+        "gru_ber": 16230,
+        "lis_hub": 17782,
+        "par_hub": null,
+        "ber_tap": 21062
+      },
+      "nota": "Mínima GOL LIS (R$ 10.096 base); BER TAP saltou +16,7%"
+    },
+    {
+      "timestamp": "2026-12-12T10:00:00-03:00",
+      "label": "12/12 10h",
+      "precos": {
+        "mad_sep": 14436,
+        "fra_ice": 15821,
+        "gru_ber": 16406,
+        "lis_hub": 17900,
+        "par_hub": 19911,
+        "ber_tap": 21062
+      },
+      "nota": "Mínima absoluta MAD c/ CGH (R$ 10.791)"
+    },
+    {
+      "timestamp": "2026-12-12T22:00:00-03:00",
+      "label": "12/12 22h",
+      "precos": {
+        "mad_sep": 15887,
+        "fra_ice": 15821,
+        "gru_ber": 16383,
+        "lis_hub": 17900,
+        "par_hub": 18501,
+        "ber_tap": 21062
+      },
+      "nota": "CDG G3+AF caiu -9,3% (R$ 13.701 base); MAD 100% GRU subiu p/ R$ 12.145"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00-03:00",
+      "label": "13/12 10h",
+      "precos": {
+        "mad_sep": 15348,
+        "fra_ice": 15821,
+        "gru_ber": 16326,
+        "lis_hub": 18100,
+        "par_hub": 18501,
+        "ber_tap": 21076
+      },
+      "nota": "Mínima GRU↔BER BA (R$ 12.184 base); MAD 100% GRU R$ 11.606"
+    },
+    {
+      "timestamp": "2026-12-13T22:00:00-03:00",
+      "label": "13/12 22h",
+      "precos": {
+        "mad_sep": 14592,
+        "fra_ice": 15821,
+        "gru_ber": 17231,
+        "lis_hub": 18100,
+        "par_hub": 18501,
+        "ber_tap": 21076
+      },
+      "nota": "Mínima MAD 100% GRU (R$ 10.850); GRU↔BER subiu p/ KLM/AF (R$ 13.089)"
+    },
+    {
+      "timestamp": "2026-12-14T10:00:00-03:00",
+      "label": "14/12 10h",
+      "precos": {
+        "mad_sep": null,
+        "fra_ice": 15836,
+        "gru_ber": 16395,
+        "lis_hub": 18197,
+        "par_hub": 18501,
+        "ber_tap": 21102
+      },
+      "nota": "LIS Kiwi LATAM -10,4% (R$ 14.538); BA voltou em GRU↔BER (-6,4%)"
+    },
+    {
+      "timestamp": "2026-12-14T22:00:00-03:00",
+      "label": "14/12 22h",
+      "precos": {
+        "mad_sep": 15757,
+        "fra_ice": 15836,
+        "gru_ber": 17231,
+        "lis_hub": 17795,
+        "par_hub": 18501,
+        "ber_tap": null
+      },
+      "nota": "MAD 100% GRU subiu +10,7% (R$ 12.015); LIS GOL -3,8% (R$ 10.109)"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:00-03:00",
+      "label": "15/12 10h",
+      "precos": {
+        "mad_sep": 15795,
+        "fra_ice": 15893,
+        "gru_ber": 16450,
+        "lis_hub": 18242,
+        "par_hub": 18556,
+        "ber_tap": 21115
+      },
+      "nota": "Kiwi 100% OK; GRU↔BER BA caiu -6,0% (R$ 12.308); ORY TAP -5,7%"
+    },
+    {
+      "timestamp": "2026-12-15T22:00:00-03:00",
+      "label": "15/12 22h",
+      "precos": {
+        "mad_sep": null,
+        "fra_ice": 15893,
+        "gru_ber": 17343,
+        "lis_hub": 17954,
+        "par_hub": 19305,
+        "ber_tap": null
+      },
+      "nota": "LIS GOL -2,7% (R$ 10.268); MAD LA 15d R$ 12.593 (+1d livre); GRU↔BER +6,7% KLM/AF"
+    }
+  ]
+}
