@@ -223,6 +223,19 @@
         "ber_tap": null
       },
       "nota": "LIS GOL -2,7% (R$ 10.268); MAD LA 15d R$ 12.593 (+1d livre); GRU↔BER +6,7% KLM/AF"
+    },
+    {
+      "timestamp": "2026-12-16T10:00:00-03:00",
+      "label": "16/12 10h",
+      "precos": {
+        "mad_sep": 15309,
+        "fra_ice": 15932,
+        "gru_ber": 16458,
+        "lis_hub": 18274,
+        "par_hub": 18598,
+        "ber_tap": 21314
+      },
+      "nota": "FRA Kiwi TAP -12,1% (R$ 17.650 c/ 2 malas); GRU↔BER BA -6,7% (R$ 12.252 base); MAD 100% GRU R$ 11.567-11.569"
     }
   ]
 }
