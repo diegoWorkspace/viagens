@@ -3378,6 +3378,19 @@
         "ber_tap": 21238
       },
       "nota": "MAD R$15.2k (-0.4%) | LIS novo mín R$17.15k (-6.2%) | Azul LIS R$18.1k"
+    },
+    {
+      "timestamp": "2026-12-17T08:01:20-03:00",
+      "label": "17/12 08h",
+      "precos": {
+        "mad_sep": 15245,
+        "fra_ice": 18128,
+        "gru_ber": 16606,
+        "lis_hub": 18099,
+        "par_hub": 18562,
+        "ber_tap": 21185
+      },
+      "nota": "MAD R$ 15.245 (+0,3%); GRU-BER caiu 5,4% p/ R$ 16.606; Azul LIS R$ 18.099"
     }
   ]
 };
@@ -3908,31 +3921,31 @@
 
     /* MONITOR_STATE_START */
     const MONITOR_STATE = {
-  "updated_label": "16/12/2026 · 20h (BRT)",
-  "label_curto": "16/12 20h",
-  "rodadas_total": 17,
+  "updated_label": "17/12/2026 · 08h (BRT)",
+  "label_curto": "17/12 08h",
+  "rodadas_total": 18,
   "cambio_eur_brl": 6.22,
   "meta_brl": 12000,
   "rotas_na_meta": 0,
   "veredito": "ESPERAR OPORTUNIDADE FUTURA",
-  "justificativa": "Menor preço final (MAD separado R$ 15.197) segue R$ 3.197 acima da meta de R$ 12.000 e melhor bilhete único (LIS R$ 17.150, novo mínimo -6,2%) ainda está caro; aguardar janela promocional jan–mai/2027.",
-  "nota": "MAD R$15.2k (-0.4%) | LIS novo mín R$17.15k (-6.2%) | Azul LIS R$18.1k",
+  "justificativa": "Todas as rotas seguem acima da meta de R$ 12.000 (melhor opção separada via Madri a R$ 15.245 e melhor bilhete único Azul/LIS a R$ 18.099). Apesar da queda de 5,4% em Berlim via GRU (R$ 16.606), estamos antes da janela promocional de jan–mai/2027.",
+  "nota": "MAD R$ 15.245 (+0,3%); GRU-BER caiu 5,4% p/ R$ 16.606; Azul LIS R$ 18.099",
   "alertas": [
-    "Queda >= 5% vs rodada anterior em lis_hub: -6.2% (R$ 17.150)"
+    "Queda >= 5% vs rodada anterior em gru_ber: -5.4% (R$ 16.606)"
   ],
   "top1": {
     "nome": "Madri (MAD) via GRU",
-    "valor_final_brl": 15197,
-    "valor_final_eur": 2443,
-    "dist_meta_brl": 3197,
-    "var_anterior_pct": -0.4,
+    "valor_final_brl": 15245,
+    "valor_final_eur": 2451,
+    "dist_meta_brl": 3245,
+    "var_anterior_pct": 0.3,
     "detalhe": {
       "modo": "diy_gru_mad",
       "bilhete": "Bilhetes Separados / Auto-transferência",
       "cnf_gru_com_malas": 1286,
       "europa_ref": 4042,
       "intercontinental": {
-        "preco": 9869,
+        "preco": 9917,
         "malas": {
           "desp": 2,
           "mao": 2
@@ -3960,9 +3973,9 @@
           "voos": [
             "CA897"
           ],
-          "partida": "qua 06/10/2027 23:15",
-          "chegada": "qui 07/10/2027 05:00",
-          "chegada_iso": "2027-10-07T05:00:00",
+          "partida": "qui 07/10/2027 23:15",
+          "chegada": "sex 08/10/2027 05:00",
+          "chegada_iso": "2027-10-08T05:00:00",
           "escalas": 0,
           "conexoes": [],
           "duracao": "10h45"
@@ -4013,9 +4026,9 @@
           "AD8751",
           "AD2643"
         ],
-        "partida": "qua 06/10/2027 10:00",
-        "chegada": "qua 06/10/2027 20:10",
-        "chegada_iso": "2027-10-06T20:10:00",
+        "partida": "qui 07/10/2027 10:00",
+        "chegada": "qui 07/10/2027 20:10",
+        "chegada_iso": "2027-10-07T20:10:00",
         "escalas": 1,
         "conexoes": [
           "VCP:2h25"
@@ -4030,7 +4043,7 @@
       }
     }
   },
-  "status_fontes_texto": "**Status das fontes nesta varredura (16/12/2026 20h · modo essencial):** ✅ fli (7/8 OK) · ✅ Kiwi (6/6 OK) · ⏭️ FlightClaw/Skiplagged omitidos (0 rotas monitoradas / apenas hidden-city doméstico).",
+  "status_fontes_texto": "**Status das fontes nesta varredura (17/12/2026 08h · modo completo):** ✅ fli (7/8 OK) · ✅ Kiwi (9/9 OK) · ⏭️ FlightClaw/Skiplagged omitidos (0 rotas monitoradas / apenas hidden-city doméstico).",
   "portas": [
     {
       "id": "mad_sep",
@@ -4038,14 +4051,29 @@
       "porta": "Madri (MAD)",
       "badge": "Bilhetes Separados · +1d livre",
       "badge_cls": "b-warn",
-      "brasil_hub": "DIY GRU↔MAD Kiwi: R$ 9.869 (2 malas) + CNF↔GRU ~R$ 1.286 = ~R$ 11.155 · Pacote Kiwi 100% GRU: R$ 11.647 · fli único base: R$ 12.632",
+      "brasil_hub": "DIY GRU↔MAD Kiwi: R$ 9.917 (2 malas) + CNF↔GRU ~R$ 1.286 = ~R$ 11.203 · Pacote Kiwi 100% GRU: R$ 11.731 · fli único base: R$ 12.595 · Kiwi único: R$ 17.088",
       "conexao_europa": "MAD→BER ref. R$ 2.225 + ARN→MAD ref. R$ 1.817–R$ 1.940",
-      "valor_final_brl": 15197,
-      "valor_final_txt": "~R$ 15.197 (€ 2.443 só voos · ~R$ 16.447 real c/ apoio)",
-      "dist_meta_txt": "+R$ 3.197 da meta",
-      "var_txt": "-0,4%",
+      "valor_final_brl": 15245,
+      "valor_final_txt": "~R$ 15.245 (€ 2.451 só voos · ~R$ 16.495 real c/ apoio)",
+      "dist_meta_txt": "+R$ 3.245 da meta",
+      "var_txt": "+0,3%",
       "obs": "Air China / conexões via GRU permitem +1 dia livre em Madri; 3 bilhetes separados exigem folga.",
       "pos": 1
+    },
+    {
+      "id": "gru_ber",
+      "emoji": "🇩🇪",
+      "porta": "Berlim (BER) via GRU",
+      "badge": "Separados via GRU · British Airways",
+      "badge_cls": "b-info",
+      "brasil_hub": "GRU↔BER fli (British Airways): R$ 12.464 base + CNF↔GRU R$ 842 base",
+      "conexao_europa": "R$ 0 até BER (+ ARN→BER R$ 974 na Opção C)",
+      "valor_final_brl": 16606,
+      "valor_final_txt": "~R$ 16.606 (€ 2.670 c/ extras)",
+      "dist_meta_txt": "+R$ 4.606 da meta",
+      "var_txt": "-5,4%",
+      "obs": "Alternativa saindo de GRU (British Airways); exige margem para retirada/redespacho de bagagem em GRU.",
+      "pos": 2
     },
     {
       "id": "lis_hub",
@@ -4053,28 +4081,13 @@
       "porta": "Lisboa (LIS)",
       "badge": "Hub Azul / GOL / LATAM",
       "badge_cls": "b-info",
-      "brasil_hub": "fli base: R$ 9.464 · Azul AD (malas/assento incl.): R$ 13.013 · Kiwi c/ 2 malas: R$ 14.794",
+      "brasil_hub": "fli base: R$ 10.559 · Azul AD (malas/assento incl.): R$ 13.013 · Kiwi c/ 2 malas: R$ 14.787",
       "conexao_europa": "LIS↔BER I/V ref. R$ 5.086 (Opção C LIS→BER+ARN→LIS: R$ 5.109)",
-      "valor_final_brl": 17150,
-      "valor_final_txt": "~R$ 17.150 (€ 2.757)",
-      "dist_meta_txt": "+R$ 5.150 da meta",
-      "var_txt": "-6,2%",
+      "valor_final_brl": 18099,
+      "valor_final_txt": "~R$ 18.099 (€ 2.910)",
+      "dist_meta_txt": "+R$ 6.099 da meta",
+      "var_txt": "+5,5%",
       "obs": "Boa opção com benefícios Azul (malas + assento grátis) ou pontos Azul; trecho europeu ainda pesa ~R$ 5,1k.",
-      "pos": 2
-    },
-    {
-      "id": "gru_ber",
-      "emoji": "🇩🇪",
-      "porta": "Berlim (BER) via GRU",
-      "badge": "Separados via GRU · TAP Portugal",
-      "badge_cls": "b-info",
-      "brasil_hub": "GRU↔BER fli (TAP Portugal): R$ 13.408 base + CNF↔GRU R$ 842 base",
-      "conexao_europa": "R$ 0 até BER (+ ARN→BER R$ 974 na Opção C)",
-      "valor_final_brl": 17550,
-      "valor_final_txt": "~R$ 17.550 (€ 2.822 c/ extras)",
-      "dist_meta_txt": "+R$ 5.550 da meta",
-      "var_txt": "-0,4%",
-      "obs": "Alternativa saindo de GRU (TAP Portugal); exige margem para retirada/redespacho de bagagem em GRU.",
       "pos": 3
     },
     {
@@ -4083,12 +4096,12 @@
       "porta": "Frankfurt (FRA)",
       "badge": "Bilhete Único + Trem ICE",
       "badge_cls": "b-done",
-      "brasil_hub": "Kiwi único c/ 2 malas: R$ 17.637",
+      "brasil_hub": "Kiwi único c/ 2 malas: R$ 17.628",
       "conexao_europa": "Trem ICE do aeroporto FRA↔BER I/V: ~R$ 500–R$ 900",
-      "valor_final_brl": 18137,
-      "valor_final_txt": "~R$ 18.137 (€ 2.916 fli+ICE) · Kiwi ao vivo+ICE: R$ 18.137",
-      "dist_meta_txt": "+R$ 6.137 da meta",
-      "var_txt": "+13,8%",
+      "valor_final_brl": 18128,
+      "valor_final_txt": "~R$ 18.128 (€ 2.914 fli+ICE) · Kiwi ao vivo+ICE: R$ 18.128",
+      "dist_meta_txt": "+R$ 6.128 da meta",
+      "var_txt": "-0,0%",
       "obs": "Melhor caminho de bilhete único protegido para bater < R$ 12k em jan–mai/2027 (ICE sai do aeroporto).",
       "pos": 4
     },
@@ -4098,12 +4111,12 @@
       "porta": "Paris (CDG / ORY)",
       "badge": "Bilhete Único Hub Paris",
       "badge_cls": "b-wait",
-      "brasil_hub": "fli CDG/ORY base: R$ 13.798",
+      "brasil_hub": "fli CDG/ORY base: R$ 13.762 · Kiwi ORY c/ 2 malas: R$ 22.622",
       "conexao_europa": "Voo/trem PAR↔BER ~R$ 1.800–R$ 3.200",
-      "valor_final_brl": 18598,
-      "valor_final_txt": "~R$ 18.598 (€ 2.990)",
-      "dist_meta_txt": "+R$ 6.598 da meta",
-      "var_txt": "0,0%",
+      "valor_final_brl": 18562,
+      "valor_final_txt": "~R$ 18.562 (€ 2.984)",
+      "dist_meta_txt": "+R$ 6.562 da meta",
+      "var_txt": "-0,2%",
       "obs": "Hub viável caso surja promoção forte Air France/GOL/Azul para ORY/CDG (+1 dia livre em Paris).",
       "pos": 5
     },
@@ -4113,14 +4126,29 @@
       "porta": "Berlim (BER) — Bilhete Único Direto",
       "badge": "Bilhete Único Protegido",
       "badge_cls": "b-wait",
-      "brasil_hub": "Kiwi TAP c/ 2 malas: R$ 21.238 (+ ~R$ 1k–1,2k assentos)",
+      "brasil_hub": "Kiwi TAP c/ 2 malas: R$ 21.185 (+ ~R$ 1k–1,2k assentos)",
       "conexao_europa": "R$ 0 até BER (+ ARN→BER R$ 974 na Opção C)",
-      "valor_final_brl": 21238,
-      "valor_final_txt": "R$ 21.238 – R$ 22.438 (€ 3.414)",
-      "dist_meta_txt": "+R$ 9.238 da meta",
-      "var_txt": "0,0%",
+      "valor_final_brl": 21185,
+      "valor_final_txt": "R$ 21.185 – R$ 22.385 (€ 3.406)",
+      "dist_meta_txt": "+R$ 9.185 da meta",
+      "var_txt": "-0,2%",
       "obs": "Mais confortável (1 bilhete protegido CNF→LIS→BER), porém caro fora da janela jan–mai/2027.",
       "pos": 6
+    },
+    {
+      "id": "ams_extra",
+      "pos": 7,
+      "emoji": "🇳🇱",
+      "porta": "Amsterdã (AMS)",
+      "badge": "Secundária (coleta manhã)",
+      "badge_cls": "b-wait",
+      "brasil_hub": "Kiwi c/ 2 malas: R$ 21.643",
+      "conexao_europa": "Trem AMS↔BER ~R$ 950–R$ 1.350",
+      "valor_final_brl": 22593,
+      "valor_final_txt": "~R$ 22.593 (€ 3.632)",
+      "dist_meta_txt": "+R$ 10.593 da meta",
+      "var_txt": "—",
+      "obs": "Monitorada na varredura completa da manhã; sem oferta próxima da meta."
     }
   ]
 };

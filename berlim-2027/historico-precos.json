@@ -262,6 +262,19 @@
         "ber_tap": 21238
       },
       "nota": "MAD R$15.2k (-0.4%) | LIS novo mín R$17.15k (-6.2%) | Azul LIS R$18.1k"
+    },
+    {
+      "timestamp": "2026-12-17T08:01:20-03:00",
+      "label": "17/12 08h",
+      "precos": {
+        "mad_sep": 15245,
+        "fra_ice": 18128,
+        "gru_ber": 16606,
+        "lis_hub": 18099,
+        "par_hub": 18562,
+        "ber_tap": 21185
+      },
+      "nota": "MAD R$ 15.245 (+0,3%); GRU-BER caiu 5,4% p/ R$ 16.606; Azul LIS R$ 18.099"
     }
   ]
 }
