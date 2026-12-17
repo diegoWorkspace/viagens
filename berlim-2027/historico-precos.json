@@ -275,6 +275,19 @@
         "ber_tap": 21185
       },
       "nota": "MAD R$ 15.245 (+0,3%); GRU-BER caiu 5,4% p/ R$ 16.606; Azul LIS R$ 18.099"
+    },
+    {
+      "timestamp": "2026-12-17T20:01:15-03:00",
+      "label": "17/12 20h",
+      "precos": {
+        "mad_sep": 15256,
+        "fra_ice": 20475,
+        "gru_ber": 16670,
+        "lis_hub": 18099,
+        "par_hub": 18562,
+        "ber_tap": 21100
+      },
+      "nota": "Estabilidade no topo (MAD R$ 15.256, +0,1%; LIS Azul R$ 18.099), sem promoções abaixo da meta de R$ 12k."
     }
   ]
 }
