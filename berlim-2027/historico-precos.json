@@ -288,6 +288,19 @@
         "ber_tap": 21100
       },
       "nota": "Estabilidade no topo (MAD R$ 15.256, +0,1%; LIS Azul R$ 18.099), sem promoções abaixo da meta de R$ 12k."
+    },
+    {
+      "timestamp": "2026-12-18T08:01:18-03:00",
+      "label": "18/12 08h",
+      "precos": {
+        "mad_sep": 15160,
+        "fra_ice": 20369,
+        "gru_ber": 16338,
+        "lis_hub": 18099,
+        "par_hub": 18462,
+        "ber_tap": 21050
+      },
+      "nota": "MAD sep R$ 15,2k; novo mín PAR R$ 18,5k"
     }
   ]
 }
